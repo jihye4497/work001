@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import {isOfferedRecipe} from '../js/catalog-exclusions.js';
 class Element {
   constructor(tag='div') { this.tagName=tag;this.childNodes=[];this.attrs={};this.events={};this.hidden=false;this.disabled=false;this.checked=false;this.name='';this.type='';this.value='';this.className='';this.open=false;this.scrollLeft=0;this.dataset={}; }
   append(...nodes) { for(const node of nodes){node.parent=this;this.childNodes.push(node);} }
@@ -397,13 +398,13 @@ test('구매 최소는 관심 버튼을 숨기고 두 방식 모두 음식 종�
 
 test('한 글자 검색 목록·더 보기·추천 제외 무시·직접 담기와 모든 재료·양념의 장보기 연결',async()=>{
  const raw=JSON.parse(await readFile(new URL('../data/recipes.json',import.meta.url),'utf8'));
- const recipe=raw.find(r=>r.id==='kimchi-stew');
+ const recipe=raw.find(r=>r.id==='paik-qWbHSOplcvY');
  const {body,saved}=await load('recipes',[recipe.id],{draft:{schemaVersion:1,selectedIngredientIds:[],selectedRecipes:[],activeRecommendationMode:'추가 구매 최소',activeInterestIds:[],checkedIngredientIds:[],selectedFoodCategories:['면요리']}});
  const input=document.getElementById('menu-search');
  const order=all(body);
  assert.ok(order.indexOf(document.getElementById('mode-0'))<order.indexOf(input));
  assert.ok(order.indexOf(input)<order.indexOf(document.getElementById('food-0')));
- assert.equal(all(body).find(x=>x.className==='menu-search-total').textContent,`${raw.filter(r=>r.id!=='mfds-cookrcp01-1112').length}개`);
+ assert.equal(all(body).find(x=>x.className==='menu-search-total').textContent,`${raw.filter(isOfferedRecipe).length}개`);
  assert.equal(document.getElementById('menu-search-list').hidden,true);
  assert.equal(document.getElementById('clear-menu-search').hidden,true);
  input.value='김';await input.fire('input');
@@ -428,13 +429,13 @@ test('한 글자 검색 목록·더 보기·추천 제외 무시·직접 담기�
  assert.equal(document.getElementById('menu-search-list').hidden,true);
  assert.equal(document.getElementById('menu-results').hidden,false);
  assert.ok(!count().includes('검색 결과'));
- assert.equal(count(),`${raw.filter(r=>r.id!=='mfds-cookrcp01-1112').length}개`);assert.equal(heading.hidden,false);
+ assert.equal(count(),`${raw.filter(isOfferedRecipe).length}개`);assert.equal(heading.hidden,false);
  assert.equal(document.getElementById('recommendation-filters').hidden,false);
  assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedFoodCategories,['면요리']);
  input.value='고추장';await input.fire('input');await input.fire('keydown',{key:'Escape'});
  assert.equal(input.value,'');assert.equal(document.getElementById('recommendation-filters').hidden,false);
  input.value=recipe.name;await input.fire('input');
- const choice=options().find(x=>x.attrs['aria-label']===`${recipe.name} 담기`&&x.parent.textContent.includes('테팔'));assert.ok(choice);
+ const choice=options().find(x=>x.attrs['aria-label']===`${recipe.name} 담기`&&x.parent.textContent.includes('백종원'));assert.ok(choice);
  await input.fire('keydown',{key:'ArrowDown'});assert.ok(document.activeElement.className.includes('search-menu-option'));
  await choice.click();await document.getElementById('confirm-add-menu').click();
  const draft=JSON.parse(saved.get('jmd_draft_v1'));assert.equal(draft.selectedRecipes[0].recipeId,recipe.id);assert.equal(draft.menuQuery,'');
@@ -665,9 +666,10 @@ test('제목 체크는 부분 선택을 나타내고 제외 이유 취소·보�
 });
 
 
-test('공식 사진이 있는 추천도 사진과 출처 여백 없이 메뉴 담기는 유지',async()=>{
+test('공개 추천메뉴는 사진과 출처 여백 없이 메뉴 담기를 유지',async()=>{
  const raw=JSON.parse(await readFile(new URL('../data/recipes.json',import.meta.url),'utf8'));
- const {body,saved}=await load('recipes',raw.filter(r=>r.id!=='mfds-cookrcp01-3296').map(r=>r.id));
+ const candidate=raw.find(r=>isOfferedRecipe(r)&&r.ingredients.some(i=>i.ingredientId==='onion'));
+ const {body,saved}=await load('recipes',raw.filter(r=>r.id!==candidate.id).map(r=>r.id));
  assert.equal(all(body).some(x=>['recipe-image','recipe-visual','photo-credit'].includes(x.className)),false);
  const card=find(body,x=>x.className.includes('recipe-card'));assert.ok(card);await button(card,'담기 +').click();await document.getElementById('confirm-add-menu').click();assert.equal(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes.length,1);
  const shopping=await load('shopping-list',[],{draft:JSON.parse(saved.get('jmd_draft_v1'))});assert.equal(all(shopping.body).some(x=>x.tagName==='img'),false);

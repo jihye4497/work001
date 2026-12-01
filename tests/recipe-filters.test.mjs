@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { FOOD_CATEGORIES, applyRecipeCategories, toggleFoodCategory, excludedRecipeResults } from '../js/recipe-filters.js';
 import { createStore, KEYS, defaultDraft, validDraft } from '../js/storage.js';
 import { MODES, recommend } from '../js/recommendations.js';
+import {isOfferedRecipe} from '../js/catalog-exclusions.js';
 const read = async path => JSON.parse(await readFile(new URL('../'+path,import.meta.url),'utf8'));
 const ingredients = await read('data/ingredients.json');
 const raw = await read('data/recipes.json');
@@ -84,12 +85,13 @@ test('이전 장보기는 종류 필드 없이 복원되고 제외 설정은 새
 });
 
 test('제외는 추천에서만 제거하고 기존 선택·횟수·사용 재료에는 영향 없음, 복원 즉시 재노출',()=>{
+  const target=recipes.find(r=>isOfferedRecipe(r)&&r.ingredients.some(i=>i.ingredientId==='onion'));
   const draft=defaultDraft();draft.selectedIngredientIds=['onion'];draft.activeInterestIds=[...draft.selectedIngredientIds];draft.selectedRecipes=[{recipeId:'potato-stir',times:3}];
   const before=JSON.stringify(draft);
-  const hidden=recommend(ingredients,recipes,draft,['squid-stir','potato-stir']);
-  assert.ok(!hidden.some(x=>x.recipe.id==='squid-stir'));
+  const hidden=recommend(ingredients,recipes,draft,[target.id,'potato-stir']);
+  assert.ok(!hidden.some(x=>x.recipe.id===target.id));
   assert.equal(JSON.stringify(draft),before);
-  assert.ok(recommend(ingredients,recipes,draft,[]).some(x=>x.recipe.id==='squid-stir'));
+  assert.ok(recommend(ingredients,recipes,draft,[]).some(x=>x.recipe.id===target.id));
 });
 
 test('제외 목록 검색은 전체 목록에서 찾고 10개씩 확장·빈 결과·개별 복원을 처리',()=>{

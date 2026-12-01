@@ -5,6 +5,7 @@ import {RECIPE_DISPLAY_NAMES,applyRecipeDisplayNames} from '../js/recipe-display
 import {PAIRED_MENU_IDS} from '../js/paired-menu-names.js';
 import {ACTIVE_COMPOSITION_IDS} from '../js/recipe-calculation-basis.js';
 import {searchMenus} from '../js/recommendations.js';
+import {isOfferedRecipe} from '../js/catalog-exclusions.js';
 import {aggregate,totalText} from '../js/shopping-list.js';
 import {loadData} from '../js/ingredients.js';
 const read=async path=>JSON.parse(await readFile(new URL('../'+path,import.meta.url),'utf8'));
@@ -20,7 +21,7 @@ test('같은 채널의 중복 이름만 검토한 이름으로 구분하고 원�
   const original=recipes[i],display=renamed[i];
   assert.ok(!seen.has(key(display)),`남은 동일 채널 중복: ${key(display)}`);seen.add(key(display));
   assert.deepEqual({...display,name:original.name},original);
-  if(display.name!==original.name){assert.ok(groups.get(key(original))>1||['mincook-blog-578','mincook-blog-601',...ACTIVE_COMPOSITION_IDS].includes(original.id)||PAIRED_MENU_IDS.has(original.id)||/[&＆]/.test(original.name));assert.ok(searchMenus(renamed,display.name).some(r=>r.id===display.id));}
+  if(display.name!==original.name){assert.ok(groups.get(key(original))>1||['mincook-blog-578','mincook-blog-601',...ACTIVE_COMPOSITION_IDS].includes(original.id)||PAIRED_MENU_IDS.has(original.id)||/[&＆]/.test(original.name));assert.equal(searchMenus(renamed,display.name).some(r=>r.id===display.id),isOfferedRecipe(display));}
   else assert.equal(display,original);
  }
  for(const [id,originalName,name,evidence] of RECIPE_DISPLAY_NAMES){const r=recipes.find(r=>r.id===id);assert.ok(r,id);assert.equal(r.name,originalName);assert.ok(name&&evidence);}
