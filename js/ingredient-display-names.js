@@ -1,6 +1,8 @@
 import { canonicalIngredientName } from './ingredient-aliases.js';
 // Presentation only: source names, IDs, importer matching and recipe quantities stay unchanged.
 export const MEAT_DISPLAY_NAMES = {
+ '소고기 홍두깨살':'소고기(홍두깨살)',
+ '소고기 아롱사태':'소고기(아롱사태)',
  '잡채용 등심':'돼지고기(등심·추정)',
  '소 늑간살':'소고기(늑간살)', '소꼬리':'소고기(꼬리)', '소대창':'소고기(대창)',
  '갈매기살':'돼지고기(갈매기살)',

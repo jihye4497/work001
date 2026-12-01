@@ -434,7 +434,7 @@ test('한 글자 검색 목록·더 보기·추천 제외 무시·직접 담기�
  input.value='고추장';await input.fire('input');await input.fire('keydown',{key:'Escape'});
  assert.equal(input.value,'');assert.equal(document.getElementById('recommendation-filters').hidden,false);
  input.value=recipe.name;await input.fire('input');
- const choice=options().find(x=>x.attrs['aria-label']===`${recipe.name} 담기`);assert.ok(choice);
+ const choice=options().find(x=>x.attrs['aria-label']===`${recipe.name} 담기`&&x.parent.textContent.includes('테팔'));assert.ok(choice);
  await input.fire('keydown',{key:'ArrowDown'});assert.ok(document.activeElement.className.includes('search-menu-option'));
  await choice.click();await document.getElementById('confirm-add-menu').click();
  const draft=JSON.parse(saved.get('jmd_draft_v1'));assert.equal(draft.selectedRecipes[0].recipeId,recipe.id);assert.equal(draft.menuQuery,'');

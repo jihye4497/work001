@@ -27010,6 +27010,1959 @@
         "한식 주메뉴"
       ],
       "classificationNote": "2026-11-26 음식 형태 기준 초기 재분류: 면이 중심인 메뉴(국물 여부와 무관). 주재료/추천순위는 변경하지 않음."
+    },
+    {
+      "recipeId": "chuchu-Coj4Qm9VsqQ",
+      "name": "순살 마늘닭곰탕",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-s_qBJfzEbFU",
+      "name": "무조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Cd1zCCjy_XA",
+      "name": "순두부 계란탕",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-GIbcmbB_cBU",
+      "name": "돌산갓김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-IrlAu3Rcuo0",
+      "name": "양념소갈비",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-1KjHv_jwB2I",
+      "name": "팽이버섯볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-s2o9jk_YJMM",
+      "name": "동태탕",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-PlJ0k9MxdPM",
+      "name": "간장불고기",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ODi3tRXubE8",
+      "name": "양배추 장아찌",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-gd3sB-0FpAg",
+      "name": "옥수수샐러드",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-c26BTYtkD_c",
+      "name": "미역국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-TKAXjRnc3Bw",
+      "name": "간장어묵볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-m5auLSfT5bs",
+      "name": "부추김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-awU914TLVeA",
+      "name": "장칼국수",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-7WuBIshHd_E",
+      "name": "순두부 간장양념",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-4BawgbCyDWg",
+      "name": "수제비",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-H2IS5kBP9F4",
+      "name": "매콤가지덮밥",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-dtUsQhzLCcA",
+      "name": "애호박채전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-8aaxCTtIfus",
+      "name": "콩나물냉국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Q7EXpZxWXTM",
+      "name": "단호박식혜",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-MGdLIMc0h3Q",
+      "name": "얼큰 소고기뭇국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-HdS0FDjp7mQ",
+      "name": "김치말이국수",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-fpmycOeuFTo",
+      "name": "골뱅이 초무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-2zoEzZHiZlk",
+      "name": "고구마줄기볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-tNGU20kDa0E",
+      "name": "된장찌개",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-7IvW-MZ8y48",
+      "name": "떡튀김",
+      "categories": [
+        "간식"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Hs18gw9Ex60",
+      "name": "알감자 조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-X4vdKe5VtII",
+      "name": "견과류 잔멸치볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-XGNetHO8vyU",
+      "name": "도토리 묵사발",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ODBkTaqBC-U",
+      "name": "콩국수",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-SJC4FNDYClQ",
+      "name": "간장 진미채볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-vb-10w-pQ1k",
+      "name": "가지강정",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-G9IG3Yd2fW4",
+      "name": "비빔국수",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-40RlAHp5-6A",
+      "name": "양배추쌈, 쌈된장",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-sgvXfmjrLSY",
+      "name": "해물파전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-V_HuqTCOr2U",
+      "name": "갈비삼겹",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-lTrS6SXoEdI",
+      "name": "매실청",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-fT_R1COk5FY",
+      "name": "생오이 오이지무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu--3F9LWlA3NY",
+      "name": "우삼겹 숙주볶음",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-xd0iyhFlvEQ",
+      "name": "부추전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-bP9qcanA3qA",
+      "name": "새송이버섯 볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-PMzl-mDdAJY",
+      "name": "매콤 돼지껍데기",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-jecTCRtVGyE",
+      "name": "소시지케첩볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-rLEyOHvGb1Y",
+      "name": "제육볶음",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Ot8M973T4S4",
+      "name": "낙지볶음",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-VEAJ1UA1Hnw",
+      "name": "명이나물 장아찌",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-knuNrzuN4l8",
+      "name": "고등어조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-b0UAnYbKGMc",
+      "name": "알타리김치 1단",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-0LGAMj1mzy8",
+      "name": "참나물무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-blaAZlqmquo",
+      "name": "쪽파김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-SQdcs3k_7ys",
+      "name": "씀바귀무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-l6DDKsSCvj4",
+      "name": "순대볶음",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-BKDDIvj_mKM",
+      "name": "바지락 칼국수",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-DKOvlJkr1Xw",
+      "name": "목이버섯볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Ip-j9-cQL0Q",
+      "name": "돌나물무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ZUuUNbUlbPI",
+      "name": "대파김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-0ZqUDa7Ow3A",
+      "name": "오징어실채 볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-niiViF8REBs",
+      "name": "치즈계란찜",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-zWaIOczz_FQ",
+      "name": "오곡밥",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-3w1MmwHbwN4",
+      "name": "들깨무나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-zAk9_ijA_xE",
+      "name": "귤 드레싱",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-vwxrwMWl_Ak",
+      "name": "흑임자 드레싱",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-4Sqwvcco8ts",
+      "name": "매생이굴떡국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-XFl5Q_Ev-ZQ",
+      "name": "감자채전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-aRxRCI95jzw",
+      "name": "골뱅이듬뿍 소면무침",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-FsD5ZP_VMUQ",
+      "name": "새우 미나리전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ASjsAtryeeM",
+      "name": "매콤등갈비찜",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-tXWeIRsNgEM",
+      "name": "배달계란찜",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-YU0QA46Cw44",
+      "name": "한끼 무생채",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-LAB-H4FTXzI",
+      "name": "호박죽",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-CX2HKXREWoc",
+      "name": "계란말이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-66Mre1Gv-t0",
+      "name": "매생이전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-q7qkMSA4Tns",
+      "name": "도라지나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-8fvWnSMIT8A",
+      "name": "잔치국수",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-mf9KC35SpUQ",
+      "name": "닭곰탕",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-itedTlGxyZ4",
+      "name": "들깨미역국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-_z0-pJS5RZw",
+      "name": "시래기볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-cg1GlIYD17A",
+      "name": "스팸 김치볶음밥",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-jWLrc2AWhHE",
+      "name": "새송이무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-hcRDal6EDcU",
+      "name": "청국장",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-EMTT_QHn7QM",
+      "name": "고구마맛탕",
+      "categories": [
+        "간식"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Y7Sm9qypkj0",
+      "name": "노추 연근조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-mhEKRg78_SA",
+      "name": "시금치무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-OLajixiC-3o",
+      "name": "깻잎순볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Efv6zO3Xplw",
+      "name": "당귀나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-4kyV3zEebp0",
+      "name": "고들빼기",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-iW92Cxhg9h0",
+      "name": "감자계란국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-NkUf2b761tQ",
+      "name": "생강청",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Mh82Ylct4Go",
+      "name": "떡갈비",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-wc3DaJ6KTp0",
+      "name": "가을깍두기",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-dLTjc-dr4-k",
+      "name": "근대 된장국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-QODci1JCzJI",
+      "name": "ABC 주스",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-_8i_5AwiAcE",
+      "name": "숙주나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-yccxL3tehyI",
+      "name": "동그랑땡",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-zsqSCs4esEo",
+      "name": "LA갈비",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-L59FN0FPfaM",
+      "name": "간장게장",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-5Pj5zZ-YhfY",
+      "name": "궁채장아찌",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-YjdN-2OAKvk",
+      "name": "돼지갈비찜",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-DnFYoancz18",
+      "name": "오징어뭇국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu--yeJVpnnhDU",
+      "name": "꽃게탕",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-3Gk9GvNbZlc",
+      "name": "배추된장국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-vkF2zwi5KG8",
+      "name": "여름동치미",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-igqN6YPx2F0",
+      "name": "궁채나물볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-dg8OekbNxMo",
+      "name": "오이지무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-I5HxMj9TsKo",
+      "name": "도토리묵",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-aN98F4yCI5g",
+      "name": "콩비지찌개",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-WhpKxwLa9hc",
+      "name": "노각무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ERg7IEO10T8",
+      "name": "호박고추장찌개",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-UrqYEXNUab4",
+      "name": "콩자반",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-9Q72CrG_lFY",
+      "name": "토마토 제육볶음",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-9uVS3kLbAXM",
+      "name": "애호박전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-IAZR1Xyq9k8",
+      "name": "초계국수",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ChUxStT0p-g",
+      "name": "고춧잎무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-IxXeEFTf0ZQ",
+      "name": "김치볶음밥",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-OtQV7OgRB18",
+      "name": "감자채볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-hwXG3F77F8Y",
+      "name": "느타리버섯볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-dLv4AjhdMzw",
+      "name": "대파계란볶음밥",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Lx6Rvu-vveM",
+      "name": "화산계란찜",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-NWaCC-3WCas",
+      "name": "청경채무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-AtGAVBl1vrQ",
+      "name": "카레",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-VuVtYvzqO98",
+      "name": "수박화채",
+      "categories": [
+        "간식"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-4Lje5PclTNI",
+      "name": "오이냉국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-n5xdDLff-MQ",
+      "name": "바삭한 파전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Psg0M0EsxqI",
+      "name": "열무김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-KbVmTP1F_A0",
+      "name": "더덕구이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-EN0IjTBr2UY",
+      "name": "곰취나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-HE0Sj3tZjdU",
+      "name": "오징어볶음",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Y23-Mncza7o",
+      "name": "서울식 소불고기",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-KeqRdF2HLo4",
+      "name": "돌자반",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-w9PHrswh9jg",
+      "name": "소고기뭇국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-orEjmbaiAjk",
+      "name": "순두부찌개",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Bz9e-shJH4c",
+      "name": "김치전",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-hjdV5IqpNSc",
+      "name": "고수겉절이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-jBY9Gnks0t4",
+      "name": "메추리알 조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-G0hItYXlc3w",
+      "name": "건새우볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-H59us4QYu-0",
+      "name": "오이소박이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-NfNqYzcwDx8",
+      "name": "총각김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-htJEcQMZGvk",
+      "name": "아욱된장국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-v4o0Q-Dr1WY",
+      "name": "배추겉절이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-auhXMcM5CXw",
+      "name": "콩나물국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-iLLaab0NEpc",
+      "name": "우엉조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-gOpNHYkq0mQ",
+      "name": "청포묵무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-z-YdZrB2HbA",
+      "name": "황태국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Zwezc9uw0Sk",
+      "name": "소고기장조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-DUl0M2g0Gnw",
+      "name": "간장계란밥",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-lgGjlOaexy8",
+      "name": "비름나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-oUS3F8PhajM",
+      "name": "미나리무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-EqAG01y-UQk",
+      "name": "머위나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu--lnx3u9isdA",
+      "name": "감자탕",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-hrzaCtXxfzU",
+      "name": "고추장아찌",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-2Ktk2-Db2nc",
+      "name": "옛날식혜",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-WXc-R4xuC20",
+      "name": "달래장",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-6lUwqBnUD6A",
+      "name": "냉이된장국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-WG6LTA7nsks",
+      "name": "유채나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-iuHLL_JY8RE",
+      "name": "닭볶음탕",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-YWNDXymT2_U",
+      "name": "마늘종무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-mMFnhJi7YQ8",
+      "name": "단호박샐러드",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-KTrNzrnv0l8",
+      "name": "오징어초무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-XHd4GMP2Az0",
+      "name": "브로콜리 두부무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-oDAYp-Es6cs",
+      "name": "파김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-9xtDBXPlxNg",
+      "name": "방풍나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-V3Q55zeSj74",
+      "name": "아롱사태전골",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-OjOB2arTV6Y",
+      "name": "냉이무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-duZYbTXdTUQ",
+      "name": "수육",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-NPyg88Oc2kY",
+      "name": "두부조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-dQ3qOr2AEL0",
+      "name": "무말랭이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-W4U-emm5rXs",
+      "name": "겨울깍두기",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Ny0II7K9-Go",
+      "name": "소고기 미역국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Cv7TrW4fna0",
+      "name": "김치찌개",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-lca1oEngaMk",
+      "name": "어묵볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-QVhhrQdi904",
+      "name": "도라지초무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-cGrVCv3Uz-c",
+      "name": "부추겉절이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-OLQcxve-_bE",
+      "name": "오이부추무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ftCCgfusrsU",
+      "name": "나박김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-o4fpGV99NoQ",
+      "name": "잡채",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-uNs6pQtF7AA",
+      "name": "소갈비찜",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-7IbRoGF3DFU",
+      "name": "떡국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-C-LY7KB7URc",
+      "name": "호박볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-InRPkggc3Ao",
+      "name": "깻잎장아찌",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Sy8-E0VVT-o",
+      "name": "양파장아찌",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ZwDxCFZ0aHw",
+      "name": "고추장 멸치볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-UkwO0ew0CwQ",
+      "name": "감자조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-462gCPfAR_Q",
+      "name": "무생채",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-uFbgNm9zwKY",
+      "name": "진미채볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-87NlV_hSiy0",
+      "name": "꽈리고추찜",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-EBwvj0dfVro",
+      "name": "미역줄기볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-ZjhBeXRqDbE",
+      "name": "세발나물무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-1VRiWHNN8Zg",
+      "name": "고사리나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-7KFqOxiKMsE",
+      "name": "표고버섯볶음",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-DKhOHO2SFv0",
+      "name": "대파제육볶음",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-_yiX6u6XAz0",
+      "name": "꼬막무침 양념장",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-WNZ4611huF4",
+      "name": "뚝배기 돼지불고기",
+      "categories": [
+        "메인요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-WitfU59JOuo",
+      "name": "봄동된장무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-Hp03WiRqNoA",
+      "name": "동지팥죽",
+      "categories": [
+        "밥·죽"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-pY__SyUK-ew",
+      "name": "봄동겉절이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-pThSMIonB-0",
+      "name": "멸치액젓 들깨무나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-G9QYUZwuRiE",
+      "name": "섬초무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-LbL09qt05iM",
+      "name": "가지나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-oRJgg4VXJJA",
+      "name": "할머니댁 떡볶이",
+      "categories": [
+        "면요리"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-7Zn2AQ_qSvE",
+      "name": "연시드레싱",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-m5S0q2Evw2g",
+      "name": "생파래무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-6nYCmUiG3H0",
+      "name": "대파 참나물무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-21YJg2YIrV0",
+      "name": "쑥갓두부무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu--q6PZscoj7E",
+      "name": "참치액 시금치무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-hCtbseAA6GY",
+      "name": "배 생강청",
+      "categories": [
+        "소스·음료"
+      ],
+      "mealRole": "주메뉴",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-YOTthUl38Zg",
+      "name": "흑임자연근무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-EOHsiKq9TbY",
+      "name": "생강 연근조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-i8FqpIVv_Ts",
+      "name": "취나물 들깨 된장국",
+      "categories": [
+        "국·찌개"
+      ],
+      "mealRole": "국·찌개",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-fyCYbheKvro",
+      "name": "깻잎김치",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-nRMzIgsDVzU",
+      "name": "취나물 된장무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-4Tfz0WwlKeM",
+      "name": "청경채 들깨무침",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-EINEZO4TAFU",
+      "name": "마늘종 장아찌",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-7_P3Vwsg7aI",
+      "name": "코다리조림",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-s6_d93iesrY",
+      "name": "건부지깽이",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-HdDjzFMcx0A",
+      "name": "건취나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-459JFr4FdPE",
+      "name": "호박고지",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
+    },
+    {
+      "recipeId": "chuchu-5hC0dT3-Jhc",
+      "name": "건가지나물",
+      "categories": [
+        "반찬"
+      ],
+      "mealRole": "반찬",
+      "classificationNote": "2026-12-01 제작자 메뉴명·재료표 기준 검토"
     }
   ],
   "schemaVersion": 2

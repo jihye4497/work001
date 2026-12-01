@@ -1,0 +1,2753 @@
+{
+  "checkedOn": "2026-12-01",
+  "channelShortsExceptionOnly": true,
+  "names": {
+    "닭가슴살": "닭 가슴살",
+    "통마늘": "마늘",
+    "꽃소금": "소금",
+    "후추": "후추가루",
+    "간마늘": "다진 마늘",
+    "다진마늘": "다진 마늘",
+    "다진생강": "다진 생강",
+    "미림": "맛술",
+    "소고기다시다": "소고기 다시다",
+    "통깨": "참깨",
+    "느타리버섯": "느타리버섯",
+    "참치캔": "통조림 참치",
+    "다진대파": "대파",
+    "다진파": "파",
+    "떡국떡": "떡국떡",
+    "옥수수캔": "옥수수 통조림",
+    "새우젓국물만": "새우젓",
+    "소고기국거리": "국거리용 소고기",
+    "소고기다짐육": "소고기 다짐육",
+    "소금": "소금",
+    "청양고추다진거": "청양고추",
+    "케찹": "케첩",
+    "토마토케찹": "케첩",
+    "검은깨": "검은깨",
+    "배주스": "배주스",
+    "매실액": "매실청",
+    "들깻가루": "들깨가루",
+    "다진소고기": "소고기 다짐육",
+    "깐밤": "밤",
+    "깐쪽파": "쪽파",
+    "깐도라지": "도라지",
+    "찐고구마": "찐 고구마",
+    "깻가루": "깨소금",
+    "대파흰대": "대파",
+    "대파파란대": "대파",
+    "대파흰부분": "대파",
+    "대파파란쪽": "대파",
+    "소고기양지": "소고기 양지",
+    "한우양지": "소고기 양지",
+    "생닭가슴살": "닭 가슴살",
+    "다진돼지고기": "다진 돼지고기",
+    "돼지고기다짐육": "다진 돼지고기",
+    "돼지고기목전지": "돼지 목전지",
+    "대패삼겹살": "대패 삼겹살",
+    "돼지고기앞다리": "돼지 앞다리살",
+    "돼지고기앞다리살": "돼지 앞다리살",
+    "앞다리살": "돼지 앞다리살",
+    "돼지앞다리살": "돼지 앞다리살",
+    "흰설탕": "설탕",
+    "깨": "참깨",
+    "물": "물",
+    "쌀뜨물": "쌀뜨물",
+    "미지근한물": "물",
+    "시원한물": "물",
+    "뜨거운물": "물",
+    "물기뺀데친연근": "데친 연근",
+    "말린무": "무말랭이",
+    "말린호박": "호박고지",
+    "건표고": "건표고버섯",
+    "생물고등어": "고등어",
+    "늙은호박순살": "늙은 호박",
+    "깐메추리알": "삶은 메추리알",
+    "삶은달걀": "삶은 계란",
+    "계란후라이": "계란",
+    "계란물": "계란",
+    "당근채": "당근",
+    "중멸치": "멸치중간것",
+    "멸치": "국멸치",
+    "대멸치": "국멸치",
+    "옥수수통조림": "캔 옥수수",
+    "삶은고구마": "찐 고구마",
+    "유동골뱅이": "골뱅이 통조림",
+    "스위트칠리소스": "스위트칠리",
+    "김칫국물": "김치국물",
+    "해물믹스": "해물",
+    "돼지껍떼기": "돼지 껍데기",
+    "커피가루": "인스턴트 커피",
+    "비엔나소세지": "비엔나소시지",
+    "알타리": "알타리무",
+    "생칼국수면": "칼국수면",
+    "(모짜렐라)피자치즈": "모차렐라 치즈",
+    "엑스트라버진올리브유": "올리브유엑스트라버전",
+    "스팸": "통조림 햄",
+    "간편밥": "즉석밥",
+    "잘익은김치": "김치",
+    "데친연근": "자숙 연근",
+    "노추간장": "노추",
+    "껍질깐생강": "생강",
+    "대파약간(": "대파",
+    "당근약간(": "당근",
+    "대파조금(": "대파",
+    "당근조금(": "당근",
+    "수꽃게": "꽃게",
+    "(롯데)미림": "맛술",
+    "돼지갈비찜": "돼지갈비",
+    "말린궁채": "건궁채",
+    "멸치애젓": "멸치액젓",
+    "검은콩(서리태)": "서리태",
+    "치즈(선택)": "치즈",
+    "마늘햄": "햄",
+    "얼갈이": "얼갈이 배추",
+    "까나리액젓종이컵": "까나리액젓",
+    "불고기용소고기": "소고기 불고기용",
+    "건파래": "건파래",
+    "두절새우": "건새우",
+    "비름": "비름나물",
+    "대추고명": "대추",
+    "머위손질후-": "머위",
+    "감자(중)": "감자",
+    "생강편": "생강",
+    "산달래": "달래",
+    "절단닭": "닭",
+    "알배추반통": "알배추",
+    "천일염종이컵": "천일염",
+    "진간장종이컵": "진간장",
+    "설탕종이컵": "설탕",
+    "사골국물": "사골육수",
+    "백진미채": "진미채",
+    "데침고사리": "데친 고사리",
+    "양파약간(": "양파",
+    "물or육수": "물",
+    "물or황태육수": "물",
+    "섬초": "시금치",
+    "대파초록부분": "대파",
+    "쌀떡": "떡볶이떡",
+    "앞다리살or목전지": "돼지 앞다리살",
+    "소고기구이용": "소고기",
+    "팽이버섯반봉지(": "팽이버섯",
+    "데친고사리": "고사리"
+  },
+  "newIngredients": [
+    {
+      "id": "chuchu-ingredient-mustard-greens",
+      "name": "돌산갓",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-anchovy-jeot",
+      "name": "멸치진젓",
+      "category": "양념·조미료",
+      "isSeasoning": true,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-pear-juice",
+      "name": "배주스",
+      "category": "두부·계란·기타",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-raw-sugar",
+      "name": "원당",
+      "category": "양념·조미료",
+      "isSeasoning": true,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-tojang",
+      "name": "토장",
+      "category": "양념·조미료",
+      "isSeasoning": true,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-white-soybean",
+      "name": "백태",
+      "category": "두부·계란·기타",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-green-plum",
+      "name": "청매실",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-wild-garlic",
+      "name": "명이나물",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-sseumbagwi",
+      "name": "씀바귀",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-squid-threads",
+      "name": "오징어실채",
+      "category": "육류·해산물",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-tiger-bean",
+      "name": "호랑이콩",
+      "category": "두부·계란·기타",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-millet",
+      "name": "기장",
+      "category": "두부·계란·기타",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-foxtail-millet",
+      "name": "차조",
+      "category": "두부·계란·기타",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-old-pumpkin",
+      "name": "늙은호박",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-godeulppaegi",
+      "name": "고들빼기",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-dry-celtuce",
+      "name": "건궁채",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-cucumber-pickle",
+      "name": "오이지",
+      "category": "두부·계란·기타",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-old-cucumber",
+      "name": "노각",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-pepper-leaves",
+      "name": "고춧잎",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-gomchwi",
+      "name": "곰취",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-dry-green-laver",
+      "name": "건파래",
+      "category": "육류·해산물",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-beef-round",
+      "name": "소고기 홍두깨살",
+      "category": "육류·해산물",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-butterbur-leaf",
+      "name": "머위",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-canola-leaf",
+      "name": "유채",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-bangpung",
+      "name": "방풍",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-beef-heel",
+      "name": "소고기 아롱사태",
+      "category": "육류·해산물",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-dry-pepper-leaves",
+      "name": "건고춧잎",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-dry-bujikkaengi",
+      "name": "건부지깽이",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-dry-pumpkin",
+      "name": "호박고지",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-dry-eggplant",
+      "name": "건가지",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-soft-persimmon",
+      "name": "연시",
+      "category": "채소·버섯",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    },
+    {
+      "id": "chuchu-ingredient-pollock-roe-milt",
+      "name": "동태 알·이리",
+      "category": "육류·해산물",
+      "isSeasoning": false,
+      "aliases": [],
+      "isQuickPick": false
+    }
+  ],
+  "entries": {
+    "Coj4Qm9VsqQ": {
+      "name": "순살 마늘닭곰탕",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ순살 마늘닭곰탕 레시피ㅡ",
+      "lines": {
+        "데친닭": {
+          "omit": "앞에서 계량한 닭가슴살의 조리 후 재투입. 추가 구매 아님"
+        },
+        "찢은 닭": {
+          "omit": "앞에서 계량한 닭가슴살의 조리 후 재투입. 추가 구매 아님"
+        },
+        "닭 육수 2스푼": {
+          "omit": "앞에서 만든 닭육수 재사용. 구매 육수 추가 아님"
+        }
+      },
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 닭가슴살500g·물1.9L와 채소 전체을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "s_qBJfzEbFU": {
+      "name": "무조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ무조림 레시피ㅡ",
+      "lines": {
+        "기름 뺀 참치": {
+          "omit": "앞서 계량한 참치캔1개의 내용물 재투입"
+        }
+      }
+    },
+    "Cd1zCCjy_XA": {
+      "name": "순두부 계란탕",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ순두부 계란탕 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 순두부400g·달걀2개·물400ml을 보고 2인분(추정). 사용자 승인 기존 추정 원칙."
+    },
+    "GIbcmbB_cBU": {
+      "name": "돌산갓김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ돌산갓김치 레시피ㅡ",
+      "lines": {
+        "-> 끓여낸 육수 500ml 사용": {
+          "omit": "앞에서 만든 멸치육수의 사용량. 추가 구매 아님"
+        }
+      }
+    },
+    "IrlAu3Rcuo0": {
+      "name": "양념소갈비",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ양념소갈비 레시피ㅡ",
+      "lines": {},
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소고기250g을 보고 1인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "1KjHv_jwB2I": {
+      "name": "팽이버섯볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ팽이버섯볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "s2o9jk_YJMM": {
+      "name": "동태탕",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ동태탕 레시피ㅡ",
+      "lines": {
+        "알,이리 넘치게 1컵 (200g)": {
+          "name": "동태 알·이리",
+          "amount": 200,
+          "unit": "g",
+          "reason": "두 재료 합계200g. 각각200g으로 중복 계산하지 않음"
+        }
+      },
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 사용자가 앞서 확인한 동태970g 전체을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Nl7i2biMl0A": {
+      "name": "수육&돈코츠진라면",
+      "category": "면요리",
+      "batch": true,
+      "anchor": "ㅡ수육&돈코츠진라면 레시피 2인분ㅡ",
+      "lines": {},
+      "hold": "수육과 라면의 분리 구성·그릇당 재료와 재사용 육수 확인 필요"
+    },
+    "PlJ0k9MxdPM": {
+      "name": "간장불고기",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ간장불고기 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기600g을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "ODi3tRXubE8": {
+      "name": "양배추 장아찌",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ양배추 장아찌ㅡ",
+      "lines": {}
+    },
+    "gd3sB-0FpAg": {
+      "name": "옥수수샐러드",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ옥수수샐러드 레시피ㅡ",
+      "lines": {}
+    },
+    "c26BTYtkD_c": {
+      "name": "미역국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ미역국 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 국거리230g·물1.6L을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "TKAXjRnc3Bw": {
+      "name": "간장어묵볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ간장어묵볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "m5auLSfT5bs": {
+      "name": "부추김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ부추김치 레시피ㅡ",
+      "lines": {
+        "부추 절인 물": {
+          "omit": "앞서 절인 부추에서 나온 수분 재사용"
+        }
+      }
+    },
+    "awU914TLVeA": {
+      "name": "장칼국수",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ장칼국수 2인분 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": true,
+      "evidence": "원문2인분"
+    },
+    "7WuBIshHd_E": {
+      "name": "순두부 간장양념",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ순두부 간장양념 레시피ㅡ",
+      "lines": {}
+    },
+    "4BawgbCyDWg": {
+      "name": "수제비",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ쫄깃한 수제비 레시피ㅡ",
+      "lines": {
+        "수제비 뜯어넣기": {
+          "omit": "앞서 계량한 반죽 재투입"
+        }
+      },
+      "servings": 3,
+      "explicit": true,
+      "evidence": "원문2~3인분 상한 계산",
+      "range": [
+        2,
+        3
+      ]
+    },
+    "H2IS5kBP9F4": {
+      "name": "매콤가지덮밥",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ매콤가지덮밥 레시피ㅡ",
+      "lines": {},
+      "additionalIngredients": [
+        {
+          "name": "밥",
+          "amount": null,
+          "unit": null,
+          "reason": "2026-12-01 사용자 확인: 원문 재료표에 빠진 밥을 수량 미기재로 보완"
+        }
+      ],
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 가지340g·소고기80g·밥수량미기재을 보고 2인분(추정). 사용자 승인 기존 추정 원칙."
+    },
+    "EINEZO4TAFU": {
+      "name": "마늘종 장아찌",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ마늘쫑 장아찌ㅡ",
+      "lines": {
+        "매실 1/3컵(70g)": {
+          "name": "매실청",
+          "amount": 70,
+          "unit": "g",
+          "reason": "2026-12-01 사용자 확인: 원문 매실은 매실청"
+        }
+      }
+    },
+    "dtUsQhzLCcA": {
+      "name": "애호박채전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ애호박채전 레시피ㅡ",
+      "lines": {}
+    },
+    "8aaxCTtIfus": {
+      "name": "콩나물냉국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ콩나물냉국 레시피ㅡ",
+      "lines": {},
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 콩나물500g·물2.7L을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Q7EXpZxWXTM": {
+      "name": "단호박식혜",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ단호박식혜 레시피ㅡ",
+      "lines": {}
+    },
+    "MGdLIMc0h3Q": {
+      "name": "얼큰 소고기뭇국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ얼큰 소고기뭇국 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소고기250g·물1.6L을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "HdS0FDjp7mQ": {
+      "name": "김치말이국수",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ김치말이국수 레시피ㅡ",
+      "lines": {},
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소면100g을 보고 1인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "fpmycOeuFTo": {
+      "name": "골뱅이 초무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ골뱅이 초무침 레시피ㅡ",
+      "lines": {}
+    },
+    "2zoEzZHiZlk": {
+      "name": "고구마줄기볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ고구마줄기볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "tNGU20kDa0E": {
+      "name": "된장찌개",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ된장찌개 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 물800ml·두부150g·채소을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "7IvW-MZ8y48": {
+      "name": "떡튀김",
+      "category": "간식",
+      "batch": true,
+      "anchor": "ㅡ떡튀김 레시피ㅡ",
+      "lines": {}
+    },
+    "Hs18gw9Ex60": {
+      "name": "알감자 조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ알감자 조림 레시피ㅡ",
+      "lines": {}
+    },
+    "X4vdKe5VtII": {
+      "name": "견과류 잔멸치볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ견과류 잔멸치볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "XGNetHO8vyU": {
+      "name": "도토리 묵사발",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ도토리 묵사발 레시피ㅡ",
+      "lines": {
+        "(육수 1봉지=290g~300g)": {
+          "omit": "앞선 냉면육수3봉지의 봉당 중량 안내, 추가 행 아님"
+        }
+      },
+      "servings": 2,
+      "explicit": true,
+      "evidence": "원문2인분2그릇"
+    },
+    "ODBkTaqBC-U": {
+      "name": "콩국수",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ콩국수 레시피ㅡ",
+      "lines": {
+        "(콩 끓인물 + 물) 1L": {
+          "name": "물",
+          "amount": 1,
+          "unit": "L",
+          "reason": "콩 삶은 물 재사용 포함. 국물 구매 재료 추가 아님"
+        }
+      },
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 콩280g·콩국물1L, 소면 수량 미기재을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "SJC4FNDYClQ": {
+      "name": "간장 진미채볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ간장 진미채볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "vb-10w-pQ1k": {
+      "name": "가지강정",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ가지강정 레시피ㅡ",
+      "lines": {}
+    },
+    "G9IG3Yd2fW4": {
+      "name": "비빔국수",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ비빔국수 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소면200g, 양념장 원문전량 포함을 보고 2인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "40RlAHp5-6A": {
+      "name": "양배추쌈, 쌈된장",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ양배추쌈, 쌈된장 레시피ㅡ",
+      "lines": {}
+    },
+    "sgvXfmjrLSY": {
+      "name": "해물파전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ해물파전 레시피ㅡ",
+      "lines": {}
+    },
+    "V_HuqTCOr2U": {
+      "name": "갈비삼겹",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ갈비삼겹 레시피ㅡ",
+      "lines": {},
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 대패삼겹살250g을 보고 1인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "dUYpq5eTlj0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "lTrS6SXoEdI": {
+      "name": "매실청",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ매실청 레시피ㅡ",
+      "lines": {
+        "청매실 5kg": {
+          "name": "청매실",
+          "amount": 5,
+          "unit": "kg",
+          "reason": "2026-12-01 사용자 승인 구매량"
+        },
+        "씨제거 청매실 3.55kg": {
+          "omit": "사용자 확인: 청매실5kg의 손질후 양. 중복구매 없음"
+        }
+      }
+    },
+    "fT_R1COk5FY": {
+      "name": "생오이 오이지무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ오이지무침 레시피ㅡ",
+      "lines": {}
+    },
+    "zpX4DugqjZ4": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "-3F9LWlA3NY": {
+      "name": "우삼겹 숙주볶음",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ우삼겹 숙주볶음 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 우삼겹150g·숙주250g을 보고 2인분(추정). 사용자 승인 기존 추정 원칙."
+    },
+    "xd0iyhFlvEQ": {
+      "name": "부추전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ부추전 레시피ㅡ",
+      "lines": {}
+    },
+    "bP9qcanA3qA": {
+      "name": "새송이버섯 볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ새송이버섯 볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "PMzl-mDdAJY": {
+      "name": "매콤 돼지껍데기",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ매콤 돼지껍떼기 레시피ㅡ",
+      "lines": {
+        "삶은 껍떼기 300g": {
+          "omit": "사용자 확인 원재료600g을 계량. 조리후 투입량은 별도구매하지 않음"
+        }
+      },
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 사용자 승인 원재료돼지껍데기600g 기준을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "jecTCRtVGyE": {
+      "name": "소시지케첩볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ소세지케찹볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "rLEyOHvGb1Y": {
+      "name": "제육볶음",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ제육볶음 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기600g을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Ot8M973T4S4": {
+      "name": "낙지볶음",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ낙지볶음 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 낙지550g·채소을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "VEAJ1UA1Hnw": {
+      "name": "명이나물 장아찌",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ명이나물 장아찌 레시피ㅡ",
+      "lines": {}
+    },
+    "knuNrzuN4l8": {
+      "name": "고등어조림",
+      "category": "반찬",
+      "batch": false,
+      "anchor": "ㅡ고등어조림 레시피ㅡ",
+      "lines": {
+        "양념장 4스푼": {
+          "omit": "앞에서 계량한 원재료·양념의 나눠 투입"
+        },
+        "고등어": {
+          "omit": "앞에서 계량한 원재료·양념의 나눠 투입"
+        },
+        "남은 양념장 전부": {
+          "omit": "앞에서 계량한 원재료·양념의 나눠 투입"
+        }
+      },
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 고등어3마리700g·무500g을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "b0UAnYbKGMc": {
+      "name": "알타리김치 1단",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ알타리김치 1단 레시피ㅡ",
+      "lines": {}
+    },
+    "0LGAMj1mzy8": {
+      "name": "참나물무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ참나물무침 레시피ㅡ",
+      "lines": {}
+    },
+    "blaAZlqmquo": {
+      "name": "쪽파김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ쪽파김치 레시피ㅡ",
+      "lines": {}
+    },
+    "SQdcs3k_7ys": {
+      "name": "씀바귀무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ씀바귀무침 레시피ㅡ",
+      "lines": {}
+    },
+    "l6DDKsSCvj4": {
+      "name": "순대볶음",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ순대볶음 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 순대500g·채소을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "BKDDIvj_mKM": {
+      "name": "바지락 칼국수",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ바지락 칼국수 레시피(2인분)ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": true,
+      "evidence": "원문2인분"
+    },
+    "DKOvlJkr1Xw": {
+      "name": "목이버섯볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ목이버섯볶음 레시피ㅡ",
+      "lines": {
+        "양념 2스푼": {
+          "omit": "앞서 계량한 건목이버섯·양념 재투입"
+        },
+        "불린목이버섯": {
+          "omit": "앞서 계량한 건목이버섯·양념 재투입"
+        },
+        "양념 전부": {
+          "omit": "앞서 계량한 건목이버섯·양념 재투입"
+        }
+      }
+    },
+    "Ip-j9-cQL0Q": {
+      "name": "돌나물무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ돌나물무침 레시피ㅡ",
+      "lines": {}
+    },
+    "ZUuUNbUlbPI": {
+      "name": "대파김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ대파김치 레시피ㅡ",
+      "lines": {}
+    },
+    "0ZqUDa7Ow3A": {
+      "name": "오징어실채 볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ오징어실채 볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "niiViF8REBs": {
+      "name": "치즈계란찜",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ치즈계란찜 레시피ㅡ",
+      "lines": {}
+    },
+    "zWaIOczz_FQ": {
+      "name": "오곡밥",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ오곡밥 레시피ㅡ",
+      "lines": {
+        "물 - 콩이 안잠기 정도": {
+          "name": "물",
+          "amount": null,
+          "unit": null
+        }
+      },
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 곡류·콩 총량975g(멥쌀75g·찹쌀450g 외6종각75g)을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "3w1MmwHbwN4": {
+      "name": "들깨무나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ들깨무나물 레시피ㅡ",
+      "lines": {}
+    },
+    "zAk9_ijA_xE": {
+      "name": "귤 드레싱",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ귤 드레싱 레시피ㅡ",
+      "lines": {}
+    },
+    "vwxrwMWl_Ak": {
+      "name": "흑임자 드레싱",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ흑임자 드레싱 레시피ㅡ",
+      "lines": {}
+    },
+    "4Sqwvcco8ts": {
+      "name": "매생이굴떡국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ매생이굴떡국 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 떡400g·굴300g·매생이300g을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "NNWA5i7XsP8": {
+      "name": "동태전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ동태전 레시피ㅡ",
+      "lines": {},
+      "hold": "동태전인데 밀가루·달걀이 재료표에 없음. 소금:후추 비율만 있어 확인 필요"
+    },
+    "XFl5Q_Ev-ZQ": {
+      "name": "감자채전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ감자채전 레시피ㅡ",
+      "lines": {}
+    },
+    "aRxRCI95jzw": {
+      "name": "골뱅이듬뿍 소면무침",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ골뱅이듬뿍 소면무침 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": true,
+      "evidence": "원문4인분"
+    },
+    "FsD5ZP_VMUQ": {
+      "name": "새우 미나리전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ새우 미나리전 레시피ㅡ",
+      "lines": {}
+    },
+    "ASjsAtryeeM": {
+      "name": "매콤등갈비찜",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ매콤등갈비찜 레시피ㅡ",
+      "lines": {
+        "청양고추 1~4개": {
+          "name": "청양고추",
+          "amount": 4,
+          "unit": "개",
+          "reason": "2026-12-01 사용자 승인 범위 상한 계산, 원문1~4개 보존"
+        }
+      },
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 뼈 포함 등갈비1.1kg을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "tXWeIRsNgEM": {
+      "name": "배달계란찜",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ배달계란찜 레시피ㅡ",
+      "lines": {}
+    },
+    "hchJTSxatHU": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "YU0QA46Cw44": {
+      "name": "한끼 무생채",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ한끼 무생채 레시피ㅡ",
+      "lines": {}
+    },
+    "LAB-H4FTXzI": {
+      "name": "호박죽",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ호박죽 레시피ㅡ",
+      "lines": {},
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 호박순살2kg·찹쌀1컵·물2L을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "CX2HKXREWoc": {
+      "name": "계란말이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ계란말이 레시피ㅡ",
+      "lines": {}
+    },
+    "66Mre1Gv-t0": {
+      "name": "매생이전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ매생이전 레시피ㅡ",
+      "lines": {}
+    },
+    "q7qkMSA4Tns": {
+      "name": "도라지나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ도라지나물 레시피ㅡ",
+      "lines": {}
+    },
+    "8fvWnSMIT8A": {
+      "name": "잔치국수",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ잔치국수 레시피ㅡ",
+      "lines": {},
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소면100g, 육수는 원문전량 포함을 보고 1인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "mf9KC35SpUQ": {
+      "name": "닭곰탕",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ닭곰탕 레시피ㅡ",
+      "lines": {
+        "닭육수 3스푼": {
+          "omit": "앞에서 만든 닭육수 재사용"
+        }
+      },
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 통닭1kg·무·육수을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "itedTlGxyZ4": {
+      "name": "들깨미역국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ들깨미역국 레시피ㅡ",
+      "lines": {
+        "불린미역": {
+          "omit": "앞서 계량한 건미역20g의 불림후 상태"
+        }
+      },
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 건미역20g·물2L을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "7QVUh2c6Rb0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "_z0-pJS5RZw": {
+      "name": "시래기볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ시래기볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "cg1GlIYD17A": {
+      "name": "스팸 김치볶음밥",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ스팸 김치볶음밥 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 즉석밥420g·스팸200g·달걀2개을 보고 2인분(추정). 사용자 승인 기존 추정 원칙."
+    },
+    "jWLrc2AWhHE": {
+      "name": "새송이무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ새송이무침 레시피ㅡ",
+      "lines": {}
+    },
+    "hcRDal6EDcU": {
+      "name": "청국장",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ청국장 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 콩비지 아닌 청국장180g·두부150g·물550ml을 보고 2인분(추정). 사용자 승인 기존 추정 원칙."
+    },
+    "EMTT_QHn7QM": {
+      "name": "고구마맛탕",
+      "category": "간식",
+      "batch": true,
+      "anchor": "ㅡ고구마맛탕 레시피ㅡ",
+      "lines": {}
+    },
+    "Y7Sm9qypkj0": {
+      "name": "노추 연근조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ연근조림 레시피ㅡ",
+      "lines": {}
+    },
+    "mhEKRg78_SA": {
+      "name": "시금치무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ시금치무침 레시피ㅡ",
+      "lines": {}
+    },
+    "UHzBXCf1sAc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "OLajixiC-3o": {
+      "name": "깻잎순볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ깻잎순볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "Efv6zO3Xplw": {
+      "name": "당귀나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ당귀나물 레시피ㅡ",
+      "lines": {}
+    },
+    "4kyV3zEebp0": {
+      "name": "고들빼기",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ고들빼기 레시피ㅡ",
+      "lines": {}
+    },
+    "pX3DwFd8UeU": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "iW92Cxhg9h0": {
+      "name": "감자계란국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ감자계란국 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 감자300g·달걀3개·물1.2L을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "NkUf2b761tQ": {
+      "name": "생강청",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ생강청 레시피ㅡ",
+      "lines": {}
+    },
+    "Mh82Ylct4Go": {
+      "name": "떡갈비",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ떡갈비 레시피ㅡ",
+      "lines": {},
+      "servings": 10,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소·돼지다짐육 총2kg, 약200g/인을 보고 10인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "wc3DaJ6KTp0": {
+      "name": "가을깍두기",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ가을깍두기 레시피ㅡ",
+      "lines": {
+        "추추 1명": {
+          "omit": "제작자 농담. 식재료 아님"
+        }
+      }
+    },
+    "dLTjc-dr4-k": {
+      "name": "근대 된장국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ근대 된장국 레시피ㅡ",
+      "lines": {},
+      "servings": 5,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 근대330g·물2.2L을 보고 5인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "QODci1JCzJI": {
+      "name": "ABC 주스",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ다이어트 ABC 주스 레시피ㅡ",
+      "lines": {}
+    },
+    "_8i_5AwiAcE": {
+      "name": "숙주나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ숙주나물 레시피ㅡ",
+      "lines": {}
+    },
+    "yccxL3tehyI": {
+      "name": "동그랑땡",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ동그랑땡 레시피ㅡ",
+      "lines": {
+        "오이고추, 깻잎": [
+          {
+            "name": "오이고추"
+          },
+          {
+            "name": "깻잎"
+          }
+        ]
+      }
+    },
+    "zsqSCs4esEo": {
+      "name": "LA갈비",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡLA갈비 레시피ㅡ",
+      "lines": {},
+      "servings": 8,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 뼈 포함LA갈비2.5kg, 약300g/인을 보고 8인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "L59FN0FPfaM": {
+      "name": "간장게장",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ간장게장 레시피ㅡ",
+      "lines": {}
+    },
+    "5Pj5zZ-YhfY": {
+      "name": "궁채장아찌",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ궁채장아찌 레시피ㅡ",
+      "lines": {}
+    },
+    "YjdN-2OAKvk": {
+      "name": "돼지갈비찜",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ돼지갈비찜 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 뼈 포함 돼지갈비1.6kg·채소을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "DnFYoancz18": {
+      "name": "오징어뭇국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ오징어뭇국 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 손질오징어300g·무400g·물1.2L을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "-yeJVpnnhDU": {
+      "name": "꽃게탕",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ꽃게탕 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 꽃게손질전800g·물1.5L을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "3Gk9GvNbZlc": {
+      "name": "배추된장국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ배추된장국 레시피ㅡ",
+      "lines": {},
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 배추600g·물2.5L을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "mEikwzEeS_E": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "vkF2zwi5KG8": {
+      "name": "여름동치미",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ여름동치미 레시피ㅡ",
+      "lines": {}
+    },
+    "igqN6YPx2F0": {
+      "name": "궁채나물볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ궁채볶음볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "dg8OekbNxMo": {
+      "name": "오이지무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ오이지무침 레시피ㅡ",
+      "lines": {
+        "(청양고추는 선택)": {
+          "omit": "앞선 청양고추 선택 여부 안내"
+        }
+      }
+    },
+    "I5HxMj9TsKo": {
+      "name": "도토리묵",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ도토리묵 레시피ㅡ",
+      "lines": {}
+    },
+    "aN98F4yCI5g": {
+      "name": "콩비지찌개",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ콩비지찌개 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기300g·콩비지500g·김치을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "WhpKxwLa9hc": {
+      "name": "노각무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ노각무침 레시피ㅡ",
+      "lines": {}
+    },
+    "ERg7IEO10T8": {
+      "name": "호박고추장찌개",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ호박고추장찌개 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기350g·두부200g·애호박320g을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "UrqYEXNUab4": {
+      "name": "콩자반",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ콩자반 레시피ㅡ",
+      "lines": {}
+    },
+    "9Q72CrG_lFY": {
+      "name": "토마토 제육볶음",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ토마토 제육볶음 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기300g·토마토100g을 보고 2인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "9uVS3kLbAXM": {
+      "name": "애호박전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ애호박전 레시피ㅡ",
+      "lines": {}
+    },
+    "IAZR1Xyq9k8": {
+      "name": "초계국수",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ시원한 초계국수 레시피ㅡ",
+      "lines": {},
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소면90g·닭가슴살160g을 보고 1인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "jWUXaXIX2SA": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "ChUxStT0p-g": {
+      "name": "고춧잎무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ고춧잎무침 레시피ㅡ",
+      "lines": {}
+    },
+    "IxXeEFTf0ZQ": {
+      "name": "김치볶음밥",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ김치볶음밥 레시피ㅡ",
+      "lines": {},
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 즉석밥210g을 보고 1인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "OtQV7OgRB18": {
+      "name": "감자채볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ감자채볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "hwXG3F77F8Y": {
+      "name": "느타리버섯볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ느타리버섯볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "dLv4AjhdMzw": {
+      "name": "대파계란볶음밥",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ대파계란볶음밥 레시피ㅡ",
+      "lines": {},
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 밥60g·두부250g·달걀1개을 보고 1인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Lx6Rvu-vveM": {
+      "name": "화산계란찜",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ화산계란찜 레시피ㅡ",
+      "lines": {}
+    },
+    "NWaCC-3WCas": {
+      "name": "청경채무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ청경채무침 레시피ㅡ",
+      "lines": {}
+    },
+    "AtGAVBl1vrQ": {
+      "name": "카레",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ맛있는카레 레시피ㅡ",
+      "lines": {},
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기400g·감자360g·카레가루100g·물1.5L을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "VuVtYvzqO98": {
+      "name": "수박화채",
+      "category": "간식",
+      "batch": true,
+      "anchor": "ㅡ수박화채 레시피ㅡ",
+      "lines": {}
+    },
+    "4Lje5PclTNI": {
+      "name": "오이냉국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ오이냉국 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 오이160g·물800ml을 보고 2인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "n5xdDLff-MQ": {
+      "name": "바삭한 파전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ바삭한 파전 레시피ㅡ",
+      "lines": {
+        "부침가루 1컵 + 1스푼": [
+          {
+            "name": "부침가루",
+            "amount": 1,
+            "unit": "컵"
+          },
+          {
+            "name": "부침가루",
+            "amount": 1,
+            "unit": "스푼"
+          }
+        ]
+      }
+    },
+    "Psg0M0EsxqI": {
+      "name": "열무김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ열무김치 레시피ㅡ",
+      "lines": {}
+    },
+    "KbVmTP1F_A0": {
+      "name": "더덕구이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ더덕구이 레시피ㅡ",
+      "lines": {
+        "쪽파, 깨": [
+          {
+            "name": "쪽파"
+          },
+          {
+            "name": "참깨"
+          }
+        ]
+      }
+    },
+    "EN0IjTBr2UY": {
+      "name": "곰취나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ곰취나물 레시피ㅡ",
+      "lines": {}
+    },
+    "YEvPkUvJkao": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "HE0Sj3tZjdU": {
+      "name": "오징어볶음",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ오징어볶음 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 오징어600g·채소을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Dz8hrqr3s7w": {
+      "name": "매실 방울토마토",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ매실 방울토마토 레시피ㅡ",
+      "lines": {},
+      "hold": "두 재료 모두 수량 미기재, 기존 제외 원칙"
+    },
+    "Y23-Mncza7o": {
+      "name": "서울식 소불고기",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ서울식 소불고기 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소고기600g·채소·당면을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "KeqRdF2HLo4": {
+      "name": "돌자반",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ돌자반 레시피ㅡ",
+      "lines": {}
+    },
+    "w9PHrswh9jg": {
+      "name": "소고기뭇국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ소고기뭇국 레시피ㅡ",
+      "lines": {},
+      "servings": 5,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소고기300g·무600g·물2L을 보고 5인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "orEjmbaiAjk": {
+      "name": "순두부찌개",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ순두부찌개 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 순두부400g·달걀1개·채소을 보고 2인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Bz9e-shJH4c": {
+      "name": "김치전",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ김치전 레시피ㅡ",
+      "lines": {}
+    },
+    "hjdV5IqpNSc": {
+      "name": "고수겉절이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ고수겉절이 레시피ㅡ",
+      "lines": {}
+    },
+    "jBY9Gnks0t4": {
+      "name": "메추리알 조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ메추리알 조림 레시피ㅡ",
+      "lines": {}
+    },
+    "G0hItYXlc3w": {
+      "name": "건새우볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ건새우볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "H59us4QYu-0": {
+      "name": "오이소박이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ오이소박이 레시피ㅡ",
+      "lines": {}
+    },
+    "NfNqYzcwDx8": {
+      "name": "총각김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ총각김치 레시피ㅡ",
+      "lines": {
+        "물 or 황태육수 1컵(180g)": {
+          "name": "물",
+          "amount": 180,
+          "unit": "g",
+          "reason": "물 선택 기준, 원문 대체가능황태육수 메모 보존"
+        }
+      }
+    },
+    "htJEcQMZGvk": {
+      "name": "아욱된장국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ아욱된장국 레시피ㅡ",
+      "lines": {
+        "다시마 1장, 멸치 한줌": [
+          {
+            "name": "다시마",
+            "amount": 1,
+            "unit": "장"
+          },
+          {
+            "name": "국멸치",
+            "amount": 1,
+            "unit": "줌"
+          }
+        ]
+      },
+      "servings": 5,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 아욱300g·쌀뜨물2L을 보고 5인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "v4o0Q-Dr1WY": {
+      "name": "배추겉절이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ배추겉절이 레시피ㅡ",
+      "lines": {}
+    },
+    "auhXMcM5CXw": {
+      "name": "콩나물국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ콩나물국 레시피ㅡ",
+      "lines": {},
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 콩나물600g·물2.5L을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "iLLaab0NEpc": {
+      "name": "우엉조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ우엉조림 레시피ㅡ",
+      "lines": {
+        "(물엿, 올리고당 대체 가능)": {
+          "omit": "앞선 조청의 대체 안내. 모두 구매 아님"
+        }
+      }
+    },
+    "gOpNHYkq0mQ": {
+      "name": "청포묵무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ청포묵무침 레시피ㅡ",
+      "lines": {}
+    },
+    "z-YdZrB2HbA": {
+      "name": "황태국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ황태국 레시피ㅡ",
+      "lines": {},
+      "servings": 5,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 황태80g·두부200g·달걀2개·물2L을 보고 5인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Zwezc9uw0Sk": {
+      "name": "소고기장조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ소고기장조림 레시피ㅡ",
+      "lines": {}
+    },
+    "DUl0M2g0Gnw": {
+      "name": "간장계란밥",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ간장계란밥 레시피ㅡ",
+      "lines": {
+        "계란 2개 or 3개": {
+          "name": "계란",
+          "amount": 3,
+          "unit": "개",
+          "reason": "2026-12-01 사용자 승인 원문 선택량 중3개로 계산"
+        }
+      },
+      "additionalIngredients": [
+        {
+          "name": "밥",
+          "amount": null,
+          "unit": null,
+          "reason": "2026-12-01 사용자 확인: 원문 재료표에 빠진 밥을 수량 미기재로 보완"
+        }
+      ],
+      "servings": 1,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 달걀3개·밥수량미기재을 보고 1인분(추정). 사용자 승인 기존 추정 원칙."
+    },
+    "lgGjlOaexy8": {
+      "name": "비름나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ비름나물 레시피ㅡ",
+      "lines": {}
+    },
+    "oUS3F8PhajM": {
+      "name": "미나리무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ미나리무침 레시피ㅡ",
+      "lines": {}
+    },
+    "7_P3Vwsg7aI": {
+      "name": "코다리조림",
+      "category": "반찬",
+      "batch": false,
+      "anchor": "ㅡ코다리조림 레시피ㅡ",
+      "lines": {
+        "추추 톡톡톡": {
+          "name": "후추가루",
+          "amount": null,
+          "unit": null,
+          "reason": "2026-12-01 사용자 확인 후추 표기 오타 보완"
+        }
+      },
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 코다리뼈포함1.2kg·무400g을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "PuPCjCr9Kcg": {
+      "name": "수정과",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ수정과 레시피ㅡ",
+      "lines": {},
+      "hold": "호두곶감말이 구성 재료·제조량 확인 필요"
+    },
+    "EqAG01y-UQk": {
+      "name": "머위나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ머위나물 레시피ㅡ",
+      "lines": {}
+    },
+    "r9AQYJkHN2c": {
+      "hold": "공개 재료 댓글 수집 실패: 'NoneType' object has no attribute 'group'"
+    },
+    "-lnx3u9isdA": {
+      "name": "감자탕",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ감자탕 레시피ㅡ",
+      "lines": {},
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지등뼈2kg·시래기400g·감자500g을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "hrzaCtXxfzU": {
+      "name": "고추장아찌",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ고추장아찌 레시피ㅡ",
+      "lines": {}
+    },
+    "2Ktk2-Db2nc": {
+      "name": "옛날식혜",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ옛날식혜 레시피ㅡ",
+      "lines": {
+        "물 3L + 2L": {
+          "name": "물",
+          "amount": 5,
+          "unit": "L",
+          "reason": "동일 단위 원문3L+2L 합계"
+        }
+      }
+    },
+    "WXc-R4xuC20": {
+      "name": "달래장",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ달래장 레시피ㅡ",
+      "lines": {}
+    },
+    "6lUwqBnUD6A": {
+      "name": "냉이된장국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ냉이된장국 레시피ㅡ",
+      "lines": {
+        "국간장 0.5~1스푼": {
+          "name": "국간장",
+          "amount": 1,
+          "unit": "스푼",
+          "reason": "2026-12-01 사용자 승인 범위 상한 계산, 원문0.5~1스푼 보존"
+        }
+      },
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 냉이120g·두부250g·물1.5L을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "WG6LTA7nsks": {
+      "name": "유채나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ유채나물 레시피ㅡ",
+      "lines": {}
+    },
+    "iuHLL_JY8RE": {
+      "name": "닭볶음탕",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ닭볶음탕 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 뼈 포함 닭1kg·감자350g을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "YWNDXymT2_U": {
+      "name": "마늘종무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ마늘쫑무침 레시피ㅡ",
+      "lines": {}
+    },
+    "mMFnhJi7YQ8": {
+      "name": "단호박샐러드",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ단호박샐러드 레시피ㅡ",
+      "lines": {}
+    },
+    "v2DvAE19AeM": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "KTrNzrnv0l8": {
+      "name": "오징어초무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ오징어초무침 레시피ㅡ",
+      "lines": {}
+    },
+    "XHd4GMP2Az0": {
+      "name": "브로콜리 두부무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ브로콜리 두부무침 레시피ㅡ",
+      "lines": {}
+    },
+    "oDAYp-Es6cs": {
+      "name": "파김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ파김치 레시피ㅡ",
+      "lines": {}
+    },
+    "9xtDBXPlxNg": {
+      "name": "방풍나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ방풍나물 레시피ㅡ",
+      "lines": {}
+    },
+    "V3Q55zeSj74": {
+      "name": "아롱사태전골",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ아롱사태전골 레시피ㅡ",
+      "lines": {
+        "참소스,연겨자,청양고추": [
+          {
+            "name": "참소스"
+          },
+          {
+            "name": "연겨자"
+          },
+          {
+            "name": "청양고추"
+          }
+        ],
+        "아롱사태 1kg (미국산)": {
+          "name": "소고기 아롱사태",
+          "amount": 1,
+          "unit": "kg"
+        }
+      },
+      "servings": 5,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 아롱사태1kg·채소1kg 이상을 보고 5인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "OjOB2arTV6Y": {
+      "name": "냉이무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ냉이무침 레시피ㅡ",
+      "lines": {}
+    },
+    "duZYbTXdTUQ": {
+      "name": "수육",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ수육 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 사용자 승인 수육 생고기250g/인, 돼지앞다리1kg을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "NPyg88Oc2kY": {
+      "name": "두부조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ두부조림 레시피ㅡ",
+      "lines": {}
+    },
+    "dQ3qOr2AEL0": {
+      "name": "무말랭이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ무말랭이 레시피ㅡ",
+      "lines": {}
+    },
+    "s6_d93iesrY": {
+      "name": "건부지깽이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ건부지깽이 레시피ㅡ",
+      "lines": {
+        "디포리 or 멸치 10마리": {
+          "name": "디포리",
+          "amount": 10,
+          "unit": "마리",
+          "reason": "2026-12-01 사용자 확인 디포리 선택. 멸치 대체 가능, 원문 단위 유지"
+        },
+        "육수 2/3컵": {
+          "omit": "앞에서 계량한 원재료로 만든 육수 재사용. 추가 구매 육수 없음"
+        }
+      }
+    },
+    "HdDjzFMcx0A": {
+      "name": "건취나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ건취나물 레시피ㅡ",
+      "lines": {
+        "디포리 or 멸치 10개": {
+          "name": "디포리",
+          "amount": 10,
+          "unit": "개",
+          "reason": "2026-12-01 사용자 확인 디포리 선택. 멸치 대체 가능, 원문 단위 유지"
+        },
+        "육수 1컵": {
+          "omit": "앞에서 계량한 원재료로 만든 육수 재사용. 추가 구매 육수 없음"
+        }
+      }
+    },
+    "459JFr4FdPE": {
+      "name": "호박고지",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ호박고지 레시피ㅡ",
+      "lines": {
+        "디포리 or 멸치 10마리": {
+          "name": "디포리",
+          "amount": 10,
+          "unit": "마리",
+          "reason": "2026-12-01 사용자 확인 디포리 선택. 멸치 대체 가능, 원문 단위 유지"
+        },
+        "육수 2/3컵": {
+          "omit": "앞에서 계량한 원재료로 만든 육수 재사용. 추가 구매 육수 없음"
+        }
+      }
+    },
+    "5hC0dT3-Jhc": {
+      "name": "건가지나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ건가지나물 레시피ㅡ",
+      "lines": {
+        "디포리 or 멸치 10마리": {
+          "name": "디포리",
+          "amount": 10,
+          "unit": "마리",
+          "reason": "2026-12-01 사용자 확인 디포리 선택. 멸치 대체 가능, 원문 단위 유지"
+        },
+        "육수 1컵": {
+          "omit": "앞에서 계량한 원재료로 만든 육수 재사용. 추가 구매 육수 없음"
+        }
+      }
+    },
+    "W4U-emm5rXs": {
+      "name": "겨울깍두기",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ겨울깍두기 레시피ㅡ",
+      "lines": {}
+    },
+    "Ny0II7K9-Go": {
+      "name": "소고기 미역국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ소고기 미역국 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 소고기200g·건미역25g·물1.8L을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "Cv7TrW4fna0": {
+      "name": "김치찌개",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ김치찌개 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기350g·김치600g·두부200g을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "lca1oEngaMk": {
+      "name": "어묵볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ어묵볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "QVhhrQdi904": {
+      "name": "도라지초무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ도라지초무침 레시피ㅡ",
+      "lines": {}
+    },
+    "cGrVCv3Uz-c": {
+      "name": "부추겉절이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ부추겉절이 레시피ㅡ",
+      "lines": {}
+    },
+    "OLQcxve-_bE": {
+      "name": "오이부추무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ오이부추무침 레시피ㅡ",
+      "lines": {}
+    },
+    "ftCCgfusrsU": {
+      "name": "나박김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ나박김치 레시피ㅡ",
+      "lines": {
+        "무 1개 1.1(kg)": {
+          "name": "무",
+          "amount": 1.1,
+          "unit": "kg"
+        }
+      }
+    },
+    "o4fpGV99NoQ": {
+      "name": "잡채",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ잡채 레시피ㅡ",
+      "lines": {},
+      "servings": 4,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 당면250g·돼지고기150g·채소을 보고 4인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "rE1Hka8R75I": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "uNs6pQtF7AA": {
+      "name": "소갈비찜",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ소갈비찜 레시피ㅡ",
+      "lines": {},
+      "servings": 5,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 뼈 포함소갈비1.6kg·채소을 보고 5인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "7IbRoGF3DFU": {
+      "name": "떡국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ엄청난떡국 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 떡국떡400g·양지200g·육수1.5L을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "C-LY7KB7URc": {
+      "name": "호박볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ호박볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "-FXPZwrgtZs": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "InRPkggc3Ao": {
+      "name": "깻잎장아찌",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ깻잎장아찌 레시피ㅡ",
+      "lines": {}
+    },
+    "Sy8-E0VVT-o": {
+      "name": "양파장아찌",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ양파장아찌 레시피ㅡ",
+      "lines": {}
+    },
+    "ZwDxCFZ0aHw": {
+      "name": "고추장 멸치볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ고추장 멸치볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "UkwO0ew0CwQ": {
+      "name": "감자조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ감자조림 레시피ㅡ",
+      "lines": {}
+    },
+    "462gCPfAR_Q": {
+      "name": "무생채",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ무생채 레시피ㅡ",
+      "lines": {
+        "무 작은것 1개": {
+          "name": "무",
+          "amount": 1,
+          "unit": "kg",
+          "reason": "바로 다음 행 채썬것기준1kg으로 수량 확인"
+        },
+        "(채썰은 것 기준 1kg)": {
+          "omit": "앞선 무의 중량 안내, 중복행 아님"
+        }
+      }
+    },
+    "Jz6cI51cuEM": {
+      "name": "콩나물무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ콩나물무침 레시피ㅡ",
+      "lines": {},
+      "hold": "흰/빨간콩나물 선택형 고춧가루 추가 여부 확인 필요"
+    },
+    "uFbgNm9zwKY": {
+      "name": "진미채볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ진미채볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "87NlV_hSiy0": {
+      "name": "꽈리고추찜",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ꽈리고추찜 레시피ㅡ",
+      "lines": {}
+    },
+    "EBwvj0dfVro": {
+      "name": "미역줄기볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ미역줄기볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "ZjhBeXRqDbE": {
+      "name": "세발나물무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ세발나물무침 레시피ㅡ",
+      "lines": {}
+    },
+    "1VRiWHNN8Zg": {
+      "name": "고사리나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ고사리나물 레시피ㅡ",
+      "lines": {}
+    },
+    "7KFqOxiKMsE": {
+      "name": "표고버섯볶음",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ표고버섯볶음 레시피ㅡ",
+      "lines": {}
+    },
+    "DKhOHO2SFv0": {
+      "name": "대파제육볶음",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ대파제육볶음 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지고기600g·대파300g을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "_yiX6u6XAz0": {
+      "name": "꼬막무침 양념장",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ꼬막무침 양념장 레시피ㅡ",
+      "lines": {}
+    },
+    "WNZ4611huF4": {
+      "name": "뚝배기 돼지불고기",
+      "category": "메인요리",
+      "batch": false,
+      "anchor": "ㅡ뚝배기 돼지불고기 레시피ㅡ",
+      "lines": {},
+      "servings": 2,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 돼지앞다리살300g을 보고 2인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "WitfU59JOuo": {
+      "name": "봄동된장무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ봄동된장무침 레시피ㅡ",
+      "lines": {}
+    },
+    "Hp03WiRqNoA": {
+      "name": "동지팥죽",
+      "category": "밥·죽",
+      "batch": false,
+      "anchor": "ㅡ동지팥죽 레시피ㅡ",
+      "lines": {
+        "밥솥 40분": {
+          "omit": "조리도구·시간. 식재료 아님"
+        },
+        "믹서로 갈은 팥": {
+          "omit": "앞서 계량한 팥 재투입"
+        },
+        "새알심": {
+          "omit": "앞서 계량한 가루·물로 만든 새알심 재투입"
+        },
+        "불린쌀 반컵": {
+          "name": "불린 쌀",
+          "amount": 0.5,
+          "unit": "컵"
+        }
+      },
+      "servings": 6,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 팥500g·새알심가루400g·쌀반컵을 보고 6인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "pY__SyUK-ew": {
+      "name": "봄동겉절이",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ봄동겉절이 레시피ㅡ",
+      "lines": {}
+    },
+    "yl9w8Rn10UI": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "pThSMIonB-0": {
+      "name": "멸치액젓 들깨무나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ들깨무나물 레시피ㅡ",
+      "lines": {}
+    },
+    "FJjsGdIhKfo": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "G9QYUZwuRiE": {
+      "name": "섬초무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ섬초무침 레시피ㅡ",
+      "lines": {}
+    },
+    "LbL09qt05iM": {
+      "name": "가지나물",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ가지나물 레시피ㅡ",
+      "lines": {}
+    },
+    "oRJgg4VXJJA": {
+      "name": "할머니댁 떡볶이",
+      "category": "면요리",
+      "batch": false,
+      "anchor": "ㅡ할머니댁 떡볶이 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 떡600g·어묵4장을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "7Zn2AQ_qSvE": {
+      "name": "연시드레싱",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ연시드레싱 레시피ㅡ",
+      "lines": {}
+    },
+    "m5S0q2Evw2g": {
+      "name": "생파래무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ생파래무침 레시피ㅡ",
+      "lines": {}
+    },
+    "6nYCmUiG3H0": {
+      "name": "대파 참나물무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ참나물무침 레시피ㅡ",
+      "lines": {}
+    },
+    "VNqu2ovqqxM": {
+      "hold": "공개 재료 댓글 수집 실패: 'NoneType' object has no attribute 'group'"
+    },
+    "21YJg2YIrV0": {
+      "name": "쑥갓두부무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ쑥갓두부무침 레시피ㅡ",
+      "lines": {}
+    },
+    "-q6PZscoj7E": {
+      "name": "참치액 시금치무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ시금치무침 레시피ㅡ",
+      "lines": {}
+    },
+    "hCtbseAA6GY": {
+      "name": "배 생강청",
+      "category": "소스·음료",
+      "batch": true,
+      "anchor": "ㅡ생강청 레시피ㅡ",
+      "lines": {}
+    },
+    "YOTthUl38Zg": {
+      "name": "흑임자연근무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ흑임자연근무침 레시피ㅡ",
+      "lines": {}
+    },
+    "8kn8eAEYPx0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "EOHsiKq9TbY": {
+      "name": "생강 연근조림",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ연근조림 레시피ㅡ",
+      "lines": {
+        "깨, 참기름": [
+          {
+            "name": "참깨"
+          },
+          {
+            "name": "참기름"
+          }
+        ]
+      }
+    },
+    "IQGUaO8il1Y": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "i8FqpIVv_Ts": {
+      "name": "취나물 들깨 된장국",
+      "category": "국·찌개",
+      "batch": false,
+      "anchor": "ㅡ취나물 들깨 된장국 레시피ㅡ",
+      "lines": {},
+      "servings": 3,
+      "explicit": false,
+      "evidence": "2026-12-01 원문 인분 미기재. 물1L·두부150g·취나물30g을 보고 3인분(추정). 사용자 승인 기존 추정 원칙. 원작자 명시 인분 아님."
+    },
+    "fyCYbheKvro": {
+      "name": "깻잎김치",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ깻잎김치 레시피ㅡ",
+      "lines": {}
+    },
+    "nRMzIgsDVzU": {
+      "name": "취나물 된장무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡ취나물 된장무침 레시피ㅡ",
+      "lines": {}
+    },
+    "mh9lp5UUhIM": {
+      "name": "깻잎순무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡㅡㅡ깻잎순무침 레시피ㅡㅡㅡ",
+      "lines": {},
+      "hold": "깻잎순 자체 수량 미기재, 후속 안내와 분리 필요"
+    },
+    "DWOrUEkMiMc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "UkE3rncDdvs": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "OQWIW8mWgtk": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "ZR3TnzqQLos": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "79wiU1lnkDw": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "26jP3xFbpc8": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "nv8XEVkbCkE": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "EF4pJfdBg64": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "MhQDX2xISpo": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "3xWWToCiOIY": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "dDE9nBBoje0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "h39ZwoJx7tY": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "m_pRR8CHjG8": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "NGNBFJnmpeo": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "yavVJvC5M0g": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "S9up4VxaKxg": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "_wwALhv6SdA": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "JkZwkGUfTqQ": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "C1B_aq1wnSI": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "DU9PpAF7XtI": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "ONk968b5xqQ": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "0UOiVOoeFXc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "nir6ZqubOFc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "XqE7S2-lsEQ": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "NJpMla44UYw": {
+      "hold": "공개 재료 댓글 수집 실패: 'NoneType' object has no attribute 'group'"
+    },
+    "qGtTJ7697Ok": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "nuceQMlzKqk": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "fG2pR93GfaY": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "vNTIQmuFc98": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "wK6Ir8zWwPM": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "H461nn9_2Oc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "qqNuIJDNLHU": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "3c4Db_32zcs": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "G8aRrxdFB8Q": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "k0JQBzDGopk": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "KLqLO0D8pl4": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "ZPg_b1BhKbw": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "3xYbcl2bfeM": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "bJZ_1tTua7k": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "N2goWVGBNM0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "JhhOcP-CHr0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "1FEYiYZHPDk": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "ddZTpzHjuuY": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "PGj8jo-M3cc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "veSYWUsLrRI": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "4Tfz0WwlKeM": {
+      "name": "청경채 들깨무침",
+      "category": "반찬",
+      "batch": true,
+      "anchor": "ㅡㅡㅡㅡㅡ청경채 들깨무침 레시피ㅡㅡㅡㅡㅡ",
+      "lines": {}
+    },
+    "xp_KEjXzlxg": {
+      "hold": "공개 재료 댓글 수집 실패: HTTP Error 429: Too Many Requests"
+    },
+    "Ip6UlKJtMyc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "Vjm65lk8Iz0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "2aA4AKyh80U": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "_1hYxdEpQ-4": {
+      "hold": "공개 재료 댓글 수집 실패: HTTP Error 429: Too Many Requests"
+    },
+    "5c73O5EKjoM": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "3d_ebYsZFDI": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "5gZ3q13xgSU": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "rZcUwcPUDH0": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "asYK5rSSm7M": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "CIw-S26G-VE": {
+      "hold": "공개 재료 댓글 수집 실패: HTTP Error 429: Too Many Requests"
+    },
+    "H_xXRsjwsHs": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "--ea3oAb85A": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "LnYK_CyRvyQ": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "60M60vlc_ss": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "Zlz3lygzUvw": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "dEu2sULImEA": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "J0Gx1PXDsA8": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "BrQtIXnv4VQ": {
+      "hold": "공개 재료 댓글 수집 실패: HTTP Error 429: Too Many Requests"
+    },
+    "6mIq9o5FP_c": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "qSXoeIrA4tc": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    },
+    "2fwJrpW_RCY": {
+      "hold": "제작자 재료표 미확보 또는 요리법이 아닌 영상"
+    }
+  }
+}

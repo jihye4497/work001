@@ -14833,5 +14833,261 @@
     "category": "육류·해산물",
     "isSeasoning": false,
     "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-mustard-greens",
+    "name": "돌산갓",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-anchovy-jeot",
+    "name": "멸치진젓",
+    "category": "양념·조미료",
+    "isSeasoning": true,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-pear-juice",
+    "name": "배주스",
+    "category": "두부·계란·기타",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-raw-sugar",
+    "name": "원당",
+    "category": "양념·조미료",
+    "isSeasoning": true,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-tojang",
+    "name": "토장",
+    "category": "양념·조미료",
+    "isSeasoning": true,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-white-soybean",
+    "name": "백태",
+    "category": "두부·계란·기타",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-green-plum",
+    "name": "청매실",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-wild-garlic",
+    "name": "명이나물",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-sseumbagwi",
+    "name": "씀바귀",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-squid-threads",
+    "name": "오징어실채",
+    "category": "육류·해산물",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-tiger-bean",
+    "name": "호랑이콩",
+    "category": "두부·계란·기타",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-millet",
+    "name": "기장",
+    "category": "두부·계란·기타",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-foxtail-millet",
+    "name": "차조",
+    "category": "두부·계란·기타",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-old-pumpkin",
+    "name": "늙은호박",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-godeulppaegi",
+    "name": "고들빼기",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-dry-celtuce",
+    "name": "건궁채",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-cucumber-pickle",
+    "name": "오이지",
+    "category": "두부·계란·기타",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-old-cucumber",
+    "name": "노각",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-pepper-leaves",
+    "name": "고춧잎",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-gomchwi",
+    "name": "곰취",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-dry-green-laver",
+    "name": "건파래",
+    "category": "육류·해산물",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-beef-round",
+    "name": "소고기 홍두깨살",
+    "category": "육류·해산물",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-butterbur-leaf",
+    "name": "머위",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-canola-leaf",
+    "name": "유채",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-bangpung",
+    "name": "방풍",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-beef-heel",
+    "name": "소고기 아롱사태",
+    "category": "육류·해산물",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-dry-pepper-leaves",
+    "name": "건고춧잎",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-soft-persimmon",
+    "name": "연시",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-pollock-roe-milt",
+    "name": "동태 알·이리",
+    "category": "육류·해산물",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-dry-bujikkaengi",
+    "name": "건부지깽이",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-dry-pumpkin",
+    "name": "호박고지",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
+  },
+  {
+    "id": "chuchu-ingredient-dry-eggplant",
+    "name": "건가지",
+    "category": "채소·버섯",
+    "isSeasoning": false,
+    "aliases": [],
+    "isQuickPick": false
   }
 ]
