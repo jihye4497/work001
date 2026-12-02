@@ -45,6 +45,10 @@ test('이전 저장값·알 수 없는 테마는 테마만 초기화하고 선�
  store=createStore(storage);assert.equal(store.draft.selectedTheme,'');assert.deepEqual(store.draft.selectedRecipes,original.selectedRecipes);assert.deepEqual(store.draft.checkedIngredientIds,original.checkedIngredientIds);
  assert.equal(normalizeRecipeTheme('unknown'),'');
  store.reset();assert.equal(store.draft.selectedTheme,'');
+ for(const theme of ['prep','snack']){
+  store.draft.selectedTheme=theme;store.saveDraft();
+  store=createStore(storage);assert.equal(store.draft.selectedTheme,theme);
+ }
 });
 
 test('테마 자료는 검토한 ID·원문명·허용값을 검사하고 원본 계산 자료를 바꾸지 않는다',async()=>{
@@ -69,9 +73,21 @@ test('테마 자료는 검토한 ID·원문명·허용값을 검사하고 원본
   const entry=reviewed.get(recipe.id);
   assert.ok(entry?.reason?.trim(),recipe.id);
   assert.deepEqual(recipe.themes,entry.themes,recipe.id);
-  assert.ok((entry.previousThemes||[]).every(theme=>recipe.themes.includes(theme)),recipe.id);
+  assert.ok((entry.previousThemes||[]).every(theme=>recipe.themes.includes(theme))||entry.removedThemeReason?.trim(),recipe.id);
  }
  for(const theme of RECIPE_THEMES)assert.ok(themes.entries.some(e=>e.themes.includes(theme.id)));
+});
+
+test('수박청과 수박에이드는 요리 준비 대신 간식·음료로 분류한다',async()=>{
+ const raw=JSON.parse(await readFile(new URL('../data/recipes.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(await readFile(new URL('../data/recipe-themes.json',import.meta.url),'utf8'));
+ const result=applyRecipeThemes(raw,catalog);
+ const watermelon=result.filter(recipe=>/수박청|수박에이드|수박주스/.test(recipe.name));
+ assert.ok(watermelon.some(recipe=>recipe.id==='mincook-blog-601'));
+ assert.ok(watermelon.length>=3);
+ watermelon.forEach(recipe=>assert.deepEqual(recipe.themes,['snack'],recipe.id));
+ const prepared=result.find(recipe=>recipe.id==='paik-uAShnbgCLSU');
+ assert.ok(prepared.themes.includes('prep'));
 });
 
 test('테마 재생성은 전체 공개 메뉴의 개별 검토 기록을 빠짐없이 재현한다',()=>{

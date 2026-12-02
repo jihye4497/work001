@@ -407,7 +407,7 @@ test('테마는 둘러보기 위에 표시하고 저장복원·빈 결과 초기
  let {body,saved}=await load('recipes',[],{draft:initial});
  let select=document.getElementById('recipe-theme');
  assert.equal(select.tagName,'select');
- assert.deepEqual(select.children.map(n=>n.textContent),['테마 선택','전체','집밥 한 상','배달 대신','근사한 한 끼','가볍게 한 끼']);
+ assert.deepEqual(select.children.map(n=>n.textContent),['테마 선택','전체','집밥 한 상','배달 대신','근사한 한 끼','가볍게 한 끼','요리 준비','간식·음료']);
  assert.ok(all(body).indexOf(select)<all(body).indexOf(document.getElementById('open-menu-browse')));
  select.value='home';await select.fire('change');
  let current=JSON.parse(saved.get('jmd_draft_v1'));
@@ -430,11 +430,36 @@ test('테마는 둘러보기 위에 표시하고 저장복원·빈 결과 초기
  assert.equal(document.getElementById('menu-search').value,'짜장면');
  assert.ok(menuCards().some(card=>card.textContent.includes('짜장면')));
  assert.equal(document.getElementById('recipe-theme').value,'all');
- const noMatch={...initial,selectedTheme:'light',selectedFoodCategories:['소스·음료']};
+ const noMatch={...initial,selectedIngredientIds:['mfds-ingredient-f27dcdaf2369'],activeInterestIds:['mfds-ingredient-f27dcdaf2369'],activeRecommendationMode:'관심 재료 활용',selectedTheme:'light',selectedFoodCategories:['소스·음료']};
  ({body,saved}=await load('recipes',[],{draft:noMatch}));
  assert.ok(body.textContent.includes('선택한 테마에 맞는 추천 메뉴가 없어요.'));
  await document.getElementById('clear-recipe-theme').click();
  assert.equal(document.getElementById('recipe-theme').value,'all');assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes,initial.selectedRecipes);
+});
+
+test('요리 준비·간식 음료 테마는 수박청 검색을 구분하고 기존 장보기 조건을 보존',async()=>{
+ const initial={schemaVersion:1,selectedIngredientIds:['onion','potato'],activeInterestIds:['potato'],selectedRecipes:[{recipeId:'paik-qWbHSOplcvY',times:2,servings:3}],activeRecommendationMode:'관심 재료 활용',checkedIngredientIds:[],selectedFoodCategories:['국·찌개']};
+ const {saved}=await load('recipes',[],{draft:initial,pantry:['onion']});
+ let select=document.getElementById('recipe-theme');
+ assert.ok(select.children.some(option=>option.value==='prep'&&option.textContent==='요리 준비'));
+ assert.ok(select.children.some(option=>option.value==='snack'&&option.textContent==='간식·음료'));
+ await searchMenus('수박청');
+ const before=JSON.parse(saved.get('jmd_draft_v1'));
+ const preferences=saved.get('jmd_recipe_preferences_v1');
+ select=document.getElementById('recipe-theme');select.value='prep';await select.fire('change');
+ assert.equal(menuCards().length,0);
+ assert.match(document.getElementById('menu-results').textContent,/검색 결과가 없어요/);
+ assert.equal(document.getElementById('menu-search').value,'수박청');
+ assert.equal(document.getElementById('menu-browse-panel').hidden,false);
+ select=document.getElementById('recipe-theme');select.value='snack';await select.fire('change');
+ assert.ok(menuCards().some(card=>find(card,node=>node.tagName==='h3'&&node.textContent==='수박청 & 수박에이드')));
+ assert.equal(document.getElementById('menu-search').value,'수박청');
+ assert.equal(document.getElementById('menu-browse-panel').hidden,false);
+ assert.equal(document.getElementById('recommendation-filters').hidden,true);
+ const after=JSON.parse(saved.get('jmd_draft_v1'));
+ assert.equal(after.selectedTheme,'snack');
+ assert.deepEqual({...after,selectedTheme:before.selectedTheme},before);
+ assert.equal(saved.get('jmd_recipe_preferences_v1'),preferences);
 });
 
 test('빈 검색어 둘러보기·한 글자 검색·더 보기·추천 제외 무시와 모든 재료 장보기 연결',async()=>{
