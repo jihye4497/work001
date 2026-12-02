@@ -1,11 +1,10 @@
-import {isOfferedRecipe} from './catalog-exclusions.js';
 import { ingredientDisplayName } from './ingredient-display-names.js';
 import { ingredientIcon } from './ingredient-icons.js';
 import { recipeSource } from './recipe-sources.js';
 import { BROWSE_CATEGORIES, BROWSE_SUBCATEGORIES, browseIngredients, seasonalIngredients } from './ingredient-browse.js';
 import { syncMenuIngredients } from './menu-ingredients.js';
 import { loadData, CATEGORIES, searchIngredients } from './ingredients.js';
-import { MODES, MODE_LABELS, MODE_DESCRIPTIONS, recommend, pageResults, searchMenus, recipeAvailability, replacementsFor } from './recommendations.js';
+import { MODES, MODE_LABELS, MODE_DESCRIPTIONS, recommend, pageResults, browseMenus, replacementsFor } from './recommendations.js';
 import { aggregate, selectedServings, totalText, quantity, selectedCopyText, partitionShoppingRows, preparationText, recipeMaterialNames } from './shopping-list.js';
 import { createStore } from './storage.js';
 import { el, button, link, empty } from './ui.js';
@@ -30,6 +29,7 @@ let storage;
 try { storage = window.localStorage; } catch { storage = { getItem() { throw new Error(); }, setItem() { throw new Error(); } }; }
 const store = createStore(storage);
 let data, visible = 8, toastTimer, selectedExpanded = false;
+let menuBrowseOpen = Boolean(store.draft.menuQuery.trim()), browseVisible = 8;
 let selectedDrawerOpen = false, excludedShoppingOpen = false;
 const expandedIngredients = new Set();
 let ingredientTab = new URLSearchParams(location.search).get('tab') === 'planned' ? 'planned' : 'pantry';
@@ -50,7 +50,7 @@ if (!store.configured && ['ingredients', 'recipes', 'shopping-list'].includes(pa
   warningArea.append(el('p', { class: 'notice' }, [link('홈에서 식사 인원과 우리 집 재료를 확인해 주세요.', url('index.html'))]));
 }
 
-function resetVisible() { visible = 8; }
+function resetVisible() { visible = 8; browseVisible = 8; }
 let openRecipeInfo=null;
 function closeRecipeInfo(restoreFocus=false) {
   if(!openRecipeInfo)return;
@@ -353,7 +353,7 @@ function drawIngredients() {
     el('div',{class:'actions'},link('추천 메뉴 →',url('recipes.html'),'button primary')));
 }
 
-function addMenu(recipe, replacements = {}, fromSearch = false) {
+function addMenu(recipe, replacements = {}) {
   if(store.draft.selectedRecipes.some(s=>s.recipeId===recipe.id)||document.getElementById('add-menu-dialog'))return;
   const trigger=document.activeElement;
   const selection={recipeId:recipe.id,times:1,servings:store.settings['기본 식사 인원'],...(Object.keys(replacements).length?{ingredientReplacements:replacements}:{})};
@@ -374,8 +374,8 @@ function addMenu(recipe, replacements = {}, fromSearch = false) {
       button('네, 담기',()=>{
         if(confirmed)return;confirmed=true;
         if(!store.draft.selectedRecipes.some(s=>s.recipeId===recipe.id))store.draft.selectedRecipes.push(selection);
-        if(fromSearch)store.draft.menuQuery='';
-        resetVisible();save();drawRecipes();dialog.close();focus(fromSearch?'menu-search':'results-title');
+        if(!menuBrowseOpen)resetVisible();
+        save();drawRecipes();dialog.close();focus(menuBrowseOpen?'menu-browse-title':'results-title');
       },'primary',{id:'confirm-add-menu'})
     ])
   ]);
@@ -415,16 +415,35 @@ function drawRecipes() {
       resetVisible();save();drawRecipes();focus(`food-${index}`);
     }, checked?'secondary selected':'secondary', {id:`food-${index}`, 'aria-label':category,'aria-pressed':String(checked)});
   }));
-  const input = el('input', {id:'menu-search', type:'search', value:store.draft.menuQuery, maxLength:200, placeholder:'먹고 싶은 메뉴가 있으신가요?', autocomplete:'off', 'aria-controls':'menu-search-list'});
+  const input = el('input', {id:'menu-search', type:'search', value:store.draft.menuQuery, maxLength:200, placeholder:'먹고 싶은 메뉴가 있으신가요?', autocomplete:'off', 'aria-label':'메뉴 이름 검색', 'aria-controls':'menu-results'});
   function clearMenuSearch(){
-    store.draft.menuQuery='';input.value='';resetVisible();save();renderResults();input.focus();
+    store.draft.menuQuery='';input.value='';browseVisible=8;save();renderResults();input.focus();
   }
   const clearSearch=button(el('span',{'aria-hidden':'true'},'×'),clearMenuSearch,'menu-search-clear',{id:'clear-menu-search','aria-label':'검색어 지우기',title:'검색어 지우기',hidden:!input.value.length});
-  const offeredMenuCount=data.recipes.filter(isOfferedRecipe).length;
-  const searchTotal=el('span',{class:'menu-search-total',role:'status','aria-label':'전체 메뉴 수'},`${offeredMenuCount}개`);
-  const searchList=el('section',{id:'menu-search-list',class:'menu-search-list',hidden:true,'aria-label':'전체 메뉴 검색 결과'});
+  const searchTotal=el('span',{class:'menu-search-total',role:'status','aria-label':'전체 메뉴 수'});
+  const openerCount=el('span',{class:'menu-browse-count'});
+  const openBrowse=button([
+    el('span',{class:'menu-browse-label'},'메뉴 둘러보기 · 이름 검색'),
+    openerCount,el('span',{class:'menu-browse-chevron','aria-hidden':'true'})
+  ],()=>{menuBrowseOpen=true;browseVisible=8;renderResults();focus('close-menu-browse');},'menu-browse-open',{
+    id:'open-menu-browse','aria-expanded':'false','aria-controls':'menu-browse-panel'
+  });
+  function closeMenuBrowse(){
+    menuBrowseOpen=false;store.draft.menuQuery='';input.value='';browseVisible=8;
+    save();renderResults();focus('open-menu-browse');
+  }
+  const browsePanel=el('section',{id:'menu-browse-panel',class:'menu-browse-panel','aria-labelledby':'menu-browse-title',hidden:true},[
+    el('div',{class:'menu-browse-heading'},[
+      el('h2',{id:'menu-browse-title',tabIndex:-1},'메뉴 둘러보기'),
+      button('닫기',closeMenuBrowse,'secondary menu-browse-close',{id:'close-menu-browse'})
+    ]),
+    el('p',{class:'muted menu-browse-help'},'재료 조건 없이 메뉴를 골라보세요.'),
+    el('div',{class:'menu-search-field'},[input,el('div',{class:'menu-search-tools'},[searchTotal,clearSearch])])
+  ]);
   const selectedTheme=normalizeRecipeTheme(store.draft.selectedTheme);
   const theme=selectedTheme==='all'?'':selectedTheme;
+  const themeMenus=browseMenus(data.recipes,'',theme);
+  openerCount.textContent=`${themeMenus.length}개`;
   const themeSelect=el('select',{id:'recipe-theme','aria-controls':'menu-results'},[
     el('option',{value:'',disabled:true},'테마 선택'),el('option',{value:'all'},'전체'),...RECIPE_THEMES.map(t=>el('option',{value:t.id},t.label))
   ]);
@@ -433,85 +452,56 @@ function drawRecipes() {
     store.draft.selectedTheme=normalizeRecipeTheme(themeSelect.value);
     resetVisible();save();drawRecipes();focus('recipe-theme');
   });
-  const browseControls=el('div',{id:'recommendation-filters'},[
-    el('div',{class:'recipe-theme-picker'},[
+  const themePicker=el('div',{class:'recipe-theme-picker'},[
       el('div',{class:'recipe-theme-row'},[el('label',{htmlFor:'recipe-theme'},'오늘은 어떤 한 끼?'),themeSelect]),
       theme?el('p',{class:'muted recipe-theme-description'},RECIPE_THEMES.find(t=>t.id===theme).description):null
-    ]),
+  ]);
+  const browseControls=el('div',{id:'recommendation-filters'},[
     el('div',{class:'food-kinds'},[el('span',{class:'flow-heading'},'음식 종류'),filters]),
     modeIndex===1?el('div',{class:'interest-section'},[el('div',{class:'section-heading'},[interestHeading,el('div',{class:'interest-actions'},[toggleAllInterests,link('재료 수정',url('ingredients.html?tab=planned'))])]),interests.length?interestChips:link('장바구니 재료 고르기',url('ingredients.html?tab=planned'))]):null
   ]);
   const content = el('div', {id:'menu-results'});
+  let cardAddButtons=[];
   const resultTitle=el('h2',{id:'results-title',class:'flow-heading',tabIndex:-1},'추천 메뉴');
   const resultCount=el('span',{class:'muted',role:'status'});
   const resultHeading=el('div',{class:'section-heading results-heading'},[resultTitle,resultCount]);
   function renderResults() {
     closeRecipeInfo();
     const query = store.draft.menuQuery.trim();
-    const results = query ? searchMenus(data.recipes,query).map(recipe => {
-      const availability = recipeAvailability(recipe,data.ingredients,store.pantryIngredientIds);
-      return {recipe, reasons:[`우리 집 재료 ${availability.owned.length}종 · 구매할 재료 ${availability.buy.length}종`, availability.buy.length ? `구매할 재료: ${availability.buy.join('·')}` : '양념·조미료는 장보기 목록에서 확인해 주세요.'], replacements:replacementsFor(recipe,data.ingredients,[...store.draft.selectedIngredientIds,...store.pantryIngredientIds])};
-    }) : recommend(data.ingredients,data.recipes,store.draft,store.excludedRecipeIds,store.pantryIngredientIds);
+    const results = menuBrowseOpen
+      ? (query?browseMenus(data.recipes,query,theme):themeMenus).map(recipe=>({recipe}))
+      : recommend(data.ingredients,data.recipes,store.draft,store.excludedRecipeIds,store.pantryIngredientIds);
     if(modeIndex===1) {
       const hasSelection=interests.some(i=>store.draft.activeInterestIds.includes(i.id));
       interestHeading.textContent=!hasSelection?'이번 요리에 어떤 재료를 쓸까요?':query||results.length?'고른 재료가 모두 들어가는 메뉴를 찾아요.':'재료를 줄이거나 음식 종류를 바꿔 보세요.';
     }
-    const slice = pageResults(results,visible);
-    resultTitle.textContent=query?'메뉴 검색 결과':'추천 메뉴';
+    const slice = pageResults(results,menuBrowseOpen?browseVisible:visible);
+    resultTitle.textContent=menuBrowseOpen?(query?'메뉴 검색 결과':'메뉴 둘러보기'):'추천 메뉴';
     resultCount.textContent=`${results.length}개`;
-    resultHeading.hidden=Boolean(query);
-    searchTotal.textContent=query?`검색 결과 ${results.length}개`:`${offeredMenuCount}개`;
+    resultHeading.hidden=menuBrowseOpen;
+    searchTotal.textContent=query?`검색 결과 ${results.length}개`:`${results.length}개`;
     searchTotal.setAttribute('aria-label',query?'검색 결과 수':'전체 메뉴 수');
     clearSearch.hidden=!input.value.length;
-    searchList.hidden=!query;
-    input.setAttribute('aria-expanded',String(Boolean(query)));
-    browseControls.hidden=Boolean(query);
-    content.hidden=Boolean(query);
-    if(query) {
-      const choices=slice.items.map(({recipe,replacements})=>{
-        const added=store.draft.selectedRecipes.some(s=>s.recipeId===recipe.id);
-        return button([el('span',{class:'search-menu-name search-result-name'},recipe.name),el('span',{class:'search-result-status'},added?'✓ 담김':'담기 +'),el('span',{class:'search-result-meta'},servingLabel(recipe))],()=>{
-          addMenu(recipe,replacements,true);
-        },'search-menu-option',{disabled:added,'aria-label':`${recipe.name} ${added?'담김':'담기'}`});
-      });
-      choices.forEach((choice,index)=>choice.addEventListener('keydown',event=>{
-        if(event.key==='Escape'){event.preventDefault();clearMenuSearch();return;}
-        if(!['ArrowDown','ArrowUp'].includes(event.key))return;
-        event.preventDefault();const enabled=choices.filter(b=>!b.disabled),current=enabled.indexOf(choice);
-        const next=enabled[current+(event.key==='ArrowDown'?1:-1)];if(next)next.focus();else input.focus();
-      }));
-      searchList.replaceChildren(...[
-        ...choices.map((choice,index)=>el('div',{class:'search-menu-entry'},[choice,sourceLabel(slice.items[index].recipe)])),
-        !choices.length?el('p',{class:'muted'},'검색 결과가 없어요. 다른 메뉴 이름을 입력해 주세요.'):null,
-        slice.hasMore?button('검색 결과 더 보기',()=>{visible+=8;renderResults();},'secondary list-more'):null
-      ].filter(Boolean));
-      // Size for six actual rows, including wrapped names and source labels.
-      const fitSearchRows=()=>{
-        if(searchList.hidden)return;
-        const rows=[...searchList.children].filter(node=>node.className==='search-menu-entry').slice(0,6);
-        const height=rows.reduce((sum,row)=>sum+(row.getBoundingClientRect?.().height||0),0);
-        if(rows.length&&height>0)searchList.style.maxHeight=`${Math.ceil(height+2)}px`;
-      };
-      if(typeof requestAnimationFrame==='function')requestAnimationFrame(fitSearchRows);
-      if(document.fonts?.ready)document.fonts.ready.then(fitSearchRows);
-      return;
-    }
-    searchList.replaceChildren();
-    const cards = slice.items.map(({recipe,reasons,replacements}) => {
+    openBrowse.hidden=menuBrowseOpen;
+    openBrowse.setAttribute('aria-expanded',String(menuBrowseOpen));
+    browsePanel.hidden=!menuBrowseOpen;
+    tabs.hidden=menuBrowseOpen;
+    browseControls.hidden=menuBrowseOpen;
+    cardAddButtons=[];
+    const cards = slice.items.map(({recipe,replacements=replacementsFor(recipe,data.ingredients,[...store.draft.selectedIngredientIds,...store.pantryIngredientIds])}) => {
       const added = store.draft.selectedRecipes.some(s=>s.recipeId===recipe.id);
       const materials=recipeMaterialNames(recipe,data.ingredients,store.pantryIngredientIds,replacements);
+      const addButton=button(added?'담김':'담기 +',()=>addMenu(recipe,replacements),'primary',{disabled:added,'aria-label':`${recipe.name} 담기`});
+      cardAddButtons.push(addButton);
       return el('article', {class:'recipe-card panel'}, [
         showRecipeImages && recipe.imagePath ? el('div',{class:'recipe-visual'},[el('img', {src:recipe.imagePath, alt:'', loading:'lazy', decoding:'async', referrerPolicy:'no-referrer', width:480, height:300, class:'recipe-image', onerror:event=>{event.target.hidden=true;const visual=event.target.closest?.('.recipe-visual');if(visual)visual.hidden=true;}}),recipe.imageKind==='generated'?el('span',{class:'ai-image-label'},'AI 생성 이미지'):null]) : null,
         el('h3', {},recipe.name), sourceLabel(recipe), el('p', {class:'muted recipe-meta'},servingLabel(recipe)),
-        el('div', {class:'recipe-card-actions'}, [button(added?'담김':'담기 +', () => {
-          addMenu(recipe,replacements);
-        }, 'primary', {disabled:added, 'aria-label':`${recipe.name} 담기`}),
-        recipeInfo(recipe,materials)])
+        el('div', {class:'recipe-card-actions'}, [addButton,recipeInfo(recipe,materials)])
       ]);
     });
     content.replaceChildren(...[
-      cards.length ? el('div',{class:'card-grid'},cards) : query
-        ? empty('검색 결과가 없어요.','메뉴 이름을 짧게 바꿔 검색해 주세요.')
+      cards.length ? el('div',{class:'card-grid'},cards) : menuBrowseOpen
+        ? empty(query?'검색 결과가 없어요.':'선택한 테마에 등록된 메뉴가 없어요.',query?'메뉴 이름을 짧게 바꾸거나 테마를 전체로 바꿔 보세요.':'다른 테마를 선택해 보세요.')
         : theme && (modeIndex===0 || interests.some(i=>store.draft.activeInterestIds.includes(i.id)))
           ? el('div',{class:'empty'},[
             el('h2',{},'선택한 테마에 맞는 추천 메뉴가 없어요.'),
@@ -523,23 +513,20 @@ function drawRecipes() {
             ? empty('선택한 재료를 모두 활용한 추천 메뉴가 없어요.','재료를 줄이거나 음식 종류를 바꿔 보세요.')
             : el('div',{class:'empty'},el('p',{},'재료를 고르면 추천 메뉴가 여기에 보여요.'))
           : empty('현재 조건에 맞는 추천 메뉴가 없어요.','장바구니 재료를 선택하거나 음식 종류를 바꿔 주세요. 메뉴 이름으로 직접 검색할 수도 있어요.'),
-      slice.hasMore ? button('더 보기',()=>{visible+=8;renderResults();focus('more');},'secondary',{id:'more'}) : null,
+      slice.hasMore ? button('더 보기',()=>{if(menuBrowseOpen)browseVisible+=8;else visible+=8;renderResults();focus('more');},'secondary',{id:'more'}) : null,
       showRecipeImages && slice.items.some(item=>item.recipe.imagePath&&item.recipe.imageKind!=='generated')?el('p',{class:'photo-credit'},link('사진 출처 · 식품의약품안전처', 'https://www.data.go.kr/data/15060073/openapi.do')):null].filter(Boolean));
   }
   input.addEventListener('keydown',event=>{
     if(event.isComposing)return;
-    if(event.key==='Escape'){event.preventDefault();clearMenuSearch();return;}
-    if(['ArrowDown','Enter'].includes(event.key)&&!searchList.hidden){const first=[...searchList.children].flatMap(node=>[node,...node.children]).find(node=>node.className?.includes('search-menu-option')&&!node.disabled);if(first){event.preventDefault();first.focus();}}
+    if(event.key==='Escape'){event.preventDefault();closeMenuBrowse();return;}
+    if(['ArrowDown','Enter'].includes(event.key)&&menuBrowseOpen){const first=cardAddButtons.find(button=>!button.disabled);if(first){event.preventDefault();first.focus();}}
   });
-  input.addEventListener('input',()=>{store.draft.menuQuery=input.value.slice(0,200);resetVisible();save();renderResults();});
+  input.addEventListener('input',()=>{menuBrowseOpen=true;store.draft.menuQuery=input.value.slice(0,200);browseVisible=8;save();renderResults();});
   host.replaceChildren(
     el('section',{id:'recommendations-panel','aria-label':'추천 메뉴와 검색'},[
       el('section',{class:'recommendation-controls'},[
-        tabs,
-        el('label',{htmlFor:input.id,class:'flow-heading'},'전체 메뉴 검색'),
-        el('div',{class:'menu-search-group'},[
-          el('div',{class:'menu-search-field'},[input,el('div',{class:'menu-search-tools'},[searchTotal,clearSearch])]),searchList
-        ]),browseControls
+        themePicker,
+        el('div',{class:'menu-search-group'},[openBrowse,browsePanel]),tabs,browseControls
       ]),el('div',{id:'recipe-feedback',role:'status','aria-live':'polite'}),
       resultHeading,content
     ]),
@@ -561,7 +548,7 @@ function excludeRecipe(recipe) {
     el('p',{id:'recipe-exclusion-message'},'설정의 ‘제외한 메뉴 관리’에서 해제할 수 있어요.'),
     el('div',{class:'actions'},confirm)
   ]);
-  dialog.addEventListener('close',()=>{dialog.remove();focus(`mode-${MODES.indexOf(store.draft.activeRecommendationMode)}`);});
+  dialog.addEventListener('close',()=>{dialog.remove();focus(menuBrowseOpen?'menu-browse-title':`mode-${MODES.indexOf(store.draft.activeRecommendationMode)}`);});
   document.body.append(dialog);dialog.showModal();confirm.focus();
 }
 

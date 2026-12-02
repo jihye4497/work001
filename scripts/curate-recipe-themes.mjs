@@ -1,17 +1,25 @@
-// Initial reviewed IDs only. Never infer themes for new recipes by keyword.
+// Publish explicit editorial decisions only; no automatic theme inference or fallback.
 import {readFile,writeFile} from 'node:fs/promises';
+import {isDeepStrictEqual} from 'node:util';
 import {isOfferedRecipe} from '../js/catalog-exclusions.js';
-import {applyRecipeThemes} from '../js/recipe-themes.js';
+import {applyRecipeThemes,RECIPE_THEMES} from '../js/recipe-themes.js';
+
 const recipes=JSON.parse(await readFile('data/recipes.json','utf8'));
-const groups={
- home:['paik-ffuakdFmuh4','paik-Eino3yP-Wk0','paik-vG07DHeNH9c','paik-dXN1dlsYdJI','caden-6Ljb9ZqAmF8','caden-mw7pftQHqlQ','caden-SNimRYX9YaQ','caden-u3v0zLwySd4','eonam-As8bN8Yr8oQ','mincook-blog-717','mincook-blog-713','mincook-blog-681','mincook-blog-12','mincook-blog-7','chuchu-tNGU20kDa0E','chuchu-CX2HKXREWoc','chuchu-w9PHrswh9jg','chuchu-NPyg88Oc2kY','chuchu-Cv7TrW4fna0','chuchu-UkwO0ew0CwQ','chuchu-462gCPfAR_Q','chuchu-NWaCC-3WCas','chuchu-XHd4GMP2Az0','chuchu-21YJg2YIrV0','mincook-blog-698','mincook-blog-31','chuchu-rLEyOHvGb1Y','paik-eIo2BaE6LxI','chuchu-IxXeEFTf0ZQ'],
- delivery:['paik-8uwmFQH614M','caden-XyKLtcJt-Uw','mincook-blog-695','mincook-blog-17','mincook-blog-698','mincook-blog-31','chuchu-rLEyOHvGb1Y','mincook-blog-79','paik-eIo2BaE6LxI','chuchu-IxXeEFTf0ZQ','paik--yCwkUS0ECE','paik-py6778lywEg','paik-wM9hbmwCpdc','paik-t4Es8mwdYlE','paik-HChukhwE1do','paik-2HZO-YNHFPk','caden-3SlGinJp_Kc','eonam-y0Nm-jXZYzQ','eonam-XnEANwySB6w','eonam-kdhAx2GrZcQ','mincook-blog-528','mincook-blog-389','mincook-blog-237','mincook-blog-234','mincook-blog-100','mincook-blog-72'],
- special:['paik-7cCAlN06WPc','mincook-blog-612','paik-JxWbJX-UNwY','paik-ohihzV6Z85k','paik-GsnwEVsotdU','paik-OgMi1KTPzJY','caden-zoqdukpn6IE','caden-PyCFeiM3ikk','caden-rnj5L0xTYEU','mincook-blog-766','mincook-blog-736','mincook-blog-551','mincook-blog-523','mincook-blog-503','mincook-blog-497','mincook-blog-443','mincook-blog-222'],
- light:['chuchu-NWaCC-3WCas','chuchu-XHd4GMP2Az0','chuchu-21YJg2YIrV0','moony-ALeW6Kk6M0c','moony-Gja3ptBJY5E','moony-FBcTIeEJw7Q','moony-2uo450zVAIY','moony-9V5Mo_OaSBg','moony-fVTnNxSBjxY']
+const review=JSON.parse(await readFile('data/source/recipe-theme-review.json','utf8'));
+if(!Array.isArray(review.entries)||review.entries.some(entry=>typeof entry.reason!=='string'||!entry.reason.trim()))throw Error('메뉴별 테마 분류 근거를 확인해 주세요.');
+const offered=recipes.filter(isOfferedRecipe),offeredIds=new Set(offered.map(recipe=>recipe.id));
+if(review.entries.some(entry=>!offeredIds.has(entry.recipeId)))throw Error('공개 메뉴의 테마만 등록해 주세요.');
+if(review.entries.some(entry=>(entry.previousThemes||[]).some(theme=>!entry.themes.includes(theme))))throw Error('기존 테마의 변경 근거를 확인해 주세요.');
+const byId=new Map(review.entries.map(entry=>[entry.recipeId,entry]));
+if(byId.size!==review.entries.length)throw Error('메뉴 테마 분류가 중복됐어요.');
+const catalog={
+ reviewedOn:review.reviewedOn,
+ note:'모든 공개 메뉴에 한 가지 이상 지정한 편집 테마. 메뉴명·등록 재료·사용 맥락을 검토했으며 중복 테마를 허용한다. 영양·건강 등급이나 원작자의 분류가 아니다.',
+ entries:offered.map(recipe=>byId.get(recipe.id)).filter(Boolean).map(({recipeId,name,themes})=>({recipeId,name,themes}))
 };
-const entries=new Map();
-for(const [theme,ids]of Object.entries(groups))for(const id of ids){const r=recipes.find(r=>r.id===id);if(!r||!isOfferedRecipe(r))throw Error(`공개 원문 메뉴 확인 필요: ${id}`);if(!entries.has(id))entries.set(id,{recipeId:id,name:r.name,themes:[]});entries.get(id).themes.push(theme);}
-const catalog={reviewedOn:'2026-12-02',note:'메뉴명·등록 재료표를 검토한 초기 편집 테마. 중복 테마 허용. 영양·건강 등급이 아니며 미분류 메뉴는 전체에서만 표시.',entries:[...entries.values()]};
-applyRecipeThemes(recipes,catalog);
-await writeFile('data/recipe-themes.json',JSON.stringify(catalog,null,2)+'\n');
-console.log(JSON.stringify({reviewed:entries.size,perTheme:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.length]))}));
+const tagged=applyRecipeThemes(recipes,catalog).filter(isOfferedRecipe);
+if(process.argv.includes('--check')){
+ const current=JSON.parse(await readFile('data/recipe-themes.json','utf8'));
+ if(!isDeepStrictEqual(current,catalog))throw Error('테마 검토 기록과 공개 자료가 달라요.');
+}else await writeFile('data/recipe-themes.json',JSON.stringify(catalog,null,2)+'\n');
+console.log(JSON.stringify({offered:offered.length,reviewed:tagged.length,unclassified:tagged.filter(recipe=>!recipe.themes.length).length,perTheme:Object.fromEntries(RECIPE_THEMES.map(theme=>[theme.label,tagged.filter(recipe=>recipe.themes.includes(theme.id)).length]))}));

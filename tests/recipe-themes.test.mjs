@@ -1,16 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {RECIPE_THEMES,applyRecipeThemes,normalizeRecipeTheme} from '../js/recipe-themes.js';
 import {recommend,searchMenus,MODES} from '../js/recommendations.js';
 import {createStore,defaultDraft,KEYS} from '../js/storage.js';
+import {isOfferedRecipe} from '../js/catalog-exclusions.js';
 const ingredients=[{id:'tofu',name:'두부',aliases:[],isSeasoning:false},{id:'onion',name:'양파',aliases:[],isSeasoning:false}];
-const recipes=['a','b','c'].map((id,i)=>({id,name:['두부 요리','양파두부 요리','미분류 요리'][i],baseServings:1,foodCategories:['반찬'],ingredients:[{ingredientId:'tofu',amount:100,unit:'g',note:null},...(i===1?[{ingredientId:'onion',amount:50,unit:'g',note:null}]:[])]}));
-const catalog={entries:[{recipeId:'a',name:'두부 요리',themes:['home','light']},{recipeId:'b',name:'양파두부 요리',themes:['delivery']}]};
+const recipes=['a','b','c'].map((id,i)=>({id,name:['두부 요리','양파두부 요리','두부 특별 요리'][i],baseServings:1,foodCategories:['반찬'],ingredients:[{ingredientId:'tofu',amount:100,unit:'g',note:null},...(i===1?[{ingredientId:'onion',amount:50,unit:'g',note:null}]:[])]}));
+const catalog={entries:[{recipeId:'a',name:'두부 요리',themes:['home','light']},{recipeId:'b',name:'양파두부 요리',themes:['delivery']},{recipeId:'c',name:'두부 특별 요리',themes:['special']}]};
 const tagged=applyRecipeThemes(recipes,catalog);
 const draft=mode=>({...defaultDraft(mode),selectedIngredientIds:['tofu'],activeInterestIds:['tofu']});
 
-test('테마는 중복 태깅하고 미분류는 전체에서만 표시, 재료 조건·순위 보존',()=>{
+test('모든 공개 메뉴의 테마는 중복 지정하고 재료 조건·순위는 보존한다',()=>{
  for(const mode of MODES){
   const d=draft(mode),all=recommend(ingredients,tagged,d),before=JSON.stringify(d);
   assert.equal(all.length,3);
@@ -50,11 +52,31 @@ test('테마 자료는 검토한 ID·원문명·허용값을 검사하고 원본
  assert.throws(()=>applyRecipeThemes(recipes,{entries:[{...catalog.entries[0],name:'다른 이름'}]}));
  assert.throws(()=>applyRecipeThemes(recipes,{entries:[{...catalog.entries[0],themes:['healthy']}]}));
  assert.throws(()=>applyRecipeThemes(recipes,{entries:[{...catalog.entries[0],themes:['all']}]}));
+ assert.throws(()=>applyRecipeThemes(recipes,{entries:catalog.entries.slice(0,2)}),/모든 공개 메뉴/);
+ const archived={...recipes[0],id:'archived',sourceName:'테팔 레시피북'};
+ assert.equal(applyRecipeThemes([...recipes,archived],catalog).at(-1).themes.length,0);
  const read=async name=>JSON.parse(await readFile(new URL('../data/'+name,import.meta.url),'utf8'));
- const raw=await read('recipes.json'),themes=await read('recipe-themes.json'),before=JSON.stringify(raw);
+ const raw=await read('recipes.json'),themes=await read('recipe-themes.json'),review=await read('source/recipe-theme-review.json'),before=JSON.stringify(raw);
  const result=applyRecipeThemes(raw,themes);
  assert.equal(JSON.stringify(raw),before);
  result.forEach((r,i)=>{const {themes,...rest}=r;assert.deepEqual(rest,raw[i]);});
- assert.equal(themes.entries.length,73);
+ const offered=result.filter(isOfferedRecipe);
+ assert.equal(themes.entries.length,offered.length);
+ assert.ok(offered.every(recipe=>recipe.themes.length>=1));
+ assert.equal(review.entries.length,offered.length);
+ const reviewed=new Map(review.entries.map(entry=>[entry.recipeId,entry]));
+ for(const recipe of offered){
+  const entry=reviewed.get(recipe.id);
+  assert.ok(entry?.reason?.trim(),recipe.id);
+  assert.deepEqual(recipe.themes,entry.themes,recipe.id);
+  assert.ok((entry.previousThemes||[]).every(theme=>recipe.themes.includes(theme)),recipe.id);
+ }
  for(const theme of RECIPE_THEMES)assert.ok(themes.entries.some(e=>e.themes.includes(theme.id)));
+});
+
+test('테마 재생성은 전체 공개 메뉴의 개별 검토 기록을 빠짐없이 재현한다',()=>{
+ const summary=JSON.parse(execFileSync(process.execPath,['scripts/curate-recipe-themes.mjs','--check'],{cwd:new URL('..',import.meta.url),encoding:'utf8'}));
+ assert.equal(summary.reviewed,summary.offered);
+ assert.equal(summary.unclassified,0);
+ assert.ok(Object.values(summary.perTheme).every(count=>count>0));
 });

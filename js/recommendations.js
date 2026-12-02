@@ -6,6 +6,7 @@ import { isCookingWater } from './ingredient-aliases.js';
 import { recipeSource } from './recipe-sources.js';
 import {matchesRecipeTheme} from './recipe-themes.js';
 const sourcePriority=recipe=>Number(recipeSource(recipe)?.name==='식품의약품안전처');
+const menuNameOrder=(a,b)=>sourcePriority(a)-sourcePriority(b)||a.name.localeCompare(b.name,'ko')||a.id.localeCompare(b.id);
 export const MODES=['추가 구매 최소','관심 재료 활용'];
 export const MODE_LABELS=['추가 구매 최소','고른 재료 활용'];
 export const LEGACY_MODES=['재료 최대 활용형','추가 재료 최소형','여러 끼 식단형','세 가지 모두 비교'];
@@ -63,7 +64,11 @@ export function recommend(ingredients,recipes,draft,excludedRecipeIds=[],pantryI
 export function searchMenus(recipes,query) {
   const normalize=value=>value.normalize('NFKC').toLocaleLowerCase('ko').replace(/[\s\p{P}\p{S}]+/gu,'');
   const q=normalize(query);
-  return q?recipes.filter(r=>isOfferedRecipe(r)&&[r.name,r.name.replace(/[&＆]/g,'와'),r.name.replace(/[&＆]/g,'과')].some(name=>normalize(name).includes(q))).sort((a,b)=>sourcePriority(a)-sourcePriority(b)||a.name.localeCompare(b.name,'ko')||a.id.localeCompare(b.id)):[];
+  return q?recipes.filter(r=>isOfferedRecipe(r)&&[r.name,r.name.replace(/[&＆]/g,'와'),r.name.replace(/[&＆]/g,'과')].some(name=>normalize(name).includes(q))).sort(menuNameOrder):[];
+}
+export function browseMenus(recipes,query='',selectedTheme='') {
+  const items=query.trim()?searchMenus(recipes,query):recipes.filter(isOfferedRecipe).sort(menuNameOrder);
+  return items.filter(recipe=>matchesRecipeTheme(recipe,selectedTheme));
 }
 export function recipeAvailability(recipe,ingredients,pantryIds) {
   const byId=new Map(ingredients.map(i=>[i.id,i])),owned=[],buy=[];

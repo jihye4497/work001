@@ -26,7 +26,6 @@
   --hero-space: 64px; --hero-title-size: 28px; --hero-title-line: 40px;
   --hero-number-size: 22px; --narrow-width: 640px;
   --search-max-height: 320px; --sidebar-width: 320px;
-  --menu-search-max-height: 640px;
   --dialog-width: 400px; --letter-spacing: 0px;
   --compact-title: 18px; --header-layer: 10; --manager-width: 720px;
   --compact-header: 48px; --manager-desktop-height: 85dvh;
@@ -120,7 +119,7 @@ body:is([data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .
 .actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
 .actions > .button { flex: 1 1 auto; }
 input[type=search],textarea { width: 100%; min-height: var(--touch); padding: var(--s3); border: var(--line) solid var(--divider); border-radius: var(--radius-control); color: var(--text); background: var(--surface); }
-input[type=search] { padding-left: var(--s7); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667067' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: var(--s4) center; }
+input[type=search],.menu-browse-open { padding-left: var(--s7); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667067' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: var(--s4) center; }
 input::placeholder { color: var(--muted); opacity: 1; }
 input[type=checkbox],input[type=radio] { width: 20px; height: 20px; margin: 0; accent-color: var(--primary); flex-shrink: 0; }
 .panel { padding: var(--s4); border: var(--line) solid var(--divider); background: var(--surface); border-radius: var(--radius-card); }
@@ -182,17 +181,14 @@ details[open] > summary::before { content: '−'; }
 .picker-help { font-size: var(--selected-basis-size); color: var(--muted); }
 
 /* Search results */
-.search-results,.menu-search-list { max-height: var(--search-max-height); overflow-y: auto; border: var(--line) solid var(--divider); background: var(--surface); border-radius: var(--radius-control); margin-top: var(--s2); overscroll-behavior: contain; }
-.search-option,.menu-search-list .search-menu-option { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--s1) var(--s3); align-items: center; width: 100%; min-height: var(--touch); padding: var(--s3); text-align: left; border: 0; background: var(--surface); color: var(--text); border-radius: 0; cursor: pointer; }
-.search-menu-entry { display: flow-root; }
-.search-menu-entry + .search-menu-entry { border-top: var(--line) solid var(--divider); }
-.search-option + .search-option,.search-menu-option + .search-menu-option { border-top: var(--line) solid var(--divider); }
-.search-option:hover,.search-option[aria-selected=true],.search-menu-option:hover,.search-menu-option:focus-visible { background: var(--secondary); }
+.search-results { max-height: var(--search-max-height); overflow-y: auto; border: var(--line) solid var(--divider); background: var(--surface); border-radius: var(--radius-control); margin-top: var(--s2); overscroll-behavior: contain; }
+.search-option { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--s1) var(--s3); align-items: center; width: 100%; min-height: var(--touch); padding: var(--s3); text-align: left; border: 0; background: var(--surface); color: var(--text); border-radius: 0; cursor: pointer; }
+.search-option + .search-option { border-top: var(--line) solid var(--divider); }
+.search-option:hover,.search-option[aria-selected=true] { background: var(--secondary); }
 .search-result-name { color: var(--text); font-size: var(--body-size); font-weight: var(--weight-button); }
 .search-result-status,.search-result-meta { color: var(--muted); font-size: var(--selected-basis-size); line-height: var(--selected-basis-line); font-weight: var(--weight-normal); }
 .search-result-status { white-space: nowrap; text-align: right; }
 .search-result-meta { grid-column: 1 / -1; }
-.menu-search-list > p { padding: var(--s3); }
 
 /* Recommendations: secondary filters precede the menu cards. */
 .recommendation-controls { margin-bottom: var(--s2); }
@@ -228,7 +224,6 @@ details[open] > summary::before { content: '−'; }
 .recipe-source { display: block; color: var(--muted); font-size: var(--selected-basis-size); line-height: var(--selected-basis-line); overflow-wrap: anywhere; }
 a.recipe-source { width: fit-content; text-underline-offset: var(--s1); }
 a.recipe-source:hover { color: var(--primary); }
-.search-menu-entry > .recipe-source { margin: 0 var(--s3) var(--s2); }
 .recipe-card .recipe-meta { color: var(--muted); font-size: var(--selected-basis-size); line-height: var(--selected-basis-line); }
 .recipe-image { width: 100%; height: auto; aspect-ratio: var(--recipe-image-ratio); object-fit: cover; border-radius: var(--radius-control); }
 .recipe-card-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--s1); padding-top: var(--s3); margin-top: auto; }
@@ -550,15 +545,24 @@ body[data-page=home] .landing-ingredient-types dd { margin: var(--s2) 0 var(--s3
 .settings-link { min-width: var(--touch); justify-content: center; }
 .settings-icon { width: 24px; height: 24px; flex-shrink: 0; }
 
-/* Menu search: total catalog size stays separate from the editable query. */
-.menu-search-field{position:relative;min-width:0}
+/* Menu browsing is independent of ingredient-based recommendation controls. */
+.menu-search-field{display:flex;align-items:center;min-width:0;border:var(--line) solid var(--divider);border-radius:var(--radius-control);background:var(--surface-soft)}
+.menu-search-field:focus-within{outline:var(--focus);outline-offset:var(--s1)}
 .menu-search-group{margin-bottom:var(--s4)}
-.menu-search-group .menu-search-list{max-height:var(--menu-search-max-height);margin-top:var(--s1);box-shadow:var(--shadow-soft)}
-.menu-search-list .search-menu-option{padding-block:var(--s2)}
-.menu-search-field input{width:100%;padding-right:calc(var(--s8) + var(--s4))}
-.menu-search-tools{position:absolute;right:var(--s2);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:var(--s1)}
-.menu-search-total{font-size:var(--selected-basis-size);color:var(--muted);pointer-events:none;margin-inline:var(--s2);white-space:nowrap}
-.menu-search-field:has(.menu-search-clear:not([hidden])) input{padding-right:calc(var(--s8) * 3)}
+.menu-browse-open.button{display:flex;width:100%;min-height:var(--touch);gap:var(--s2);padding:var(--s2) var(--s4) var(--s2) var(--s7);background-color:var(--surface-soft);border:var(--line) solid var(--divider);border-radius:var(--radius-control);color:var(--muted);font-size:var(--body-size);font-weight:var(--weight-normal);text-align:left;}
+.menu-browse-open.button:hover{background-color:var(--secondary);border-color:var(--border)}
+.menu-browse-label{flex:1;min-width:0}
+.menu-browse-count{flex-shrink:0;white-space:nowrap;font-size:var(--selected-basis-size)}
+.menu-browse-chevron{width:var(--s2);height:var(--s2);flex-shrink:0;border-right:var(--line) solid currentColor;border-bottom:var(--line) solid currentColor;transform:translateY(calc(var(--s1) / -2)) rotate(45deg)}
+.menu-browse-panel{padding:var(--s3);background:var(--secondary);border:var(--line) solid var(--pantry-border);border-radius:var(--radius-card)}
+.menu-browse-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.menu-browse-heading h2{font-size:var(--compact-title);line-height:var(--small-line)}
+.menu-browse-close.button{min-height:var(--picker-tab-height);padding:var(--s1) var(--s3);background:var(--surface);border-color:var(--border);font-size:var(--selected-basis-size)}
+.menu-browse-help{font-size:var(--selected-basis-size);line-height:var(--selected-basis-line);margin:var(--s1) 0 var(--s3)}
+.menu-browse-panel .menu-search-field{background:var(--surface)}
+.menu-search-field input[type=search]{flex:1;min-width:0;width:0;padding-right:var(--s2);border:0;background-color:transparent;outline:none}
+.menu-search-tools{display:flex;flex:0 0 auto;align-items:center;gap:var(--s1);padding-right:var(--s2)}
+.menu-search-total{font-size:var(--selected-basis-size);color:var(--muted);pointer-events:none;margin-inline:var(--s1);white-space:nowrap}
 .menu-search-clear{width:var(--picker-tab-height);min-height:var(--picker-tab-height);padding:0;border:0;background:transparent;color:var(--muted);font-size:var(--compact-title)}
 .menu-search-clear:hover{background:var(--secondary);color:var(--primary)}
 .menu-search-field input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
