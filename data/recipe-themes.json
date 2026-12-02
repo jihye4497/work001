@@ -1,0 +1,525 @@
+{
+  "reviewedOn": "2026-12-02",
+  "note": "메뉴명·등록 재료표를 검토한 초기 편집 테마. 중복 테마 허용. 영양·건강 등급이 아니며 미분류 메뉴는 전체에서만 표시.",
+  "entries": [
+    {
+      "recipeId": "paik-ffuakdFmuh4",
+      "name": "된장찌개",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "paik-Eino3yP-Wk0",
+      "name": "두부조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "paik-vG07DHeNH9c",
+      "name": "소고기뭇국",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "paik-dXN1dlsYdJI",
+      "name": "무생채",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "caden-6Ljb9ZqAmF8",
+      "name": "무생채",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "caden-mw7pftQHqlQ",
+      "name": "두부조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "caden-SNimRYX9YaQ",
+      "name": "무생채",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "caden-u3v0zLwySd4",
+      "name": "감자조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "eonam-As8bN8Yr8oQ",
+      "name": "두부조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-717",
+      "name": "된장찌개",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-713",
+      "name": "두부조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-681",
+      "name": "무생채",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-12",
+      "name": "김치찌개",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-7",
+      "name": "두부조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-tNGU20kDa0E",
+      "name": "된장찌개",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-CX2HKXREWoc",
+      "name": "계란말이",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-w9PHrswh9jg",
+      "name": "소고기뭇국",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-NPyg88Oc2kY",
+      "name": "두부조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-Cv7TrW4fna0",
+      "name": "김치찌개",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-UkwO0ew0CwQ",
+      "name": "감자조림",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-462gCPfAR_Q",
+      "name": "무생채",
+      "themes": [
+        "home"
+      ]
+    },
+    {
+      "recipeId": "chuchu-NWaCC-3WCas",
+      "name": "청경채무침",
+      "themes": [
+        "home",
+        "light"
+      ]
+    },
+    {
+      "recipeId": "chuchu-XHd4GMP2Az0",
+      "name": "브로콜리 두부무침",
+      "themes": [
+        "home",
+        "light"
+      ]
+    },
+    {
+      "recipeId": "chuchu-21YJg2YIrV0",
+      "name": "쑥갓두부무침",
+      "themes": [
+        "home",
+        "light"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-698",
+      "name": "제육볶음",
+      "themes": [
+        "home",
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-31",
+      "name": "제육볶음",
+      "themes": [
+        "home",
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "chuchu-rLEyOHvGb1Y",
+      "name": "제육볶음",
+      "themes": [
+        "home",
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-eIo2BaE6LxI",
+      "name": "김치볶음밥",
+      "themes": [
+        "home",
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "chuchu-IxXeEFTf0ZQ",
+      "name": "김치볶음밥",
+      "themes": [
+        "home",
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-8uwmFQH614M",
+      "name": "부대찌개",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "caden-XyKLtcJt-Uw",
+      "name": "부대찌개",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-695",
+      "name": "부대찌개",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-17",
+      "name": "부대찌개",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-79",
+      "name": "짜장면",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik--yCwkUS0ECE",
+      "name": "기름떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-py6778lywEg",
+      "name": "왕가래떡 떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-wM9hbmwCpdc",
+      "name": "크림떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-t4Es8mwdYlE",
+      "name": "시장 떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-HChukhwE1do",
+      "name": "고추마늘치킨",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-2HZO-YNHFPk",
+      "name": "양념치킨",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "caden-3SlGinJp_Kc",
+      "name": "옛날 떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "eonam-y0Nm-jXZYzQ",
+      "name": "짜장떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "eonam-XnEANwySB6w",
+      "name": "불양념치킨",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "eonam-kdhAx2GrZcQ",
+      "name": "갈비치킨",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-528",
+      "name": "블랙알리오치킨",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-389",
+      "name": "마라떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-237",
+      "name": "즉석떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-234",
+      "name": "슈프림 양념치킨 홈메이드",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-100",
+      "name": "간장치킨",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-72",
+      "name": "분식집 떡볶이",
+      "themes": [
+        "delivery"
+      ]
+    },
+    {
+      "recipeId": "paik-7cCAlN06WPc",
+      "name": "찹스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-612",
+      "name": "감바스",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "paik-JxWbJX-UNwY",
+      "name": "돼지 뒷다리살 스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "paik-ohihzV6Z85k",
+      "name": "K-알리오올리오",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "paik-GsnwEVsotdU",
+      "name": "함박스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "paik-OgMi1KTPzJY",
+      "name": "치킨 스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "caden-zoqdukpn6IE",
+      "name": "아보카도 샐러드",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "caden-PyCFeiM3ikk",
+      "name": "양파 스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "caden-rnj5L0xTYEU",
+      "name": "돼지고기 안심스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-766",
+      "name": "목살 스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-736",
+      "name": "미나리 항정살 스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-551",
+      "name": "크림치킨스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-523",
+      "name": "단호박크림 스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-503",
+      "name": "원팬 스테이크 크림파스타",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-497",
+      "name": "치킨 프리카세",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-443",
+      "name": "사과 크림소스 목살 스테이크",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "mincook-blog-222",
+      "name": "부채살 스테이크 솥밥",
+      "themes": [
+        "special"
+      ]
+    },
+    {
+      "recipeId": "moony-ALeW6Kk6M0c",
+      "name": "토마토마리네이드",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "recipeId": "moony-Gja3ptBJY5E",
+      "name": "순두부 찌개",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "recipeId": "moony-FBcTIeEJw7Q",
+      "name": "순두부 찌개",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "recipeId": "moony-2uo450zVAIY",
+      "name": "간장 순두부 달걀 요리",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "recipeId": "moony-9V5Mo_OaSBg",
+      "name": "참치액 순두부 달걀 요리",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "recipeId": "moony-fVTnNxSBjxY",
+      "name": "토마토 달걀 요리",
+      "themes": [
+        "light"
+      ]
+    }
+  ]
+}

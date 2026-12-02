@@ -4,6 +4,7 @@ import { preparedPurchase } from './prepared-ingredients.js';
 import { matchIngredient, primaryIngredientIds, representativeIngredient } from './ingredient-matching.js';
 import { isCookingWater } from './ingredient-aliases.js';
 import { recipeSource } from './recipe-sources.js';
+import {matchesRecipeTheme} from './recipe-themes.js';
 const sourcePriority=recipe=>Number(recipeSource(recipe)?.name==='식품의약품안전처');
 export const MODES=['추가 구매 최소','관심 재료 활용'];
 export const MODE_LABELS=['추가 구매 최소','고른 재료 활용'];
@@ -24,6 +25,7 @@ export function recommend(ingredients,recipes,draft,excludedRecipeIds=[],pantryI
   const categories=draft.selectedFoodCategories||[],result=[];
   for(const recipe of recipes) {
     if(!isOfferedRecipe(recipe))continue;
+    if(!matchesRecipeTheme(recipe,draft.selectedTheme))continue;
     if(selected.has(recipe.id)||excluded.has(recipe.id)||(categories.length&&!recipe.foodCategories?.some(c=>categories.includes(c))))continue;
     const ids=[...new Set(recipe.ingredients.map(i=>i.ingredientId))].filter(id=>general.has(id));
     const primary=new Set(recipe.primaryIngredientIds??primaryIngredientIds(recipe,byId));

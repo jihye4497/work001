@@ -396,6 +396,35 @@ test('구매 최소는 관심 버튼을 숨기고 두 방식 모두 음식 종�
  assert.equal(document.getElementById('interest-onion').attrs['aria-pressed'],'false');
 });
 
+test('테마 선택은 한 줄 선택란·저장복원·빈 결과 초기화·전체 메뉴 검색을 지원',async()=>{
+ const initial={schemaVersion:1,selectedIngredientIds:['onion'],activeInterestIds:['onion'],selectedRecipes:[{recipeId:'kimchi-stew',times:2,servings:3}],activeRecommendationMode:'추가 구매 최소',checkedIngredientIds:[],selectedFoodCategories:[]};
+ let {body,saved}=await load('recipes',[],{draft:initial});
+ let select=document.getElementById('recipe-theme');
+ assert.equal(select.tagName,'select');
+ assert.deepEqual(select.children.map(n=>n.textContent),['테마 선택','전체','집밥 한 상','배달 대신','근사한 한 끼','가볍게 한 끼']);
+ assert.ok(all(body).indexOf(select)<all(body).indexOf(document.getElementById('food-0')));
+ select.value='home';await select.fire('change');
+ let current=JSON.parse(saved.get('jmd_draft_v1'));
+ assert.equal(current.selectedTheme,'home');assert.deepEqual(current.selectedRecipes,initial.selectedRecipes);
+ ({body,saved}=await load('recipes',[],{draft:current}));
+ assert.equal(document.getElementById('recipe-theme').value,'home');
+ select=document.getElementById('recipe-theme');select.value='all';await select.fire('change');
+ current=JSON.parse(saved.get('jmd_draft_v1'));assert.equal(current.selectedTheme,'all');assert.deepEqual(current.selectedRecipes,initial.selectedRecipes);
+ ({body,saved}=await load('recipes',[],{draft:current}));
+ assert.equal(document.getElementById('recipe-theme').value,'all');
+ assert.equal(all(body).some(n=>n.className==='recipe-theme-description'),false);
+ select=document.getElementById('recipe-theme');select.value='home';await select.fire('change');
+ const input=document.getElementById('menu-search');input.value='짜장면';await input.fire('input');
+ assert.equal(document.getElementById('recommendation-filters').hidden,true);
+ assert.ok(document.getElementById('menu-search-list').textContent.includes('짜장면'));
+ assert.equal(JSON.parse(saved.get('jmd_draft_v1')).selectedTheme,'home');
+ const noMatch={...initial,selectedTheme:'light',selectedFoodCategories:['소스·음료']};
+ ({body,saved}=await load('recipes',[],{draft:noMatch}));
+ assert.ok(body.textContent.includes('선택한 테마에 맞는 추천 메뉴가 없어요.'));
+ await document.getElementById('clear-recipe-theme').click();
+ assert.equal(document.getElementById('recipe-theme').value,'all');assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes,initial.selectedRecipes);
+});
+
 test('한 글자 검색 목록·더 보기·추천 제외 무시·직접 담기와 모든 재료·양념의 장보기 연결',async()=>{
  const raw=JSON.parse(await readFile(new URL('../data/recipes.json',import.meta.url),'utf8'));
  const recipe=raw.find(r=>r.id==='paik-qWbHSOplcvY');

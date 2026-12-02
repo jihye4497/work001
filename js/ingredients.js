@@ -1,5 +1,6 @@
 import { representativeIngredient } from './ingredient-matching.js';
 import {isOfferedIngredient} from './catalog-exclusions.js';
+import {applyRecipeThemes} from './recipe-themes.js';
 import { preparedIngredientKind } from './prepared-ingredients.js';
 import { ingredientDisplayName } from './ingredient-display-names.js';
 import { isCookingWater, ingredientSearchTerms } from './ingredient-aliases.js';
@@ -55,14 +56,14 @@ export function searchIngredients(ingredients, query) {
 }
 
 export async function loadData() {
-  const urls = ['../data/ingredients.json', '../data/recipes.json', '../data/recipe-categories.json', '../data/recipe-images.json', '../data/generated-recipe-images.json'];
+  const urls = ['../data/ingredients.json', '../data/recipes.json', '../data/recipe-categories.json', '../data/recipe-images.json', '../data/generated-recipe-images.json', '../data/recipe-themes.json'];
   const data = await Promise.all(urls.map(async path => {
     const response = await fetch(new URL(path, import.meta.url));
     if (!response.ok) throw new Error('데이터를 불러오지 못했어요.');
     return response.json();
   }));
   const byId=new Map(data[0].map(i=>[i.id,i]));
-  const recipes=applyRecipeImages(applyRecipeCategories(data[1],data[2]),data[3],data[4]).map(r=>({...r,primaryIngredientIds:primaryIngredientIds(r,byId)}));
+  const recipes=applyRecipeImages(applyRecipeThemes(applyRecipeCategories(data[1],data[2]),data[5]),data[3],data[4]).map(r=>({...r,primaryIngredientIds:primaryIngredientIds(r,byId)}));
   return validateData(data[0],applyCalculationBasis(applyRecipeDisplayNames(recipes)));
 }
 

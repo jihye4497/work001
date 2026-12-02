@@ -1,9 +1,10 @@
 import { MODES, LEGACY_MODES, normalizeMode } from './recommendations.js';
 import { validStoredFoodCategories,restoreFoodCategories } from './recipe-filters.js';
+import {normalizeRecipeTheme} from './recipe-themes.js';
 import { matchIngredient, representativeIngredient } from './ingredient-matching.js';
 export const KEYS = { settings: 'jmd_settings_v1', draft: 'jmd_draft_v1', meta: 'jmd_meta_v1', preferences: 'jmd_recipe_preferences_v1' };
 export const defaultSettings = () => ({ '기본 식사 인원': 1, '기본 추천 방식': MODES[0] });
-export const defaultDraft = (mode = MODES[0]) => ({ schemaVersion: 1, selectedIngredientIds: [], selectedRecipes: [], activeRecommendationMode: normalizeMode(mode), checkedIngredientIds: [], selectedFoodCategories: [], activeInterestIds: [], menuQuery: '' });
+export const defaultDraft = (mode = MODES[0]) => ({ schemaVersion: 1, selectedIngredientIds: [], selectedRecipes: [], activeRecommendationMode: normalizeMode(mode), checkedIngredientIds: [], selectedFoodCategories: [], selectedTheme: '', activeInterestIds: [], menuQuery: '' });
 export function validSettings(s) {
   return s && Number.isInteger(s['기본 식사 인원']) && s['기본 식사 인원'] >= 1 && s['기본 식사 인원'] <= 4 && [...MODES,...LEGACY_MODES].includes(s['기본 추천 방식']);
 }
@@ -47,6 +48,8 @@ export function createStore(storage) {
     draft.menuQuery ??= '';
     draft.excludedShoppingIngredientIds ??= [];
     draft.selectedFoodCategories = restoreFoodCategories(draft.selectedFoodCategories||[]);
+    // Unknown/newer theme values reset only this optional filter, never the draft.
+    draft.selectedTheme = normalizeRecipeTheme(draft.selectedTheme);
     const preferences = read(KEYS.preferences, p => p && p.schemaVersion === 1 && Array.isArray(p.excludedRecipeIds) && p.excludedRecipeIds.every(id => typeof id === 'string') && new Set(p.excludedRecipeIds).size === p.excludedRecipeIds.length, { excludedRecipeIds: [] });
     excludedRecipeIds = preferences.excludedRecipeIds;
     if(preferences.pantryIngredientIds!==undefined && (!Array.isArray(preferences.pantryIngredientIds)||!preferences.pantryIngredientIds.every(id=>typeof id==='string'))) warn('집에 있는 재료를 읽지 못해 비웠어요. 선택 메뉴는 유지했어요.');

@@ -12,6 +12,7 @@ import { el, button, link, empty } from './ui.js';
 import { servingLabel } from './servings.js';
 import { selectedBatchCount,selectedComponentBatchCount } from './recipe-calculation-basis.js';
 import { FOOD_CATEGORIES, toggleFoodCategory, excludedRecipeResults } from './recipe-filters.js';
+import {RECIPE_THEMES,normalizeRecipeTheme} from './recipe-themes.js';
 
 const page = document.body.dataset.page;
 // Temporarily keep recommendation cards text-only; image data stays available.
@@ -422,7 +423,21 @@ function drawRecipes() {
   const offeredMenuCount=data.recipes.filter(isOfferedRecipe).length;
   const searchTotal=el('span',{class:'menu-search-total',role:'status','aria-label':'전체 메뉴 수'},`${offeredMenuCount}개`);
   const searchList=el('section',{id:'menu-search-list',class:'menu-search-list',hidden:true,'aria-label':'전체 메뉴 검색 결과'});
+  const selectedTheme=normalizeRecipeTheme(store.draft.selectedTheme);
+  const theme=selectedTheme==='all'?'':selectedTheme;
+  const themeSelect=el('select',{id:'recipe-theme','aria-controls':'menu-results'},[
+    el('option',{value:'',disabled:true},'테마 선택'),el('option',{value:'all'},'전체'),...RECIPE_THEMES.map(t=>el('option',{value:t.id},t.label))
+  ]);
+  themeSelect.value=selectedTheme;
+  themeSelect.addEventListener('change',()=>{
+    store.draft.selectedTheme=normalizeRecipeTheme(themeSelect.value);
+    resetVisible();save();drawRecipes();focus('recipe-theme');
+  });
   const browseControls=el('div',{id:'recommendation-filters'},[
+    el('div',{class:'recipe-theme-picker'},[
+      el('div',{class:'recipe-theme-row'},[el('label',{htmlFor:'recipe-theme'},'오늘은 어떤 한 끼?'),themeSelect]),
+      theme?el('p',{class:'muted recipe-theme-description'},RECIPE_THEMES.find(t=>t.id===theme).description):null
+    ]),
     el('div',{class:'food-kinds'},[el('span',{class:'flow-heading'},'음식 종류'),filters]),
     modeIndex===1?el('div',{class:'interest-section'},[el('div',{class:'section-heading'},[interestHeading,el('div',{class:'interest-actions'},[toggleAllInterests,link('재료 수정',url('ingredients.html?tab=planned'))])]),interests.length?interestChips:link('장바구니 재료 고르기',url('ingredients.html?tab=planned'))]):null
   ]);
@@ -497,6 +512,12 @@ function drawRecipes() {
     content.replaceChildren(...[
       cards.length ? el('div',{class:'card-grid'},cards) : query
         ? empty('검색 결과가 없어요.','메뉴 이름을 짧게 바꿔 검색해 주세요.')
+        : theme && (modeIndex===0 || interests.some(i=>store.draft.activeInterestIds.includes(i.id)))
+          ? el('div',{class:'empty'},[
+            el('h2',{},'선택한 테마에 맞는 추천 메뉴가 없어요.'),
+            el('p',{},'테마를 전체로 바꾸거나 재료·음식 종류를 바꿔 보세요.'),
+            button('테마 전체 보기',()=>{store.draft.selectedTheme='all';resetVisible();save();drawRecipes();focus('recipe-theme');},'secondary',{id:'clear-recipe-theme'})
+          ])
         : modeIndex===1
           ? interests.some(i=>store.draft.activeInterestIds.includes(i.id))
             ? empty('선택한 재료를 모두 활용한 추천 메뉴가 없어요.','재료를 줄이거나 음식 종류를 바꿔 보세요.')

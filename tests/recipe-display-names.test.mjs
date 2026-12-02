@@ -33,7 +33,8 @@ test('같은 채널의 중복 이름만 검토한 이름으로 구분하고 원�
 });
 test('실제 데이터 로딩에서 사진·분류·주재료 판정 후 표시 이름 적용',async t=>{
  const images=await read('data/recipe-images.json'),generated=await read('data/generated-recipe-images.json'),categories=await read('data/recipe-categories.json');
- const responses=[ingredients,recipes,categories,images,generated];
+ const themes=await read('data/recipe-themes.json');
+ const responses=[ingredients,recipes,categories,images,generated,themes];
  const originalFetch=globalThis.fetch;t.after(()=>{globalThis.fetch=originalFetch;});
  globalThis.fetch=async()=>({ok:true,json:async()=>responses.shift()});
  const loaded=await loadData();
