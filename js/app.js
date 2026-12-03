@@ -4,7 +4,7 @@ import { recipeSource } from './recipe-sources.js';
 import { BROWSE_CATEGORIES, BROWSE_SUBCATEGORIES, browseIngredients, seasonalIngredients } from './ingredient-browse.js';
 import { syncMenuIngredients } from './menu-ingredients.js';
 import { loadData, CATEGORIES, searchIngredients } from './ingredients.js';
-import { MODES, MODE_LABELS, MODE_DESCRIPTIONS, recommend, pageResults, browseMenus, replacementsFor } from './recommendations.js';
+import { MODES, MODE_LABELS, MODE_DESCRIPTIONS, recommend, pageResults, browseMenus, searchMenus, replacementsFor } from './recommendations.js';
 import { aggregate, selectedServings, totalText, quantity, selectedCopyText, partitionShoppingRows, preparationText, recipeMaterialNames } from './shopping-list.js';
 import { createStore } from './storage.js';
 import { el, button, link, empty } from './ui.js';
@@ -51,6 +51,13 @@ if (!store.configured && ['ingredients', 'recipes', 'shopping-list'].includes(pa
 }
 
 function resetVisible() { visible = 8; browseVisible = 8; }
+let openRecipeTheme=null;
+function closeRecipeTheme(restoreFocus=false) {
+  if(!openRecipeTheme)return;
+  const {trigger,list}=openRecipeTheme;
+  list.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.removeAttribute('aria-activedescendant');openRecipeTheme=null;
+  if(restoreFocus)trigger.focus();
+}
 let openRecipeInfo=null;
 function closeRecipeInfo(restoreFocus=false) {
   if(!openRecipeInfo)return;
@@ -91,8 +98,14 @@ function recipeInfo(recipe,materials) {
   return details;
 }
 if(page==='recipes') {
-  document.addEventListener('click',event=>{if(openRecipeInfo&&!openRecipeInfo.details.contains(event.target))closeRecipeInfo();});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&openRecipeInfo){event.preventDefault();closeRecipeInfo(true);}});
+  document.addEventListener('click',event=>{
+    if(openRecipeInfo&&!openRecipeInfo.details.contains(event.target))closeRecipeInfo();
+    if(openRecipeTheme&&!openRecipeTheme.element.contains(event.target))closeRecipeTheme();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&openRecipeInfo){event.preventDefault();closeRecipeInfo(true);}
+    if(event.key==='Escape'&&openRecipeTheme){event.preventDefault();closeRecipeTheme(true);}
+  });
   window.addEventListener?.('resize',positionRecipeInfo);
 }
 function confirmRecipeSource(source, origin) {
@@ -428,8 +441,8 @@ function addMenu(recipe, replacements = {}) {
       button('네, 담기',()=>{
         if(confirmed)return;confirmed=true;
         if(!store.draft.selectedRecipes.some(s=>s.recipeId===recipe.id))store.draft.selectedRecipes.push(selection);
-        if(!menuBrowseOpen)resetVisible();
-        save();drawRecipes();dialog.close();focus(menuBrowseOpen?'menu-browse-title':'results-title');
+        if(!menuBrowseOpen&&!store.draft.menuQuery.trim())resetVisible();
+        save();drawRecipes();dialog.close();focus('results-title');
       },'primary',{id:'confirm-add-menu'})
     ])
   ]);
@@ -438,16 +451,22 @@ function addMenu(recipe, replacements = {}) {
 }
 
 function drawRecipes() {
+  closeRecipeTheme();
   const foodScroll = document.querySelector('.food-filters')?.scrollLeft || 0;
   const interests = data.ingredients.filter(i => store.draft.selectedIngredientIds.includes(i.id) && !i.isSeasoning);
   const modeIndex = MODES.indexOf(store.draft.activeRecommendationMode);
-  const tabs = el('div', {class: 'mode-tabs', role: 'tablist', 'aria-label': '추천 방식'}, MODES.map((mode,index) => button([ingredientIcon(MODE_LABELS[index]),el('span',{},MODE_LABELS[index])], () => setMode(mode), index === modeIndex ? 'secondary selected' : 'secondary', {
-    id: `mode-${index}`, role: 'tab', 'aria-selected': String(index === modeIndex), 'aria-controls': 'recommendations-panel', tabIndex: index === modeIndex ? 0 : -1,
+  const views=[{id:'open-menu-browse',label:'메뉴 둘러보기',mode:null},...MODES.map((mode,index)=>({id:`mode-${index}`,label:MODE_LABELS[index],mode}))];
+  const viewIndex=menuBrowseOpen?0:modeIndex+1;
+  const tabs = el('div', {class: 'mode-tabs recipe-view-tabs', role: 'tablist', 'aria-label': '메뉴 찾기'}, views.map((view,index) => button([ingredientIcon(view.mode?view.label:'카테고리'),el('span',{},view.label)], () => setView(index), index === viewIndex ? 'secondary selected' : 'secondary', {
+    id:view.id, role:'tab', 'aria-selected':String(index===viewIndex), 'aria-controls':'menu-results', tabIndex:index===viewIndex?0:-1,
     onkeydown: event => {
       if (!['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
-      event.preventDefault();setMode(MODES[event.key === 'Home' ? 0 : event.key === 'End' ? MODES.length-1 : (index+(event.key === 'ArrowRight'?1:-1)+MODES.length)%MODES.length]);
+      event.preventDefault();setView(event.key==='Home'?0:event.key==='End'?views.length-1:(index+(event.key==='ArrowRight'?1:-1)+views.length)%views.length);
     }
   })));
+  const findMethods=el('section',{class:'recipe-find-methods','aria-labelledby':'recipe-find-label'},[
+    el('h2',{id:'recipe-find-label',class:'recipe-control-label'},'메뉴 찾기'),tabs
+  ]);
   const interestHeading=el('span',{class:'field-label'},'이번 요리에 어떤 재료를 쓸까요?');
   const toggleAllInterests=button('선택 해제',()=>{
     store.draft.activeInterestIds=[];
@@ -464,83 +483,108 @@ function drawRecipes() {
   const filters = el('div', {class: 'food-filters horizontal-buttons', role: 'group', 'aria-label': '음식 종류 · 여러 개 선택 가능'}, ['전체',...FOOD_CATEGORIES].map((category,index) => {
     const checked = category === '전체' ? !store.draft.selectedFoodCategories.length : store.draft.selectedFoodCategories.includes(category);
     const lines={'메인요리':['메인','요리'],'면요리':['면','요리'],'국·찌개':['국','찌개'],'밥·죽':['밥','죽'],'소스·음료':['소스','음료']}[category]||[category];
-    return button([el('span',{class:'food-filter-check','aria-hidden':'true'},checked?'✓':''),el('span',{class:'food-filter-label'},lines.length===2?[lines[0],el('br'),lines[1]]:lines[0])], () => {
+    return button(el('span',{class:'food-filter-label'},lines.length===2?[lines[0],el('br'),lines[1]]:lines[0]), () => {
       store.draft.selectedFoodCategories = toggleFoodCategory(store.draft.selectedFoodCategories,category);
       resetVisible();save();drawRecipes();focus(`food-${index}`);
     }, checked?'secondary selected':'secondary', {id:`food-${index}`, 'aria-label':category,'aria-pressed':String(checked)});
   }));
-  const input = el('input', {id:'menu-search', type:'search', value:store.draft.menuQuery, maxLength:200, placeholder:'먹고 싶은 메뉴가 있으신가요?', autocomplete:'off', 'aria-label':'메뉴 이름 검색', 'aria-controls':'menu-results'});
+  const input = el('input', {id:'menu-search', type:'search', value:store.draft.menuQuery, maxLength:200, placeholder:'전체 메뉴 검색', autocomplete:'off', 'aria-label':'전체 메뉴 검색', 'aria-controls':'menu-results'});
   function clearMenuSearch(){
     store.draft.menuQuery='';input.value='';browseVisible=8;save();renderResults();input.focus();
   }
   const clearSearch=button(el('span',{'aria-hidden':'true'},'×'),clearMenuSearch,'menu-search-clear',{id:'clear-menu-search','aria-label':'검색어 지우기',title:'검색어 지우기',hidden:!input.value.length});
   const searchTotal=el('span',{class:'menu-search-total',role:'status','aria-label':'전체 메뉴 수'});
-  const openerCount=el('span',{class:'menu-browse-count'});
-  const openBrowse=button([
-    el('span',{class:'menu-browse-label'},'메뉴 둘러보기 · 이름 검색'),
-    openerCount,el('span',{class:'menu-browse-chevron','aria-hidden':'true'})
-  ],()=>{menuBrowseOpen=true;browseVisible=8;renderResults();focus('close-menu-browse');},'menu-browse-open',{
-    id:'open-menu-browse','aria-expanded':'false','aria-controls':'menu-browse-panel'
-  });
-  function closeMenuBrowse(){
-    menuBrowseOpen=false;store.draft.menuQuery='';input.value='';browseVisible=8;
-    save();renderResults();focus('open-menu-browse');
-  }
-  const browsePanel=el('section',{id:'menu-browse-panel',class:'menu-browse-panel','aria-labelledby':'menu-browse-title',hidden:true},[
-    el('div',{class:'menu-browse-heading'},[
-      el('h2',{id:'menu-browse-title',tabIndex:-1},'메뉴 둘러보기'),
-      button('닫기',closeMenuBrowse,'secondary menu-browse-close',{id:'close-menu-browse'})
-    ]),
-    el('p',{class:'muted menu-browse-help'},'재료 조건 없이 메뉴를 골라보세요.'),
-    el('div',{class:'menu-search-field'},[input,el('div',{class:'menu-search-tools'},[searchTotal,clearSearch])])
-  ]);
+  const searchField=el('div',{class:'menu-search-group'},el('div',{class:'menu-search-field'},[
+    input,el('div',{class:'menu-search-tools'},[searchTotal,clearSearch])
+  ]));
   const selectedTheme=normalizeRecipeTheme(store.draft.selectedTheme);
   const theme=selectedTheme==='all'?'':selectedTheme;
-  const themeMenus=browseMenus(data.recipes,'',theme);
-  openerCount.textContent=`${themeMenus.length}개`;
-  const themeSelect=el('select',{id:'recipe-theme','aria-controls':'menu-results'},[
-    el('option',{value:'',disabled:true},'테마 선택'),el('option',{value:'all'},'전체'),...RECIPE_THEMES.map(t=>el('option',{value:t.id},t.label))
-  ]);
-  themeSelect.value=selectedTheme;
-  themeSelect.addEventListener('change',()=>{
-    store.draft.selectedTheme=normalizeRecipeTheme(themeSelect.value);
+  const totalMenus=browseMenus(data.recipes).length;
+  const themeChoices=[{id:'all',label:'전체'},...RECIPE_THEMES];
+  const chosenTheme=themeChoices.find(item=>item.id===selectedTheme);
+  let activeTheme=themeChoices.findIndex(item=>item.id===selectedTheme);
+  const themeOptions=el('div',{id:'recipe-theme-options',class:'recipe-theme-options',role:'listbox','aria-label':'요리 종류',hidden:true});
+  function chooseTheme(index) {
+    closeRecipeTheme();store.draft.selectedTheme=themeChoices[index].id;
     resetVisible();save();drawRecipes();focus('recipe-theme');
+  }
+  const themeTrigger=button([
+    el('span',{class:'recipe-theme-value'},chosenTheme?.label||'어떤 요리가 좋으세요?'),
+    el('span',{class:'recipe-theme-chevron','aria-hidden':'true'})
+  ],()=>{
+    if(!themeOptions.hidden){closeRecipeTheme();return;}
+    openThemeMenu();
+  },'secondary recipe-theme-trigger',{
+    id:'recipe-theme',role:'combobox','aria-haspopup':'listbox','aria-expanded':'false','aria-controls':themeOptions.id,
+    'aria-label':chosenTheme?`요리 선택: ${chosenTheme.label}`:'어떤 요리가 좋으세요?'
+  });
+  function highlightTheme() {
+    [...themeOptions.children].forEach((option,index)=>{
+      option.className=`button secondary recipe-theme-option${index===activeTheme?' active':''}`;
+    });
+    const option=themeOptions.children[activeTheme];
+    themeTrigger.setAttribute('aria-activedescendant',option.id);option.scrollIntoView({block:'nearest'});
+  }
+  function openThemeMenu() {
+    closeRecipeInfo();closeRecipeTheme();
+    activeTheme=themeChoices.findIndex(item=>item.id===selectedTheme);
+    if(activeTheme<0)activeTheme=0;
+    themeOptions.hidden=false;themeTrigger.setAttribute('aria-expanded','true');
+    openRecipeTheme={element:themePicker,trigger:themeTrigger,list:themeOptions};highlightTheme();
+  }
+  themeOptions.replaceChildren(...themeChoices.map((item,index)=>button(item.label,()=>chooseTheme(index),'secondary recipe-theme-option',{
+    id:`recipe-theme-option-${item.id}`,role:'option','aria-selected':String(item.id===selectedTheme),tabIndex:-1,
+    onmousedown:event=>event.preventDefault()
+  })));
+  themeTrigger.addEventListener('keydown',event=>{
+    if(event.isComposing)return;
+    if(event.key==='Escape'){if(!themeOptions.hidden){event.preventDefault();closeRecipeTheme(true);}return;}
+    if(event.key==='Tab'){closeRecipeTheme();return;}
+    if(['Enter',' ','Spacebar'].includes(event.key)){
+      event.preventDefault();if(themeOptions.hidden)openThemeMenu();else chooseTheme(activeTheme);return;
+    }
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+    event.preventDefault();
+    if(themeOptions.hidden){openThemeMenu();return;}
+    activeTheme=event.key==='Home'?0:event.key==='End'?themeChoices.length-1:(activeTheme+(event.key==='ArrowDown'?1:-1)+themeChoices.length)%themeChoices.length;
+    highlightTheme();
   });
   const themePicker=el('div',{class:'recipe-theme-picker'},[
-      el('div',{class:'recipe-theme-row'},[el('label',{htmlFor:'recipe-theme'},'오늘은 어떤 한 끼?'),themeSelect]),
-      theme?el('p',{class:'muted recipe-theme-description'},RECIPE_THEMES.find(t=>t.id===theme).description):null
+    el('label',{htmlFor:'recipe-theme',class:'flow-heading'},'어떤 요리가 좋으세요?'),themeTrigger,themeOptions
   ]);
   const browseControls=el('div',{id:'recommendation-filters'},[
-    el('div',{class:'food-kinds'},[el('span',{class:'flow-heading'},'음식 종류'),filters]),
-    modeIndex===1?el('div',{class:'interest-section'},[el('div',{class:'section-heading'},[interestHeading,el('div',{class:'interest-actions'},[toggleAllInterests,link('재료 수정',url('ingredients.html?tab=planned'))])]),interests.length?interestChips:link('장바구니 재료 고르기',url('ingredients.html?tab=planned'))]):null
+    el('div',{class:'food-kinds'},[el('h2',{class:'recipe-control-label'},'음식 종류'),filters]),
+    !menuBrowseOpen&&modeIndex===1?el('div',{class:'interest-section'},[el('div',{class:'section-heading'},[interestHeading,el('div',{class:'interest-actions'},[toggleAllInterests,link('재료 수정',url('ingredients.html?tab=planned'))])]),interests.length?interestChips:link('장바구니 재료 고르기',url('ingredients.html?tab=planned'))]):null
   ]);
   const content = el('div', {id:'menu-results'});
   let cardAddButtons=[];
   const resultTitle=el('h2',{id:'results-title',class:'flow-heading',tabIndex:-1},'추천 메뉴');
-  const resultCount=el('span',{class:'muted',role:'status'});
-  const resultHeading=el('div',{class:'section-heading results-heading'},[resultTitle,resultCount]);
+  const resultCount=el('span',{class:'muted',role:'status','aria-label':'조건에 맞는 메뉴 수'});
+  const resultHeading=el('div',{class:'section-heading results-heading'},[themePicker,resultCount]);
   function renderResults() {
-    closeRecipeInfo();
+    closeRecipeInfo();closeRecipeTheme();
     const query = store.draft.menuQuery.trim();
-    const results = menuBrowseOpen
-      ? (query?browseMenus(data.recipes,query,theme):themeMenus).map(recipe=>({recipe}))
-      : recommend(data.ingredients,data.recipes,store.draft,store.excludedRecipeIds,store.pantryIngredientIds);
-    if(modeIndex===1) {
+    const results = query
+      ? searchMenus(data.recipes,query).map(recipe=>({recipe}))
+      : menuBrowseOpen
+        ? browseMenus(data.recipes,'',theme,store.draft.selectedFoodCategories).map(recipe=>({recipe}))
+        : recommend(data.ingredients,data.recipes,store.draft,store.excludedRecipeIds,store.pantryIngredientIds);
+    if(!menuBrowseOpen&&modeIndex===1) {
       const hasSelection=interests.some(i=>store.draft.activeInterestIds.includes(i.id));
       interestHeading.textContent=!hasSelection?'이번 요리에 어떤 재료를 쓸까요?':query||results.length?'고른 재료가 모두 들어가는 메뉴를 찾아요.':'재료를 줄이거나 음식 종류를 바꿔 보세요.';
     }
-    const slice = pageResults(results,menuBrowseOpen?browseVisible:visible);
-    resultTitle.textContent=menuBrowseOpen?(query?'메뉴 검색 결과':'메뉴 둘러보기'):'추천 메뉴';
+    const slice = pageResults(results,query||menuBrowseOpen?browseVisible:visible);
+    resultTitle.textContent=query?'전체 메뉴 검색 결과':menuBrowseOpen?'메뉴 둘러보기':'추천 메뉴';
     resultCount.textContent=`${results.length}개`;
-    resultHeading.hidden=menuBrowseOpen;
-    searchTotal.textContent=query?`검색 결과 ${results.length}개`:`${results.length}개`;
+    resultHeading.hidden=Boolean(query);
+    searchTotal.textContent=query?`검색 결과 ${results.length}개`:`${totalMenus}개`;
     searchTotal.setAttribute('aria-label',query?'검색 결과 수':'전체 메뉴 수');
     clearSearch.hidden=!input.value.length;
-    openBrowse.hidden=menuBrowseOpen;
-    openBrowse.setAttribute('aria-expanded',String(menuBrowseOpen));
-    browsePanel.hidden=!menuBrowseOpen;
-    tabs.hidden=menuBrowseOpen;
-    browseControls.hidden=menuBrowseOpen;
+    themePicker.hidden=Boolean(query);
+    findMethods.hidden=Boolean(query);
+    browseControls.hidden=Boolean(query);
+    content.setAttribute('role',query?'region':'tabpanel');
+    content.setAttribute('aria-labelledby',query?'results-title':views[viewIndex].id);
     cardAddButtons=[];
     const cards = slice.items.map(({recipe,replacements=replacementsFor(recipe,data.ingredients,[...store.draft.selectedIngredientIds,...store.pantryIngredientIds])}) => {
       const added = store.draft.selectedRecipes.some(s=>s.recipeId===recipe.id);
@@ -554,8 +598,10 @@ function drawRecipes() {
       ]);
     });
     content.replaceChildren(...[
-      cards.length ? el('div',{class:'card-grid'},cards) : menuBrowseOpen
-        ? empty(query?'검색 결과가 없어요.':'선택한 테마에 등록된 메뉴가 없어요.',query?'메뉴 이름을 짧게 바꾸거나 테마를 전체로 바꿔 보세요.':'다른 테마를 선택해 보세요.')
+      cards.length ? el('div',{class:'card-grid'},cards) : query
+        ? empty('검색 결과가 없어요.','메뉴 이름을 짧게 바꿔 검색해 보세요.')
+        : menuBrowseOpen
+          ? empty('현재 조건에 맞는 메뉴가 없어요.','테마나 음식 종류를 바꿔 보세요.')
         : theme && (modeIndex===0 || interests.some(i=>store.draft.activeInterestIds.includes(i.id)))
           ? el('div',{class:'empty'},[
             el('h2',{},'선택한 테마에 맞는 추천 메뉴가 없어요.'),
@@ -567,27 +613,30 @@ function drawRecipes() {
             ? empty('선택한 재료를 모두 활용한 추천 메뉴가 없어요.','재료를 줄이거나 음식 종류를 바꿔 보세요.')
             : el('div',{class:'empty'},el('p',{},'재료를 고르면 추천 메뉴가 여기에 보여요.'))
           : empty('현재 조건에 맞는 추천 메뉴가 없어요.','장바구니 재료를 선택하거나 음식 종류를 바꿔 주세요. 메뉴 이름으로 직접 검색할 수도 있어요.'),
-      slice.hasMore ? button('더 보기',()=>{if(menuBrowseOpen)browseVisible+=8;else visible+=8;renderResults();focus('more');},'secondary',{id:'more'}) : null,
+      slice.hasMore ? button('더 보기',()=>{if(query||menuBrowseOpen)browseVisible+=8;else visible+=8;renderResults();focus('more');},'secondary',{id:'more'}) : null,
       showRecipeImages && slice.items.some(item=>item.recipe.imagePath&&item.recipe.imageKind!=='generated')?el('p',{class:'photo-credit'},link('사진 출처 · 식품의약품안전처', 'https://www.data.go.kr/data/15060073/openapi.do')):null].filter(Boolean));
   }
   input.addEventListener('keydown',event=>{
     if(event.isComposing)return;
-    if(event.key==='Escape'){event.preventDefault();closeMenuBrowse();return;}
-    if(['ArrowDown','Enter'].includes(event.key)&&menuBrowseOpen){const first=cardAddButtons.find(button=>!button.disabled);if(first){event.preventDefault();first.focus();}}
+    if(event.key==='Escape'){event.preventDefault();clearMenuSearch();return;}
+    if(['ArrowDown','Enter'].includes(event.key)){const first=cardAddButtons.find(button=>!button.disabled);if(first){event.preventDefault();first.focus();}}
   });
-  input.addEventListener('input',()=>{menuBrowseOpen=true;store.draft.menuQuery=input.value.slice(0,200);browseVisible=8;save();renderResults();});
+  input.addEventListener('input',()=>{store.draft.menuQuery=input.value.slice(0,200);browseVisible=8;save();renderResults();});
   host.replaceChildren(
     el('section',{id:'recommendations-panel','aria-label':'추천 메뉴와 검색'},[
       el('section',{class:'recommendation-controls'},[
-        themePicker,
-        el('div',{class:'menu-search-group'},[openBrowse,browsePanel]),tabs,browseControls
+        searchField,findMethods,browseControls
       ]),el('div',{id:'recipe-feedback',role:'status','aria-live':'polite'}),
-      resultHeading,content
+      resultTitle,resultHeading,content
     ]),
     el('div',{class:'recipe-bottom'},[selectedPanel(true),link('장보기 목록 →',url('shopping-list.html'),'button primary')])
   );
   filters.scrollLeft=foodScroll;renderResults();
-  function setMode(mode){store.draft.activeRecommendationMode=mode;resetVisible();save();drawRecipes();focus(`mode-${MODES.indexOf(mode)}`);}
+  function setView(index){
+    menuBrowseOpen=index===0;
+    if(!menuBrowseOpen)store.draft.activeRecommendationMode=views[index].mode;
+    store.draft.menuQuery='';resetVisible();save();drawRecipes();focus(views[index].id);
+  }
 }
 
 function showUndo(message, action) {
@@ -602,7 +651,7 @@ function excludeRecipe(recipe) {
     el('p',{id:'recipe-exclusion-message'},'설정의 ‘제외한 메뉴 관리’에서 해제할 수 있어요.'),
     el('div',{class:'actions'},confirm)
   ]);
-  dialog.addEventListener('close',()=>{dialog.remove();focus(menuBrowseOpen?'menu-browse-title':`mode-${MODES.indexOf(store.draft.activeRecommendationMode)}`);});
+  dialog.addEventListener('close',()=>{dialog.remove();focus('results-title');});
   document.body.append(dialog);dialog.showModal();confirm.focus();
 }
 

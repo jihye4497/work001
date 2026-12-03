@@ -66,9 +66,9 @@ export function searchMenus(recipes,query) {
   const q=normalize(query);
   return q?recipes.filter(r=>isOfferedRecipe(r)&&[r.name,r.name.replace(/[&＆]/g,'와'),r.name.replace(/[&＆]/g,'과')].some(name=>normalize(name).includes(q))).sort(menuNameOrder):[];
 }
-export function browseMenus(recipes,query='',selectedTheme='') {
+export function browseMenus(recipes,query='',selectedTheme='',selectedFoodCategories=[]) {
   const items=query.trim()?searchMenus(recipes,query):recipes.filter(isOfferedRecipe).sort(menuNameOrder);
-  return items.filter(recipe=>matchesRecipeTheme(recipe,selectedTheme));
+  return items.filter(recipe=>matchesRecipeTheme(recipe,selectedTheme)&&(!selectedFoodCategories.length||recipe.foodCategories?.some(category=>selectedFoodCategories.includes(category))));
 }
 export function recipeAvailability(recipe,ingredients,pantryIds) {
   const byId=new Map(ingredients.map(i=>[i.id,i])),owned=[],buy=[];
