@@ -4,6 +4,8 @@ import { preparedIngredientKind } from './prepared-ingredients.js';
 import { isPlainSaltVariant } from './ingredient-matching.js';
 import { isPreparationVariant } from './ingredient-preparations.js';
 import {ingredientBrowseSubgroup} from './ingredient-browse-subgroups.js';
+import {SEASONAL_RECORDS} from './seasonal-ingredients.js';
+export {SEASONAL_RECORDS};
 export const BROWSE_CATEGORIES=['농산물','육·수산','기타','양념'];
 export const BROWSE_SUBCATEGORIES={
   '농산물':['채소','과일','버섯','곡물·콩'],
@@ -111,16 +113,9 @@ export function browseIngredients(ingredients,category,subcategory='전체') {
 export function koreaMonth(date=new Date()) {
   return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric'}).format(date));
 }
-const FARM_SOURCE='https://foodnuri.go.kr/portal/bbs/B0000299/view.do?menuNo=300106&nttId=235074';
-const FISH_SOURCE='https://info.childcare.go.kr/info_html5/pnis/search/PnisFileDownload.jsp?STCODE=46820000006&flag=DNLL&wkyymm=202511';
-// Only months checked against published official material are enabled; no price claim.
-export const SEASONAL_RECORDS=[
-  {months:[11],names:['배추','무','포도'],source:FARM_SOURCE,sourceName:'농식품정보누리 · 11월 제철 농산물'},
-  {months:[11],names:['굴','대구','홍합'],source:FISH_SOURCE,sourceName:'어린이집정보공개포털 · 11월 제철 식재료 안내'},
-  {months:[9],names:['고구마','배','표고버섯'],source:'https://m.foodnuri.go.kr/portal/bbs/B0000284/view.do?menuNo=300054&nttId=235010',sourceName:'농식품정보누리 · 9월 제철 농식품'}
-];
 export function seasonalIngredients(ingredients,month=koreaMonth()) {
+  if(!Number.isInteger(month)||month<1||month>12)throw new RangeError('제철 재료의 월을 확인해 주세요.');
   const records=SEASONAL_RECORDS.filter(r=>r.months.includes(month));
   const names=new Set(records.flatMap(r=>r.names));
-  return {month,items:ingredients.filter(i=>names.has(i.name)),sources:records.map(r=>({url:r.source,name:r.sourceName}))};
+  return {month,items:ingredients.filter(i=>names.has(i.name)),sources:[...new Map(records.map(r=>[r.source,{url:r.source,name:r.sourceName}])).values()]};
 }

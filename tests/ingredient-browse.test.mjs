@@ -28,11 +28,32 @@ test('화면 분류는 농산·육수산·기타·양념으로 구분하고 원�
  }
  assert.equal(JSON.stringify(ingredients),before);
 });
-test('제철은 공식 확인 월만 제공하고 한국 날짜로 월을 결정',()=>{
- const result=seasonalIngredients(ingredients,11);
- for(const name of ['배추','무','포도','굴','대구','홍합'])assert.ok(result.items.some(i=>i.name===name));
- assert.ok(result.sources.length>0);assert.equal(seasonalIngredients(ingredients,2).items.length,0);
- assert.equal(koreaMonth(new Date('2026-10-31T16:00:00Z')),11);
+test('제철은 열두 달의 등록 재료와 출처를 제공하고 원본 재료를 보존',()=>{
+ const before=JSON.stringify(ingredients),signatures=new Set();
+ for(let month=1;month<=12;month++){
+  const result=seasonalIngredients(ingredients,month);
+  assert.equal(result.month,month);
+  assert.ok(result.items.length>0,`${month}월 제철 재료`);
+  assert.ok(result.items.some(item=>browseCategory(item)==='농산물'),`${month}월 농산물`);
+  assert.ok(result.items.some(item=>browseCategory(item)==='육·수산'),`${month}월 수산물`);
+  assert.equal(new Set(result.items.map(item=>item.id)).size,result.items.length,`${month}월 중복 재료`);
+  assert.ok(result.items.every(item=>ingredients.includes(item)),`${month}월 실존 재료`);
+  assert.ok(result.sources.length>0,`${month}월 출처`);
+  for(const source of result.sources){
+   assert.equal(new URL(source.url).protocol,'https:');
+   assert.ok(typeof source.name==='string'&&source.name.trim(),`${month}월 출처명`);
+  }
+  assert.equal(new Set(result.sources.map(source=>source.url)).size,result.sources.length,`${month}월 중복 출처`);
+  signatures.add(result.items.map(item=>item.id).sort().join(','));
+ }
+ assert.ok(signatures.size>1,'월에 따라 제철 목록이 달라야 함');
+ assert.equal(JSON.stringify(ingredients),before);
+});
+
+test('제철 월은 한국 월경계를 따르고 잘못된 월 입력을 거부',()=>{
+ for(const [instant,month] of [['2026-10-31T14:59:59Z',10],['2026-10-31T15:00:00Z',11],['2026-12-31T14:59:59Z',12],['2026-12-31T15:00:00Z',1],['2026-02-28T15:00:00Z',3]])assert.equal(koreaMonth(new Date(instant)),month);
+ assert.equal(seasonalIngredients(ingredients).month,koreaMonth());
+ for(const value of [0,13,-1,1.5,'2',NaN,Infinity,null])assert.throws(()=>seasonalIngredients(ingredients,value),String(value));
 });
 
 

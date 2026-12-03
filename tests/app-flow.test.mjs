@@ -369,6 +369,143 @@ test('재료 카테고리는 한 종류씩 표시하며 검색은 다른 종류�
  await document.getElementById('ingredient-category-0').click();
  assert.equal(JSON.parse(saved.get('jmd_draft_v1')).selectedIngredientIds.includes('squid'),true);
 });
+test('두 재료 탭은 선택·검색 요약 위와 카테고리·재료 목록 아래 구획으로 구성',async()=>{
+ const {body}=await load('ingredients',[],{search:'?tab=pantry',pantry:['onion']});
+ for(const tab of ['pantry','planned']){
+  await document.getElementById(`source-${tab}`).click();
+  const prefix=tab==='pantry'?'pantry':'ingredient';
+  const summary=find(body,node=>node.className==='ingredient-workspace-summary');
+  const browser=find(body,node=>node.className==='ingredient-browser');
+  const selection=find(summary,node=>node.className==='ingredient-selection');
+  const search=find(summary,node=>node.className==='ingredient-search');
+  assert.equal(summary.tagName,'div');assert.equal(browser.tagName,'div');
+  assert.ok(all(body).indexOf(summary)<all(body).indexOf(browser));
+  assert.equal(selection.tagName,'section');assert.ok(selection.contains(document.getElementById(`${prefix}-selected-chips`)));
+  assert.equal(search.tagName,'div');assert.ok(summary.contains(search));
+  const input=document.getElementById(`${prefix}-search`),results=document.getElementById(`${prefix}-results`);
+  const field=find(search,node=>node.className==='ingredient-search-field');
+  const label=find(search,node=>node.tagName==='label');
+  assert.equal(input.parent,field);assert.equal(label.attrs.htmlFor,input.id);
+  assert.equal(label.textContent,'전체 재료 검색');assert.equal(label.className,'flow-heading');
+  assert.equal(results.attrs.role,'listbox');assert.ok(search.contains(results));
+  assert.equal(input.attrs['aria-controls'],results.id);assert.equal(input.attrs.role,'combobox');
+  const submit=find(field,node=>node.className.split(' ').includes('ingredient-search-submit'));
+  assert.equal(submit.tagName,'button');assert.equal(submit.id,`${prefix}-search-submit`);assert.match(submit.attrs['aria-label'],/검색/);
+  const category=find(browser,node=>node.className==='ingredient-category-panel');
+  const list=find(browser,node=>node.className==='ingredient-list-panel');
+  assert.equal(category.tagName,'aside');assert.equal(list.tagName,'section');
+  assert.equal(category.parent,browser);assert.equal(list.parent,browser);
+  assert.equal(find(category,node=>node.tagName==='h2').textContent,'카테고리');
+  assert.match(find(list,node=>node.tagName==='h2').textContent,/재료 목록/);
+  assert.ok(category.contains(find(body,node=>node.className==='ingredient-categories')));
+  assert.ok(category.contains(document.getElementById(`${prefix}-subcategories-0`)));
+  assert.equal(find(list,node=>node.className==='ingredient-subcategories'),undefined);
+  assert.ok(list.contains(find(body,node=>node.className==='quick-sections')));
+  const current=()=>find(list,node=>node.className==='ingredient-current-category').textContent;
+  assert.equal(current(),'(농산물 · 전체)');
+  await document.getElementById(`${prefix}-subcategory-0-2`).click();assert.equal(current(),'(농산물 · 과일)');
+  await document.getElementById(`${prefix}-category-1`).click();assert.equal(current(),'(육·수산 · 전체)');
+  await document.getElementById(`${prefix}-subcategory-1-4`).click();assert.equal(current(),'(육·수산 · 알류)');
+  await document.getElementById(`${prefix}-category--1`).click();
+  assert.match(current(),/제철/);assert.ok(!current().includes('알류'));
+  assert.equal(document.getElementById(`${prefix}-subcategories--1`),undefined);
+  assert.equal(find(list,node=>node.className==='ingredient-subcategories'),undefined);
+ }
+});
+
+test('두 재료 탭의 왼쪽 하위 분류는 독립적으로 접고 펼치며 현재 목록과 선택을 유지',async()=>{
+ const draft={schemaVersion:1,selectedIngredientIds:['onion'],activeInterestIds:['onion'],selectedRecipes:[{recipeId:'kimchi-stew',times:2,servings:3}],activeRecommendationMode:'추가 구매 최소',checkedIngredientIds:[]};
+ for(const tab of ['pantry','planned']){
+  const {body,saved}=await load('ingredients',[],{search:`?tab=${tab}`,pantry:['onion'],draft});
+  const prefix=tab==='pantry'?'pantry':'ingredient';
+  const sidebar=find(body,node=>node.className==='ingredient-category-panel'),list=find(body,node=>node.className==='ingredient-list-panel');
+  const current=()=>find(list,node=>node.className==='ingredient-current-category').textContent;
+  const group=index=>document.getElementById(`${prefix}-subcategories-${index}`);
+  const disclosure=index=>document.getElementById(`${prefix}-toggle-${index}`);
+  const quick=()=>all(list).filter(node=>node.id?.startsWith(`${prefix}-quick-`));
+  const main=document.getElementById(`${prefix}-category-0`);
+  assert.ok(main.className.split(' ').includes('ingredient-category-main'));
+  assert.equal(main.attrs['aria-pressed'],'true');
+  assert.ok(find(sidebar,node=>node.className==='ingredient-category-row selected'&&node.contains(main)));
+  assert.equal(all(sidebar).filter(node=>node.className==='ingredient-subcategories').length,4);
+  for(let index=0;index<4;index++){
+   assert.equal(disclosure(index).tagName,'button');
+   assert.equal(disclosure(index).attrs['aria-controls'],group(index).id);
+   assert.equal(disclosure(index).attrs['aria-expanded'],String(index===0));
+   assert.equal(group(index).hidden,index!==0);
+   assert.ok(sidebar.contains(group(index)));assert.equal(list.contains(group(index)),false);
+  }
+  assert.equal(disclosure(-1),undefined);assert.equal(group(-1),undefined);
+  const input=document.getElementById(`${prefix}-search`);input.value='새우';await input.fire('input');
+  await document.getElementById(`${prefix}-ingredient-more`).click();assert.equal(quick().length,48);
+  const beforeDraft=JSON.parse(saved.get('jmd_draft_v1')),beforePreferences=JSON.parse(saved.get('jmd_recipe_preferences_v1'));
+  const beforeRows=quick(),beforeResult=document.getElementById(`${prefix}-results`).children[0];
+  disclosure(0).focus();await disclosure(0).click();
+  assert.equal(group(0).hidden,true);assert.equal(disclosure(0).attrs['aria-expanded'],'false');
+  assert.equal(disclosure(0).attrs['aria-label'],'농산물 세부 분류 펼치기');
+  assert.equal(document.activeElement,disclosure(0));
+  assert.equal(current(),'(농산물 · 전체)');assert.deepEqual(quick(),beforeRows);
+  assert.equal(document.getElementById(`${prefix}-results`).children[0],beforeResult);
+  await disclosure(1).click();await disclosure(0).click();
+  assert.equal(group(0).hidden,false);assert.equal(group(1).hidden,false);
+  assert.equal(disclosure(0).attrs['aria-label'],'농산물 세부 분류 접기');
+  assert.equal(current(),'(농산물 · 전체)');assert.equal(quick().length,48);
+  assert.equal(document.getElementById(`${prefix}-category-1`).attrs['aria-pressed'],'false');
+  assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')),beforeDraft);
+  assert.deepEqual(JSON.parse(saved.get('jmd_recipe_preferences_v1')),beforePreferences);
+  await document.getElementById(`${prefix}-category-0`).click();assert.equal(quick().length,24);
+  assert.equal(group(1).hidden,false);
+  await document.getElementById(`${prefix}-subcategory-1-4`).click();
+  assert.equal(current(),'(육·수산 · 알류)');assert.equal(document.getElementById(`${prefix}-category-1`).attrs['aria-pressed'],'true');
+  assert.equal(document.getElementById(`${prefix}-subcategory-1-4`).attrs['aria-pressed'],'true');
+  assert.equal(document.getElementById(`${prefix}-subcategory-0-0`).attrs['aria-pressed'],'false');
+  assert.equal(group(0).hidden,false);assert.ok(document.getElementById(`${prefix}-quick-egg`));
+  await document.getElementById(`${prefix}-quick-egg`).click();
+  const selectedIds=tab==='pantry'?JSON.parse(saved.get('jmd_recipe_preferences_v1')).pantryIngredientIds:JSON.parse(saved.get('jmd_draft_v1')).selectedIngredientIds;
+  assert.ok(selectedIds.includes('egg'));assert.equal(document.getElementById(`${prefix}-quick-egg`),undefined);
+  const afterRows=quick();await disclosure(1).click();
+  assert.equal(group(1).hidden,true);assert.equal(group(0).hidden,false);
+  assert.deepEqual(quick(),afterRows);assert.equal(current(),'(육·수산 · 알류)');
+  assert.equal(input.value,'새우');assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes,beforeDraft.selectedRecipes);
+ }
+});
+
+test('두 재료 탭의 검색 버튼·키보드·선택 해제·더보기·재방문은 기존 메뉴를 보존',async()=>{
+ const draft={schemaVersion:1,selectedIngredientIds:['onion'],activeInterestIds:['onion'],selectedRecipes:[{recipeId:'kimchi-stew',times:1,servings:3}],activeRecommendationMode:'추가 구매 최소',checkedIngredientIds:[]};
+ for(const tab of ['pantry','planned']){
+  let {body,saved}=await load('ingredients',[],{search:`?tab=${tab}`,pantry:['onion'],draft});
+  const prefix=tab==='pantry'?'pantry':'ingredient';
+  const selectedIds=()=>tab==='pantry'?JSON.parse(saved.get('jmd_recipe_preferences_v1')).pantryIngredientIds:JSON.parse(saved.get('jmd_draft_v1')).selectedIngredientIds;
+  const menus=JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes;
+  await document.getElementById(`${prefix}-subcategory-0-2`).click();
+  const input=document.getElementById(`${prefix}-search`),results=document.getElementById(`${prefix}-results`);
+  const submit=find(body,node=>node.className.split(' ').includes('ingredient-search-submit'));
+  let blurPrevented=false;await submit.fire('mousedown',{preventDefault(){blurPrevented=true;}});assert.equal(blurPrevented,true);
+  input.value='오징어';await input.fire('input');
+  assert.equal(results.hidden,false);assert.match(results.textContent,/오징어/);
+  assert.equal(document.getElementById(`${prefix}-quick-squid`),undefined);
+  await input.fire('blur');assert.equal(results.hidden,true);assert.equal(input.attrs['aria-expanded'],'false');
+  await submit.click();assert.equal(results.hidden,false);assert.equal(input.attrs['aria-expanded'],'true');assert.equal(document.activeElement,input);
+  assert.equal(find(results,node=>node.className==='search-result-name').textContent,'오징어');
+  await input.fire('keydown',{key:'ArrowDown'});assert.equal(input.attrs['aria-activedescendant'],`${prefix}-option-0`);
+  await input.fire('keydown',{key:'Enter'});
+  assert.ok(selectedIds().includes('squid'));assert.equal(input.value,'');assert.equal(results.hidden,true);assert.equal(document.activeElement,input);
+  await find(body,node=>node.tagName==='button'&&node.attrs['aria-label']==='오징어 선택 해제').click();assert.ok(!selectedIds().includes('squid'));
+  await document.getElementById(`${prefix}-category-0`).click();
+  const quick=()=>all(body).filter(node=>node.id?.startsWith(`${prefix}-quick-`));
+  assert.equal(quick().length,24);await document.getElementById(`${prefix}-ingredient-more`).click();assert.equal(quick().length,48);
+  await document.getElementById(`${prefix}-quick-carrot`).click();
+  assert.ok(selectedIds().includes('carrot'));assert.equal(document.getElementById(`${prefix}-quick-carrot`),undefined);
+  assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes,menus);
+  const nextDraft=JSON.parse(saved.get('jmd_draft_v1')),pantry=JSON.parse(saved.get('jmd_recipe_preferences_v1')).pantryIngredientIds;
+  ({body,saved}=await load('ingredients',[],{search:`?tab=${tab}`,pantry,draft:nextDraft}));
+  assert.ok(selectedIds().includes('carrot'));assert.equal(document.getElementById(`${prefix}-quick-carrot`),undefined);
+  await find(body,node=>node.tagName==='button'&&node.attrs['aria-label']==='당근 선택 해제').click();
+  assert.ok(document.getElementById(`${prefix}-quick-carrot`));assert.ok(selectedIds().includes('onion'));
+  assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes,menus);
+ }
+});
+
 test('선택 메뉴는 최초 세 행·항상 보이는 횟수 조정, 상세 펼침과 구매 체크는 독립',async()=>{
  const raw=JSON.parse(await readFile(new URL('../data/recipes.json',import.meta.url),'utf8'));
  const {body,saved}=await load('shopping-list',[],{pantry:['salt'],draft:{schemaVersion:1,selectedIngredientIds:['onion'],selectedRecipes:raw.slice(0,5).map(r=>({recipeId:r.id,times:1})),activeRecommendationMode:'추가 구매 최소',checkedIngredientIds:[]}});
@@ -802,6 +939,7 @@ test('제철은 별도 분류 탭으로 존재하며 각 보유·관심에 선�
   const {body,saved}=await load('ingredients',[],{search:`?tab=${tab}`,draft:{schemaVersion:1,selectedIngredientIds:[],selectedRecipes:[],activeRecommendationMode:'추가 구매 최소',activeInterestIds:[],checkedIngredientIds:[]}});
   const prefix=tab==='pantry'?'pantry':'ingredient';
   const tabs=all(body).filter(x=>x.id?.startsWith(`${prefix}-category-`));assert.deepEqual(tabs.map(x=>x.textContent),['제철','농산물','육·수산','기타','양념']);
+  assert.deepEqual(tabs.map(x=>x.id),[`${prefix}-category--1`,`${prefix}-category-0`,`${prefix}-category-1`,`${prefix}-category-2`,`${prefix}-category-3`]);
   assert.ok(document.getElementById(`${prefix}-quick-rice`));
   await document.getElementById(`${prefix}-category-1`).click();
   assert.ok(document.getElementById(`${prefix}-quick-kelp`));
@@ -811,20 +949,69 @@ test('제철은 별도 분류 탭으로 존재하며 각 보유·관심에 선�
  }
 });
 
+test('두 재료 탭에서 제철 열두 달을 바꾸어도 검색·선택·기존 메뉴를 유지',async()=>{
+ const {seasonalIngredients,koreaMonth}=await import('../js/ingredient-browse.js');
+ const ingredients=JSON.parse(await readFile(new URL('../data/ingredients.json',import.meta.url),'utf8'));
+ const initial={schemaVersion:1,selectedIngredientIds:['potato'],activeInterestIds:['potato'],selectedRecipes:[{recipeId:'paik-qWbHSOplcvY',times:2,servings:3}],activeRecommendationMode:'추가 구매 최소',checkedIngredientIds:[]};
+ for(const tab of ['pantry','planned']){
+  const {body,saved}=await load('ingredients',[],{search:`?tab=${tab}`,pantry:['onion'],draft:initial});
+  const prefix=tab==='pantry'?'pantry':'ingredient';
+  assert.equal(document.getElementById(`${prefix}-category-0`).attrs['aria-pressed'],'true');
+  assert.equal(find(body,node=>node.className==='ingredient-season-month').hidden,true);
+  await document.getElementById(`${prefix}-ingredient-more`).click();
+  assert.equal(all(body).filter(node=>node.id?.startsWith(`${prefix}-quick-`)).length,48);
+  const input=document.getElementById(`${prefix}-search`);input.value='고추';await input.fire('input');
+  const draftBefore=JSON.parse(saved.get('jmd_draft_v1')),preferencesBefore=JSON.parse(saved.get('jmd_recipe_preferences_v1'));
+  await document.getElementById(`${prefix}-category--1`).click();
+  let monthSelect=document.getElementById(`${prefix}-season-month`);
+  const monthRow=find(body,node=>node.className==='ingredient-season-month');
+  assert.equal(monthRow.hidden,false);assert.equal(monthSelect.tagName,'select');
+  assert.equal(String(monthSelect.value),String(koreaMonth()));
+  assert.deepEqual(monthSelect.children.map(option=>option.textContent),Array.from({length:12},(_,i)=>`${i+1}월`));
+  assert.deepEqual(monthSelect.children.map(option=>String(option.value)),Array.from({length:12},(_,i)=>String(i+1)));
+  const monthLabel=find(monthRow,node=>node.tagName==='label');
+  assert.equal(monthLabel.textContent,'월 선택');assert.equal(monthLabel.attrs.htmlFor,monthSelect.id);
+  const list=find(body,node=>node.className==='ingredient-list-panel');
+  assert.ok(all(list).indexOf(find(list,node=>node.tagName==='h2'))<all(list).indexOf(monthSelect));
+  assert.ok(all(list).indexOf(monthSelect)<all(list).indexOf(find(list,node=>node.className==='quick-sections')));
+  const selectedIds=tab==='pantry'?preferencesBefore.pantryIngredientIds:draftBefore.selectedIngredientIds;
+  for(let month=1;month<=12;month++){
+   monthSelect=document.getElementById(`${prefix}-season-month`);monthSelect.value=String(month);await monthSelect.fire('change');
+   const expected=seasonalIngredients(ingredients,month);
+   const quick=all(body).filter(node=>node.id?.startsWith(`${prefix}-quick-`));
+   assert.deepEqual(quick.map(node=>node.id.slice(`${prefix}-quick-`.length)),expected.items.filter(item=>!selectedIds.includes(item.id)).slice(0,24).map(item=>item.id),`${tab} ${month}월 재료 목록`);
+   assert.equal(find(body,node=>node.className==='ingredient-current-category').textContent,`(제철 · ${month}월)`);
+   assert.equal(find(list,node=>node.className==='ingredient-subcategories'),undefined);
+   assert.equal(document.getElementById(`${prefix}-subcategories--1`),undefined);
+   assert.equal(find(body,node=>node.className==='seasonal-heading'),undefined);
+   assert.equal(input.value,'고추');assert.equal(document.getElementById(`${prefix}-results`).hidden,false);
+   assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')),draftBefore);
+   assert.deepEqual(JSON.parse(saved.get('jmd_recipe_preferences_v1')),preferencesBefore);
+  }
+  await document.getElementById(`${prefix}-category-0`).click();
+  assert.equal(find(body,node=>node.className==='ingredient-season-month').hidden,true);
+  assert.equal(find(body,node=>node.className==='ingredient-current-category').textContent,'(농산물 · 전체)');
+  await document.getElementById(`${prefix}-category--1`).click();
+  assert.equal(String(document.getElementById(`${prefix}-season-month`).value),'12');
+  assert.equal(find(body,node=>node.className==='ingredient-current-category').textContent,'(제철 · 12월)');
+ }
+});
+
 
 test('하위 분류는 전체 기본·세부 필터·전체 검색·선택 제외·더보기 동작을 보존',async()=>{
  const {body}=await load('ingredients',[],{search:'?tab=planned',draft:{schemaVersion:1,selectedIngredientIds:[],selectedRecipes:[],activeRecommendationMode:'추가 구매 최소',checkedIngredientIds:[]}});
- assert.equal(document.getElementById('ingredient-subcategory-0').attrs['aria-pressed'],'true');
+ assert.equal(document.getElementById('ingredient-subcategory-0-0').attrs['aria-pressed'],'true');
  const quick=()=>all(body).filter(x=>x.id?.startsWith('ingredient-quick-'));
  assert.equal(quick()[0].textContent,'+ 양파');assert.equal(quick().length,24);
  await document.getElementById('ingredient-ingredient-more').click();assert.equal(quick().length,48);
- await document.getElementById('ingredient-subcategory-2').click();
+ await document.getElementById('ingredient-subcategory-0-2').click();
  assert.ok(quick().some(x=>x.textContent==='+ 사과'));assert.equal(document.getElementById('ingredient-quick-onion'),undefined);
  const search=document.getElementById('ingredient-search');search.value='새우';await search.fire('input');assert.match(document.getElementById('ingredient-results').textContent,/새우/);
- await document.getElementById('ingredient-category-1').click();assert.equal(document.getElementById('ingredient-subcategory-0').attrs['aria-pressed'],'true');
- await document.getElementById('ingredient-subcategory-4').click();assert.ok(document.getElementById('ingredient-quick-egg'));
+ await document.getElementById('ingredient-category-1').click();assert.equal(document.getElementById('ingredient-subcategory-1-0').attrs['aria-pressed'],'true');
+ await document.getElementById('ingredient-subcategory-1-4').click();assert.ok(document.getElementById('ingredient-quick-egg'));
  await document.getElementById('ingredient-quick-egg').click();assert.equal(document.getElementById('ingredient-quick-egg'),undefined);
- await document.getElementById('ingredient-category--1').click();assert.equal(find(body,x=>x.className==='ingredient-subcategories').hidden,true);
+ await document.getElementById('ingredient-category--1').click();assert.equal(document.getElementById('ingredient-subcategories--1'),undefined);
+ assert.equal(find(find(body,node=>node.className==='ingredient-list-panel'),node=>node.className==='ingredient-subcategories'),undefined);
 });
 
 

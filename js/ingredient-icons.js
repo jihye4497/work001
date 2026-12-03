@@ -1,5 +1,8 @@
 // Small local SVG icons; no image downloads or icon library.
 const PATHS={
+ '검색':'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM16 16l5 5',
+ '카테고리':'M3 3h6v6H3V3Zm12 0h6v6h-6V3ZM3 15h6v6H3v-6Zm12 0h6v6h-6v-6Z',
+ '재료 목록':'m4 11 8-8h8v8l-8 10-8-10ZM15 7h.01M8 12l5-5M10 15l5-5',
  '추가 구매 최소':'M5 10h14v10H5V10ZM3 13h2m14 0h2M4 7l15-3M12 3l1 2',
  '고른 재료 활용':'M4 3v6c0 3 6 3 6 0V3M7 3v18M18 3c-3 3-3 8 1 9V3Zm1 9v9',
  '우리 집 재료':'M3 10 12 3l9 7M5 9v12h14V9M9 21v-7h6v7',

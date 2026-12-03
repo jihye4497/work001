@@ -1,0 +1,530 @@
+{
+  "reviewedOn": "2026-12-03",
+  "status": "complete",
+  "scope": "기존 등록 재료 중 공식 월별·계절별 자료로 확인한 제철 추천 예시. 월별 전체 품목을 빠짐없이 수록한 달력이나 실시간 작황·가격 자료가 아님.",
+  "notes": [
+    "2026-12-03 농식품정보누리 공식 제철농식품 월별 목록을 웹 도구로 실제 열어 월 표기와 품목을 확인했다. 월별 필터의 1~3쪽 중 출처 페이지에 실제 있는 항목만 사용했다.",
+    "기관이 해당 월에 소개한 제철 농식품의 추천 예시다. 품종·산지·기후·시설재배별 전체 수확 기간, 모든 상품의 국내산 여부, 특정 가격이나 저렴함을 확정하는 자료로 해석하지 않는다.",
+    "names는 data/ingredients.json의 실제 원문 이름과 정확히 일치한다. 원문 얼갈이배추는 기존 재료 얼갈이 배추로, 늙은 호박은 늙은호박으로 띄어쓰기만 연결했다. 감귤도 원본에 같은 이름이 있어 그대로 사용했다.",
+    "방울양배추·솔부추·취청오이·레드향·유채나물·한라봉·천혜향·돼지감자 등은 현재 원재료 항목에 정확히 없으므로 새로 만들지 않았다. 매실을 매실청으로, 돼지감자를 돼지감자가루로 바꾸는 가공 상태 치환도 하지 않았다.",
+    "12월 보완 포스터는 2024-11-29 등록된 월별 안내 자료이며, 2026년 작황 예측으로 쓰지 않는다. 영양·질병 관련 설명은 수집하지 않고 월과 재료명만 반영했다.",
+    "각 evidence는 원문 목록의 짧은 항목을 발췌해 연결한 것으로 페이지당 인용량은 25단어 이하다. 3월은 월명 7개와 품목명 7개(구분기호 제외 14단어), 11월도 구분기호 제외 14단어다.",
+    "최종 재료 선택에서는 프로젝트의 기존 동의어·원재료 연결 및 공개 재료 규칙을 그대로 적용해야 한다. 현재 파일은 공식 근거를 확인한 농산물 초안이며 수산물은 별도 담당 자료와 합친다.",
+    "2026-12-03 조사. 모두 해양수산부 공식 보도자료 또는 공식 카드뉴스의 본문·이미지 대체 설명을 확인했다. 블로그나 기억만으로 달을 배정하지 않았다.",
+    "months는 이 사이트의 월별 제철 추천 예시이며 전체 어종의 전국 공통 최고 맛 기간을 빠짐없이 나타내는 달력이 아니다. 공식 자료의 봄·여름·가을·겨울 설명을 월별 예시로 편집한 경우 evidence에 명시했다.",
+    "이달의 수산물로 선정되었다는 사실만으로 제철을 단정하지 않고, 가능한 한 제철·살이 오름·계절별 맛·채취·어획 설명을 함께 확인했다. 멍게 4월, 갑오징어 5월, 대구 11~12월, 굴 12월은 공식 계절 별미 설명을 함께 사용한 편집 예시이다.",
+    "현재 data/ingredients.json의 실제 name을 그대로 썼다. 방어·송어·임연수어·키조개·농어·전어는 해당 독립 재료가 없어 이 초안에서 제외했다. 키조개를 일반 관자로 바꿔 연결하지 않았다.",
+    "암수 꽃게 시기·실시간 가격·어황·건강 효능은 데이터에 포함하지 않는다. 매생이는 건제품이 아닌 등록된 매생이로 연결하고, 냉동·건조 수산물이 해당 달에만 판매된다는 뜻으로 사용하지 않는다.",
+    "국립수산과학원 일부 페이지는 robots 정책으로 접근이 제한되었고, 이번에 필요한 근거는 접근 가능한 해양수산부 공식 자료로 확보했다.",
+    "월별 기존 재료 예시 수: 1월2, 2월2, 3월4, 4월2, 5월2, 6월2, 7월3, 8월2, 9월3, 10월4, 11월4, 12월4. 자료 없는 월은 없다."
+  ],
+  "records": [
+    {
+      "months": [
+        1
+      ],
+      "names": [
+        "팽이버섯",
+        "레몬",
+        "우엉",
+        "감귤"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=1",
+      "sourceName": "농식품정보누리 · 제철농식품 1월",
+      "evidence": "1월 팽이버섯 / 1월 레몬 / 1월 우엉 / 1월 감귤",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        2
+      ],
+      "names": [
+        "봄동",
+        "딸기",
+        "연근",
+        "시금치"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=2",
+      "sourceName": "농식품정보누리 · 제철농식품 2월",
+      "evidence": "2월 봄동 / 2월 딸기 / 2월 연근 / 2월 시금치",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        3
+      ],
+      "names": [
+        "목이버섯",
+        "머위대",
+        "세발나물",
+        "비트",
+        "돌나물",
+        "미나리",
+        "달래"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=3",
+      "sourceName": "농식품정보누리 · 제철농식품 3월",
+      "evidence": "3월 목이버섯 / 3월 머위대 / 3월 세발나물 / 3월 비트 / 3월 돌나물 / 3월 미나리 / 3월 달래",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        4
+      ],
+      "names": [
+        "마늘",
+        "완두콩",
+        "아스파라거스",
+        "쑥"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=4",
+      "sourceName": "농식품정보누리 · 제철농식품 4월",
+      "evidence": "4월 마늘 / 4월 완두콩 / 4월 아스파라거스 / 4월 쑥",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        4
+      ],
+      "names": [
+        "두릅",
+        "더덕",
+        "냉이",
+        "고사리"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=4",
+      "sourceName": "농식품정보누리 · 제철농식품 4월 (2쪽)",
+      "evidence": "4월 두릅 / 4월 더덕 / 4월 냉이 / 4월 고사리",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        5
+      ],
+      "names": [
+        "곰취",
+        "상추",
+        "오이",
+        "취나물"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=5",
+      "sourceName": "농식품정보누리 · 제철농식품 5월",
+      "evidence": "5월 곰취 / 5월 상추 / 5월 오이 / 5월 취나물",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        5
+      ],
+      "names": [
+        "쪽파",
+        "죽순",
+        "양배추",
+        "마늘종"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=5",
+      "sourceName": "농식품정보누리 · 제철농식품 5월 (2쪽)",
+      "evidence": "5월 쪽파 / 5월 죽순 / 5월 양배추 / 5월 마늘종",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        6
+      ],
+      "names": [
+        "참외",
+        "방울토마토",
+        "열무",
+        "부추",
+        "근대"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=6",
+      "sourceName": "농식품정보누리 · 제철농식품 6월 (2쪽)",
+      "evidence": "6월 참외 / 6월 방울토마토 / 6월 열무 / 6월 부추 / 6월 근대",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        7
+      ],
+      "names": [
+        "토마토",
+        "깻잎"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=7",
+      "sourceName": "농식품정보누리 · 제철농식품 7월",
+      "evidence": "7월 토마토 / 7월 깻잎",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        7
+      ],
+      "names": [
+        "수박",
+        "자두",
+        "옥수수",
+        "양파",
+        "애호박",
+        "도라지"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=7",
+      "sourceName": "농식품정보누리 · 제철농식품 7월 (2쪽)",
+      "evidence": "7월 수박 / 7월 자두 / 7월 옥수수 / 7월 양파 / 7월 애호박 / 7월 도라지",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        8
+      ],
+      "names": [
+        "치커리",
+        "홍고추",
+        "포도",
+        "참나물"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=8",
+      "sourceName": "농식품정보누리 · 제철농식품 8월",
+      "evidence": "8월 치커리 / 8월 홍고추 / 8월 포도 / 8월 참나물",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        8
+      ],
+      "names": [
+        "복숭아",
+        "멜론"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=8",
+      "sourceName": "농식품정보누리 · 제철농식품 8월 (2쪽)",
+      "evidence": "8월 복숭아 / 8월 멜론",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        9
+      ],
+      "names": [
+        "사과",
+        "표고버섯"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=9",
+      "sourceName": "농식품정보누리 · 제철농식품 9월 (2쪽)",
+      "evidence": "9월 사과 / 9월 표고버섯",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        9
+      ],
+      "names": [
+        "배",
+        "무화과",
+        "대추",
+        "고구마"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=3&searchCnd=&searchWrd=&selectMonth=9",
+      "sourceName": "농식품정보누리 · 제철농식품 9월 (3쪽)",
+      "evidence": "9월 배 / 9월 무화과 / 9월 대추 / 9월 고구마",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        10
+      ],
+      "names": [
+        "느타리버섯",
+        "새송이버섯",
+        "양송이버섯",
+        "생강",
+        "땅콩"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=10",
+      "sourceName": "농식품정보누리 · 제철농식품 10월 (2쪽)",
+      "evidence": "10월 느타리버섯 / 10월 새송이버섯 / 10월 양송이버섯 / 10월 생강 / 10월 땅콩",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        10
+      ],
+      "names": [
+        "밤",
+        "토란",
+        "호두"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=3&searchCnd=&searchWrd=&selectMonth=10",
+      "sourceName": "농식품정보누리 · 제철농식품 10월 (3쪽)",
+      "evidence": "10월 밤 / 10월 토란 / 10월 호두",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        11
+      ],
+      "names": [
+        "얼갈이 배추",
+        "배추",
+        "무",
+        "단호박",
+        "파프리카",
+        "늙은호박"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?deleteCd=0&menuNo=300063&pageIndex=2&searchCnd=&searchWrd=&selectMonth=11",
+      "sourceName": "농식품정보누리 · 제철농식품 11월 (2쪽)",
+      "evidence": "11월 얼갈이배추 / 11월 배추 / 11월 무 / 11월 단호박 / 11월 파프리카 / 11월 늙은 호박",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        12
+      ],
+      "names": [
+        "당근",
+        "브로콜리",
+        "콜리플라워",
+        "키위"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&searchCnd=&searchWrd=&selectMonth=12",
+      "sourceName": "농식품정보누리 · 제철농식품 12월",
+      "evidence": "12월 당근 / 12월 브로콜리 / 12월 콜리플라워 / 12월 키위",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        12
+      ],
+      "names": [
+        "연근",
+        "더덕",
+        "팥",
+        "대파"
+      ],
+      "source": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?deleteCd=0&menuNo=300106&nttId=234511&pageIndex=1&searchCnd=3&searchWrd=12%EC%9B%94",
+      "sourceName": "농식품정보누리 · 12월의 제철 농수산물 포스터(달력)",
+      "evidence": "12월의 제철 농수산물 / 2. 연근 / 3. 더덕 / 5. 팥 / 7. 대파",
+      "group": "농산물"
+    },
+    {
+      "months": [
+        1,
+        2,
+        12
+      ],
+      "names": [
+        "매생이"
+      ],
+      "source": "https://www.mof.go.kr/iframe/doc/ko/selectDoc.do?bbsSeq=10&docSeq=36865&menuSeq=971",
+      "sourceName": "해양수산부 · 2021년 새해의 첫 해양수산 어벤져스를 소개합니다 (2021.01.04)",
+      "evidence": "본문은 매생이를 겨울 대표 수산물로 소개하고 채취 기간을 11월 말부터 다음 해 2월까지로 설명한다. 월 전체에 무리 없이 적용할 수 있는 12~2월만 편집 반영했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        1,
+        2
+      ],
+      "names": [
+        "꼬막"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=55289&menuSeq=971",
+      "sourceName": "해양수산부 · 2월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정 (2024.01.31)",
+      "evidence": "꼬막은 추운 겨울에 제철이라고 본문이 명시한다. 겨울철 안내를 토대로 1~2월 예시로 선정했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        3,
+        4
+      ],
+      "names": [
+        "바지락"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=55827&menuSeq=971",
+      "sourceName": "해양수산부 · 3월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정 (2024.02.28)",
+      "evidence": "본문은 여름 산란기를 제외하면 두루 먹지만 봄에는 크기가 크고 맛이 좋다고 설명한다. 봄철 예시로 3~4월을 반영했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        3
+      ],
+      "names": [
+        "멍게",
+        "미더덕"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=45150&menuSeq=971",
+      "sourceName": "해양수산부 · 3월의 해양수산 어벤져스를 소개합니다 (2022.03.02)",
+      "evidence": "단순 월별 선정 목록 외에 본문 도입에서 멍게와 미더덕의 살이 차오른 시기임을 설명하고 제철 수산물로 권한다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        3
+      ],
+      "names": [
+        "주꾸미"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=30835&menuSeq=971",
+      "sourceName": "해양수산부 · 봄을 알리는 맛있는 신호, 도다리와 주꾸미 (2020.03.02)",
+      "evidence": "3월 소개 본문과 담당자 설명에서 주꾸미를 봄을 대표하는 제철 수산물로 명시한다. 알밴 개체나 성별에 관한 세부 주장은 사용하지 않았다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        4
+      ],
+      "names": [
+        "멍게"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=56404&menuSeq=971",
+      "sourceName": "해양수산부 · 4월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정 (2024.04.01)",
+      "evidence": "4월 수산물로 선정하며 봄철 멍게의 향과 먹는 방법을 설명한다. 3월의 살이 차오른다는 별도 공식 설명과 함께 봄철 예시로 사용했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        5
+      ],
+      "names": [
+        "갑오징어"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=61473&menuSeq=971",
+      "sourceName": "해양수산부 · 5월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정 (2025.04.30)",
+      "evidence": "5월 수산물로 선정하며 갑오징어 초무침을 대표적인 봄철 별미로 설명한다. 현재 등록된 갑오징어 이름에 그대로 연결한다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        5,
+        6,
+        7
+      ],
+      "names": [
+        "전복"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=26660&menuSeq=971",
+      "sourceName": "해양수산부 · 무더운 여름철 전복과 장어로 원기회복하세요 (2019.07.01)",
+      "evidence": "본문이 전복의 제철을 5~7월로 직접 명시한다. 오래된 할인 행사나 건강 효능, 암수 차이 설명은 데이터에 사용하지 않았다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "names": [
+        "병어"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=67244&menuSeq=971",
+      "sourceName": "해양수산부 · 7월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정 (2026.07.01)",
+      "evidence": "공식 본문 등대 주변 먹거리 설명에서 병어를 인천지역 여름 별미로 소개하며 이때 살이 두툼하고 기름기가 적당해 맛이 좋다고 설명한다. 2025년 6월 보도자료(docSeq=61834)도 5~8월 어획과 여름철 병어 요리를 설명한다. 여름 6~8월 예시로 편집했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        7,
+        8
+      ],
+      "names": [
+        "민어"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=17&docSeq=49583&menuSeq=383",
+      "sourceName": "해양수산부 · 카드뉴스 큰민어 명칭 (2023.03.15)",
+      "evidence": "민어와 다른 종인 큰민어를 비교하는 공식 카드뉴스가 민어 제철을 여름으로 명시한다. 여름 중 7~8월 예시로 편집했으며 큰민어와 혼동하지 않는다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        9,
+        10
+      ],
+      "names": [
+        "대하",
+        "흰다리새우"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=62991&menuSeq=971",
+      "sourceName": "해양수산부 · 9월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정 (2025.08.29)",
+      "evidence": "본문은 대하와 흰다리새우를 가을이 제철인 새우로 구체적으로 지칭한다. 두 종을 구분한 기존 재료명에 각각 연결하고 9~10월 예시로 편집했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "names": [
+        "고등어"
+      ],
+      "source": "https://www.mof.go.kr/iframe/doc/ko/selectDoc.do?bbsSeq=10&docSeq=43329&menuSeq=971",
+      "sourceName": "해양수산부 · 10월의 해양수산 어벤져스를 소개합니다 (2021.09.30)",
+      "evidence": "국내산 고등어는 가을부터 겨울까지 지방이 차올라 제철이라고 본문이 설명한다. 이번 초안은 가을 9~11월의 대표 예시로만 반영했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        10
+      ],
+      "names": [
+        "삼치"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=58804&menuSeq=971",
+      "sourceName": "해양수산부 · 10월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정",
+      "evidence": "10월부터 삼치의 살이 본격적으로 오른다고 본문이 직접 설명한다. 월별 선정 사실 외의 계절성 근거로 사용했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        11
+      ],
+      "names": [
+        "삼치"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69193&menuSeq=971",
+      "sourceName": "해양수산부 · 11월의 수산물, 어촌 여행지, 해양생물, 등대, 무인도서 선정 (2026.10.30)",
+      "evidence": "삼치는 가을부터 지방이 차고 11월부터 겨울까지 맛이 좋다고 본문이 명시한다. 11월 예시로 선정했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        11,
+        12
+      ],
+      "names": [
+        "가리비"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69193&menuSeq=971",
+      "sourceName": "해양수산부 · 11월의 수산물, 어촌 여행지, 해양생물, 등대, 무인도서 선정 (2026.10.30)",
+      "evidence": "참가리비와 해만가리비를 소개하며 늦가을부터 겨울까지 살이 차올라 맛이 좋다고 명시한다. 등록된 일반 가리비에 연결하되 모든 가리비 품종의 절대적 달력으로 취급하지 않는다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        11,
+        12
+      ],
+      "names": [
+        "대구"
+      ],
+      "source": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=59115&menuSeq=971",
+      "sourceName": "해양수산부 · 11월의 수산물, 어촌여행지, 해양생물, 등대, 무인도서 선정",
+      "evidence": "11월 수산물로 선정하며 한류성 대구는 추운 계절에 주로 잡히고 대구탕을 추운 계절 별미로 설명한다. 11~12월 겨울철 예시로 편집했다.",
+      "group": "수산물"
+    },
+    {
+      "months": [
+        12
+      ],
+      "names": [
+        "굴"
+      ],
+      "source": "https://www.mof.go.kr/iframe/doc/ko/selectDoc.do?bbsSeq=10&docSeq=54157&menuSeq=971",
+      "sourceName": "해양수산부 · 12월의 수산물, 어촌여행지, 해양생물, 등대, 해양유물, 무인도서 선정 (2023.11.30)",
+      "evidence": "12월 수산물로 굴을 선정하며 겨울철 굴국과 굴전, 김장김치에 곁들이는 굴을 계절 별미로 소개한다.",
+      "group": "수산물"
+    }
+  ]
+}

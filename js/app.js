@@ -242,9 +242,23 @@ function ingredientPicker(pantry = false) {
   let activeCategory = BROWSE_CATEGORIES[0];
   let activeSubcategory='전체', ingredientLimit=24;
   const browseTabs=['제철',...BROWSE_CATEGORIES];
-  const seasonal=seasonalIngredients(data.ingredients);
+  const categoryId=category=>`${prefix}-category-${BROWSE_CATEGORIES.indexOf(category)}`;
+  const expandedCategories=new Set([activeCategory]);
+  const subcategoryId=(category,index)=>`${prefix}-subcategory-${BROWSE_CATEGORIES.indexOf(category)}-${index}`;
+  let seasonal=seasonalIngredients(data.ingredients);
   const categoryTabs = el('div', {class:'ingredient-categories',role:'group','aria-label':'재료 종류'});
-  const subcategoryTabs=el('div',{class:'ingredient-subcategories',role:'group','aria-label':'재료 세부 종류'});
+  const categoryContext=el('span',{class:'ingredient-current-category'});
+  const monthSelect=el('select',{id:`${prefix}-season-month`,'aria-controls':`${prefix}-ingredient-list`},
+    Array.from({length:12},(_,index)=>el('option',{value:String(index+1)},`${index+1}월`)));
+  monthSelect.value=String(seasonal.month);
+  monthSelect.addEventListener('change',()=>{
+    const month=Number(monthSelect.value);
+    if(!Number.isInteger(month)||month<1||month>12)return;
+    seasonal=seasonalIngredients(data.ingredients,month);ingredientLimit=24;update();focus(monthSelect.id);
+  });
+  const monthPicker=el('div',{class:'ingredient-season-month',hidden:true},[
+    el('label',{htmlFor:monthSelect.id},'월 선택'),monthSelect
+  ]);
   const selection = el('section', {class:'ingredient-selection','aria-label':'선택한 재료'}, [selected]);
   const input = el('input', { id: `${prefix}-search`, type: 'search', placeholder: '전체 재료 검색', role: 'combobox', autocomplete: 'off', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': `${prefix}-results` });
   const results = el('div', { id: `${prefix}-results`, role: 'listbox', class: 'search-results', hidden: true });
@@ -273,18 +287,45 @@ function ingredientPicker(pantry = false) {
     if(sourceButton)sourceButton.replaceChildren(ingredientIcon(pantry?'우리 집 재료':'장바구니 재료'),el('span',{},`${pantry?'우리 집 재료':'장바구니 재료'} ${next.length}`));
     update(); announce(`${pantry ? '우리 집 재료' : '장바구니 재료'} ${next.length}개를 선택했어요.`);
   }
+  function renderCategories() {
+    categoryTabs.replaceChildren(...browseTabs.map(category=>{
+      const categoryIndex=BROWSE_CATEGORIES.indexOf(category);
+      const hasSubcategories=categoryIndex>=0;
+      const expanded=expandedCategories.has(category);
+      const childrenId=`${prefix}-subcategories-${categoryIndex}`;
+      const selectCategory=button([ingredientIcon(category),el('span',{class:'label'},category)],()=>{
+        activeCategory=category;activeSubcategory='전체';ingredientLimit=24;
+        if(hasSubcategories)expandedCategories.add(category);
+        update();focus(categoryId(category));
+      },'secondary ingredient-category-main',{
+        id:categoryId(category),'aria-label':category,'aria-pressed':String(category===activeCategory),'aria-controls':`${prefix}-ingredient-list`
+      });
+      const disclosure=hasSubcategories?button(el('span',{class:'ingredient-category-chevron','aria-hidden':'true'}),()=>{
+        if(expandedCategories.has(category))expandedCategories.delete(category);
+        else expandedCategories.add(category);
+        renderCategories();focus(`${prefix}-toggle-${categoryIndex}`);
+      },'secondary ingredient-category-toggle',{
+        id:`${prefix}-toggle-${categoryIndex}`,'aria-label':`${category} 세부 분류 ${expanded?'접기':'펼치기'}`,
+        'aria-expanded':String(expanded),'aria-controls':childrenId
+      }):null;
+      const subcategories=hasSubcategories?el('div',{
+        id:childrenId,class:'ingredient-subcategories',role:'group','aria-label':`${category} 세부 종류`,hidden:!expanded
+      },['전체',...BROWSE_SUBCATEGORIES[category]].map((sub,index)=>button(el('span',{class:'subcategory-label'},sub),()=>{
+        activeCategory=category;activeSubcategory=sub;ingredientLimit=24;
+        update();focus(subcategoryId(category,index));
+      },category===activeCategory&&sub===activeSubcategory?'secondary selected':'secondary',{
+        id:subcategoryId(category,index),'aria-label':sub,'aria-pressed':String(category===activeCategory&&sub===activeSubcategory),
+        'aria-controls':`${prefix}-ingredient-list`
+      }))):null;
+      return el('div',{class:'ingredient-category-group'},[
+        el('div',{class:`ingredient-category-row${category===activeCategory?' selected':''}`},[selectCategory,disclosure]),subcategories
+      ]);
+    }));
+  }
   function update() {
-    categoryTabs.replaceChildren(...browseTabs.map((category,index)=>button(
-      [ingredientIcon(category),el('span',{},category)],
-      ()=>{activeCategory=category;activeSubcategory='전체';ingredientLimit=24;update();focus(`${prefix}-category-${index-1}`);},
-      category===activeCategory?'secondary selected':'secondary',
-      {id:`${prefix}-category-${index-1}`,'aria-label':category,'aria-pressed':String(category===activeCategory)})));
-    subcategoryTabs.hidden=activeCategory==='제철';
-    subcategoryTabs.dataset.category=activeCategory;
-    const subLines={'면·떡':['면','떡'],'두부·묵':['두부','묵'],'반찬·통조림':['반찬','통조림'],'간편식·간식':['간편식','간식'],'고추·후추':['고추','후추'],'허브·시즈닝':['허브','시즈닝'],'기타 향신':['기타','향신']};
-    subcategoryTabs.replaceChildren(...(activeCategory==='제철'?[]:['전체',...BROWSE_SUBCATEGORIES[activeCategory]]).map((sub,index)=>button(el('span',{class:'subcategory-label'},subLines[sub]?[subLines[sub][0],el('br'),subLines[sub][1]]:sub),()=>{
-      activeSubcategory=sub;ingredientLimit=24;update();focus(`${prefix}-subcategory-${index}`);
-    },sub===activeSubcategory?'secondary selected':'secondary',{id:`${prefix}-subcategory-${index}`,'aria-label':sub,'aria-pressed':String(sub===activeSubcategory)})));
+    renderCategories();
+    categoryContext.textContent=activeCategory==='제철'?`(제철 · ${seasonal.month}월)`:`(${activeCategory} · ${activeSubcategory})`;
+    monthPicker.hidden=activeCategory!=='제철';
     selected.replaceChildren(...selectedIds().map(id => {
       const item = data.ingredients.find(i => i.id === id);
       return button(`${ingredientDisplayName(item)} ×`, () => { toggle(id); input.focus(); }, 'secondary selected', { 'aria-label': `${ingredientDisplayName(item)} 선택 해제` });
@@ -293,10 +334,9 @@ function ingredientPicker(pantry = false) {
     if (!selected.childNodes.length) selected.append(el('p', { class: 'muted' }, '선택한 재료가 없어요.'));
     const group=(activeCategory==='제철'?seasonal.items:browseIngredients(data.ingredients,activeCategory,activeSubcategory)).filter(i=>!selectedIds().includes(i.id));
     quick.replaceChildren(
-      ...(activeCategory==='제철'?[el('p',{class:'seasonal-heading'},`${seasonal.month}월 제철 재료`)] : []),
-      el('div',{class:'chips'},group.slice(0,ingredientLimit).map(i=>button(`+ ${ingredientDisplayName(i)}`,()=>{toggle(i.id);focus(`${prefix}-category-${browseTabs.indexOf(activeCategory)-1}`);},'secondary',{id:`${prefix}-quick-${i.id}`,'aria-pressed':'false'}))),
+      el('div',{class:'chips'},group.slice(0,ingredientLimit).map(i=>button(`+ ${ingredientDisplayName(i)}`,()=>{toggle(i.id);focus(categoryId(activeCategory));},'secondary',{id:`${prefix}-quick-${i.id}`,'aria-pressed':'false'}))),
       ...(group.length>ingredientLimit?[button(`재료 더보기 (${group.length-ingredientLimit}개)`,()=>{ingredientLimit+=24;update();focus(`${prefix}-ingredient-more`);},'secondary list-more',{id:`${prefix}-ingredient-more`})]:[]),
-      ...(!group.length?[el('p',{class:'muted picker-help'},activeCategory==='제철'&&!seasonal.items.length?'이달의 제철 자료를 준비하고 있어요. 전체 검색에서 재료를 골라 주세요.':'이 목록의 재료를 모두 선택했어요. 전체 검색에서 더 찾아보세요.')]:[]),
+      ...(!group.length?[el('p',{class:'muted picker-help'},activeCategory==='제철'&&!seasonal.items.length?'선택한 달의 제철 자료를 준비하고 있어요. 전체 검색에서 재료를 골라 주세요.':'이 목록의 재료를 모두 선택했어요. 전체 검색에서 더 찾아보세요.')]:[]),
       ...(activeCategory==='제철'?seasonal.sources.map(source=>el('p',{class:'seasonal-source'},link(source.name,source.url))):[])
     );
     search();
@@ -323,11 +363,25 @@ function ingredientPicker(pantry = false) {
     results.children[active].scrollIntoView({ block: 'nearest' });
   });
   input.addEventListener('blur', close);
+  const searchButton=button(ingredientIcon('검색'),()=>{search();input.focus({preventScroll:true});},'ingredient-search-submit',{
+    id:`${prefix}-search-submit`,'aria-label':'재료 검색',title:'재료 검색',onmousedown:event=>event.preventDefault()
+  });
   const picker = el('section', {class: 'panel pantry-picker'}, [
-
-
-    selection, categoryTabs, subcategoryTabs,
-    el('label', {htmlFor: input.id, class: 'flow-heading'}, '전체 재료 검색'), input, results, hint, quick
+    el('div',{class:'ingredient-workspace-summary'},[
+      selection,
+      el('div',{class:'ingredient-search'},[
+        el('label', {htmlFor: input.id, class: 'flow-heading'}, '전체 재료 검색'),
+        el('div',{class:'ingredient-search-field'},[input,searchButton]),results,hint
+      ])
+    ]),
+    el('div',{class:'ingredient-browser'},[
+      el('aside',{class:'ingredient-category-panel','aria-labelledby':`${prefix}-categories-heading`},[
+        el('h2',{id:`${prefix}-categories-heading`,class:'ingredient-panel-heading'},[ingredientIcon('카테고리'),el('span',{},'카테고리')]),categoryTabs
+      ]),
+      el('section',{id:`${prefix}-ingredient-list`,class:'ingredient-list-panel','aria-labelledby':`${prefix}-list-title`},[
+        el('h2',{id:`${prefix}-list-title`,class:'ingredient-panel-heading'},[ingredientIcon('재료 목록'),el('span',{},'재료 목록'),categoryContext]),monthPicker,quick
+      ])
+    ])
   ]);
   update();
   if(typeof ResizeObserver==='function'){selectionObserver=new ResizeObserver(measureSelection);selectionObserver.observe(selected);}
