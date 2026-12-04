@@ -1,0 +1,20 @@
+{
+  "createdOn": "2026-12-04",
+  "method": "built-in image_gen",
+  "purpose": "오늘의 장바구니 홈 장식용 일러스트. 실제 레시피 사진이 아님.",
+  "background": "transparent alpha",
+  "assets": [
+    {
+      "file": "grocery-mobile.png",
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Use case: illustration-story. Asset type: small MOBILE website hero decoration, square transparent image. Soft, cozy, dimensional editorial food illustration for a Korean everyday grocery planning website. A warm illustrated cookbook / friendly storybook aesthetic, matte gently rounded forms, smooth painterly shading, subtly textured edges and warm light. Clearly a designed illustration, NOT a photograph, NOT a photorealistic cutout, NOT a flat icon, NOT a glossy plastic 3D render, and NOT loose splashed watercolor. Natural sage green, warm golden ochre and creamy ivory tones complement #F7F6F1 and #405E49. Genuine transparent alpha background, no rectangular paper, no painted full backdrop. No text, logo, watermark, faces, human or UI. Subject: EXACTLY TWO TYPES of ingredients only: one cute plump golden yellow onion and one short pair of Korean green onion stalks with pale bases and fresh green leaves, forming a tiny cheerful compact group. Onion in foreground left, green onion stalks behind leaning gently right. Simplified delicate roots, no fussy detail. Group centered with generous transparent margin, every ingredient fully within frame. The entire cluster must stay legible at 100px wide. No potato, tomato, dish, utensils, basket, linen, sparkles or extra props. Very subtle soft contact shadow."
+    },
+    {
+      "file": "grocery-desktop.png",
+      "width": 1292,
+      "height": 1218,
+      "prompt": "Use case: illustration-story. Asset type: DESKTOP website hero illustration, square transparent image. Soft, cozy, dimensional editorial food illustration for a Korean everyday grocery planning website. A warm illustrated cookbook / friendly storybook aesthetic, matte gently rounded forms, smooth painterly shading, subtly textured edges and warm light. Clearly a designed illustration, NOT a photograph, NOT a photorealistic cutout, NOT a flat icon, NOT a glossy plastic 3D render, and NOT loose splashed watercolor. Natural sage green, warm golden ochre and creamy ivory tones complement #F7F6F1 and #405E49. Genuine transparent alpha background, no rectangular paper, no painted full backdrop. No text, logo, watermark, faces, human or UI. Subject: one modest black Korean earthenware bowl filled with comforting reddish-orange kimchi jjigae, with recognizable rectangular tofu pieces, kimchi and chopped green onion. A tiny hint of rising steam. In front and beside the bowl, one plump golden yellow onion and two Korean green onion stalks matching the ingredients used in the dish, arranged harmoniously over one small folded beige linen cloth. The bowl is the focal point; vegetables complement it. Cozy appealing home cooking, not restaurant grandeur. View at a gentle 35-degree angle, compact balanced grouping, full bowl and all ingredient shapes visible with transparent margin, subtle painted contact shadow. The artwork will sit to the right of website copy, no words inside it. No additional food, plate, bread, hands, people, stove or table scene."
+    }
+  ]
+}
