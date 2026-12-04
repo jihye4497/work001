@@ -30,6 +30,7 @@ const find=(node,predicate)=>all(node).find(predicate);
 const button=(node,text)=>find(node,x=>x.tagName==='button'&&x.textContent===text);
 const menuCards=()=>document.getElementById('menu-results').children.find(node=>node.className==='card-grid')?.children||[];
 const menuAddButton=card=>find(card,node=>node.tagName==='button'&&node.attrs['aria-label']?.endsWith(' 담기'));
+const menuCardByName=name=>menuCards().find(card=>find(card,node=>node.tagName==='h3'&&node.textContent===name));
 const searchMenus=async query=>{
  const input=document.getElementById('menu-search');input.value=query;await input.fire('input');return input;
 };
@@ -42,6 +43,27 @@ const chooseTheme=async value=>{
  return document.getElementById('recipe-theme');
 };
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
+const withMaterialMeasurement=async run=>{
+ const descriptors=Object.fromEntries(['clientWidth','scrollWidth'].map(key=>[key,Object.getOwnPropertyDescriptor(Element.prototype,key)]));
+ const previousObserver=globalThis.ResizeObserver,observers=[],widths={owned:120,buy:208};
+ Object.defineProperty(Element.prototype,'clientWidth',{configurable:true,get(){
+  if(this.className!=='recipe-material-names')return 0;
+  const kind=this.id.endsWith('-owned')?'owned':'buy';
+  const more=this.parent?.children.find(node=>node.className.split(' ').includes('recipe-material-more'));
+  return Math.max(0,widths[kind]-(more&&!more.hidden?56:0));
+ }});
+ Object.defineProperty(Element.prototype,'scrollWidth',{configurable:true,get(){return this.className==='recipe-material-names'?[...this.textContent].length*8:0;}});
+ globalThis.ResizeObserver=class {
+  constructor(callback){this.callback=callback;this.rows=new Set();observers.push(this);}
+  observe(row){this.rows.add(row);}
+  disconnect(){this.rows.clear();}
+ };
+ try {await run({widths,resize:async()=>{for(const observer of observers)if(observer.rows.size)observer.callback([...observer.rows].map(target=>({target})));await settle();}});}
+ finally {
+  for(const [key,descriptor] of Object.entries(descriptors))if(descriptor)Object.defineProperty(Element.prototype,key,descriptor);else delete Element.prototype[key];
+  if(previousObserver===undefined)delete globalThis.ResizeObserver;else globalThis.ResizeObserver=previousObserver;
+ }
+};
 const load=async (page,excludedIds=[],overrides={})=>{
   globalThis.Node=Element;
   const body=new Element('body');body.dataset.page=page;
@@ -59,7 +81,15 @@ const load=async (page,excludedIds=[],overrides={})=>{
   // app.js derives its data URLs from import.meta.url (file: in this test).
   globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(url,'utf8'))});
   await import(`../js/app.js?flow=${page}-${Math.random()}`);
-  for(let i=0;i<10&&!find(body,x=>x.className.includes(page==='recipes'?'recipe-card':page==='home'?'people-setup':page==='shopping-list'?'shopping-category':'settings-form'));i++)await new Promise(resolve=>setTimeout(resolve,10));
+  const app=find(body,node=>node.id==='app');
+  const ready=()=>page==='settings'
+    ? Boolean(find(app,node=>node.className.split(' ').includes('settings-form')))
+    : app.attrs['aria-busy']==='false'&&Boolean(find(app,node=>node.id===({home:'home-start',ingredients:'ingredient-source-panel',recipes:'recommendations-panel','shopping-list':'reset-draft'})[page]));
+  const deadline=performance.now()+5000;
+  while(!ready()){
+    if(app.attrs['aria-busy']==='false'||performance.now()>=deadline)assert.fail(`${page} 화면이 준비되지 않았어요: ${app.textContent.slice(0,200)}`);
+    await new Promise(resolve=>setTimeout(resolve,10));
+  }
   return {body,saved};
 };
 
@@ -205,6 +235,169 @@ test('재료 정보는 하나만 열고 내부 클릭 유지·바깥 클릭·닫
  assert.deepEqual(JSON.parse(after.get('jmd_draft_v1')).selectedRecipes,JSON.parse(original.get('jmd_draft_v1')).selectedRecipes);
 });
 
+test('측정 없는 카드도 전체 재료를 보존하며 보유·구매 구분과 양념·물 정책을 유지한다',async()=>{
+ const draft={schemaVersion:1,selectedIngredientIds:['kimchi'],selectedRecipes:[],activeRecommendationMode:'추가 구매 최소',activeInterestIds:[],checkedIngredientIds:[]};
+ const {saved}=await load('recipes',[],{draft,pantry:['green-onion','minced-garlic']});
+ await searchMenus('돼지고기 김치찌개');
+ const card=menuCardByName('돼지고기 김치찌개');assert.ok(card);
+ const inline=find(card,node=>node.tagName==='dl'&&node.className==='recipe-card-inline-materials');assert.ok(inline);
+ const owned=find(inline,node=>node.className.split(' ').includes('recipe-material-owned'));
+ const buying=find(inline,node=>node.className.split(' ').includes('recipe-material-buy'));
+ assert.ok(owned);assert.ok(buying);
+ assert.equal(find(owned,node=>node.tagName==='dt').textContent,'우리 집 재료');
+ assert.equal(find(buying,node=>node.tagName==='dt').textContent,'새로 살 재료');
+ const ownedValues=find(owned,node=>node.className==='recipe-material-names');
+ const buyValues=find(buying,node=>node.className==='recipe-material-names');
+ const more=find(buying,node=>node.className.split(' ').includes('recipe-material-more'));
+ assert.ok(more);assert.equal(more.hidden,true);assert.equal(more.attrs['aria-expanded'],'false');
+ assert.equal(more.attrs['aria-controls'],'card-materials-paik-qWbHSOplcvY-buy');
+ assert.equal(find(owned,node=>node.className.split(' ').includes('recipe-material-more')).hidden,true);
+ const before=[...saved];
+ const ownedNames=ownedValues.textContent,buyNames=buyValues.textContent;
+ const names=text=>text.split(/\s+·\s+|,\s+/).sort();
+ assert.equal(ownedNames,'대파');
+ assert.deepEqual(names(buyNames),['청양고추','돼지고기(목살)','김치','고운 고춧가루','국간장','굵은 고춧가루','새우젓'].sort());
+ assert.ok(!inline.textContent.includes('다진 마늘'));
+ assert.ok(!names(buyNames).some(name=>['물','생수'].includes(name)));
+ const popup=find(card,node=>node.className==='recipe-materials');assert.ok(popup);
+ assert.deepEqual(all(popup).filter(node=>node.tagName==='dd').map(node=>names(node.textContent)),[names(ownedNames),names(buyNames)]);
+ assert.deepEqual([...saved],before);
+});
+
+test('한 줄 너비에 맞춘 재료 수·독립 펼침·폭 변경·빈 재료와 긴 첫 재료를 처리한다',async()=>withMaterialMeasurement(async({widths,resize})=>{
+ const id='paik-gJDxWPoMHgo',name='팟타이';
+ const {saved}=await load('recipes',[],{pantry:['onion','garlic','hot-pepper','egg']});
+ await searchMenus(name);
+ const targetCard=()=>menuCards().find(card=>find(card,node=>node.className==='recipe-source'&&node.attrs.href?.includes('gJDxWPoMHgo')));
+ const card=targetCard();assert.ok(card);
+ const row=kind=>find(card,node=>node.className.split(' ').includes(`recipe-material-${kind}`));
+ const values=kind=>document.getElementById(`card-materials-${id}-${kind}`);
+ const more=kind=>find(row(kind),node=>node.className.split(' ').includes('recipe-material-more'));
+ const owned=more('owned'),buy=more('buy');assert.ok(owned);assert.ok(buy);
+ assert.equal(owned.hidden,false);assert.equal(buy.hidden,false);
+ assert.equal(values('owned').textContent.split(' · ').length,2);assert.equal(values('buy').textContent.split(' · ').length,4);
+ assert.equal(owned.textContent,'+2종');assert.equal(buy.textContent,'+8종');
+ assert.equal(owned.attrs['aria-controls'],values('owned').id);assert.equal(buy.attrs['aria-controls'],values('buy').id);
+ assert.equal(owned.attrs['aria-label'],`${name} 우리 집 재료 모두 보기`);assert.equal(buy.attrs['aria-label'],`${name} 새로 살 재료 모두 보기`);
+ const initialOwned=values('owned').textContent,initialBuy=values('buy').textContent,before=[...saved];
+ await owned.click();assert.equal(values('owned').textContent.split(' · ').length,4);assert.equal(values('buy').textContent,initialBuy);
+ assert.equal(owned.attrs['aria-expanded'],'true');assert.equal(owned.attrs['aria-label'],`${name} 우리 집 재료 접기`);assert.equal(buy.attrs['aria-expanded'],'false');
+ await buy.click();assert.equal(values('buy').textContent.split(' · ').length,12);assert.equal(owned.attrs['aria-expanded'],'true');
+ await owned.click();assert.equal(values('owned').textContent,initialOwned);assert.equal(buy.attrs['aria-expanded'],'true');
+ widths.buy=100;await resize();assert.equal(values('buy').textContent.split(' · ').length,12);assert.equal(buy.attrs['aria-expanded'],'true');
+ await buy.click();assert.equal(values('buy').textContent.split(' · ').length,1);assert.equal(buy.attrs['aria-expanded'],'false');assert.equal(buy.textContent,'+11종');
+ widths.owned=1000;widths.buy=1000;await resize();
+ assert.equal(values('owned').textContent.split(' · ').length,4);assert.equal(values('buy').textContent.split(' · ').length,12);assert.equal(owned.hidden,true);assert.equal(buy.hidden,true);
+ widths.owned=10;await resize();assert.equal(values('owned').textContent,'마늘');assert.equal(values('owned').attrs['data-wrap-first'],'true');assert.equal(owned.hidden,false);
+ assert.deepEqual([...saved],before);
+ const raw=JSON.parse(await readFile(new URL('../data/recipes.json',import.meta.url),'utf8')).find(recipe=>recipe.id===id);
+ await load('recipes',[],{pantry:raw.ingredients.map(ingredient=>ingredient.ingredientId)});await searchMenus(name);
+ const allOwned=targetCard();assert.ok(allOwned);
+ const emptyBuy=find(allOwned,node=>node.className.split(' ').includes('recipe-material-buy'));
+ assert.equal(find(emptyBuy,node=>node.className==='recipe-material-names').textContent,'없음');
+ assert.equal(find(emptyBuy,node=>node.className.split(' ').includes('recipe-material-more')).hidden,true);
+}));
+
+test('복합 메뉴 정보는 재료와 독립적으로 펼치며 담기 취소·확인·추천 제외에도 기존 선택을 보존한다',async()=>withMaterialMeasurement(async()=>{
+ const id='mincook-blog-91',name='수육 & 무김치';
+ const draft={schemaVersion:1,selectedIngredientIds:['kimchi'],activeInterestIds:[],selectedRecipes:[{recipeId:'paik-qWbHSOplcvY',times:1,servings:3}],activeRecommendationMode:'추가 구매 최소',checkedIngredientIds:['kimchi']};
+ const {saved}=await load('recipes',[],{draft});await searchMenus(name);
+ const card=menuCardByName(name);assert.ok(card);
+ const meta=find(card,node=>node.className==='recipe-mobile-meta');assert.ok(meta);
+ const info=find(meta,node=>node.className.split(' ').includes('recipe-note-toggle'));
+ const note=document.getElementById(`card-note-${id}`);assert.ok(note);assert.equal(note.hidden,true);
+ assert.equal(info.attrs['aria-controls'],note.id);assert.equal(info.attrs['aria-expanded'],'false');assert.equal(info.textContent,'+정보');
+ assert.match(find(meta,node=>node.tagName==='p').textContent,/수육.*외 1가지/);
+ assert.match(note.textContent,/수육 2인분\(추정\)/);assert.match(note.textContent,/무김치 1회 제조량/);
+ assert.match(note.textContent,/무김치가 필요 없으면 0회로 바꿀 수 있어요/);
+ const buying=find(card,node=>node.className.split(' ').includes('recipe-material-buy'));
+ const values=find(buying,node=>node.className==='recipe-material-names');
+ const more=find(buying,node=>node.className.split(' ').includes('recipe-material-more'));assert.ok(more);
+ const collapsed=values.textContent,before=[...saved],original=JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes[0];
+ await info.click();assert.equal(note.hidden,false);assert.equal(info.attrs['aria-expanded'],'true');assert.equal(info.textContent,'−정보');assert.equal(values.textContent,collapsed);assert.equal(more.attrs['aria-expanded'],'false');
+ await more.click();assert.equal(note.hidden,false);assert.equal(info.attrs['aria-expanded'],'true');assert.equal(more.attrs['aria-expanded'],'true');
+ const expanded=values.textContent;
+ await info.click();assert.equal(note.hidden,true);assert.equal(info.attrs['aria-expanded'],'false');assert.equal(info.textContent,'+정보');assert.equal(values.textContent,expanded);assert.equal(more.attrs['aria-expanded'],'true');
+ await info.click();assert.deepEqual([...saved],before);
+ const add=menuAddButton(card);add.focus();await add.click();await document.getElementById('cancel-add-menu').click();
+ assert.deepEqual([...saved],before);assert.equal(note.hidden,false);assert.equal(document.activeElement,add);
+ await add.click();await document.getElementById('confirm-add-menu').click();
+ const added=JSON.parse(saved.get('jmd_draft_v1'));
+ assert.equal(added.selectedRecipes.length,2);assert.deepEqual(added.selectedRecipes.find(recipe=>recipe.recipeId===original.recipeId),original);
+ assert.equal(added.selectedRecipes.find(recipe=>recipe.recipeId===id).servings,2);
+ const current=menuCardByName(name);assert.ok(current);
+ await find(current,node=>node.className.split(' ').includes('recipe-note-toggle')).click();
+ const beforeExclude=saved.get('jmd_draft_v1');
+ await find(current,node=>node.className.split(' ').includes('recipe-exclude-quick')).click();
+ assert.equal(document.getElementById('recipe-exclusion-notice').open,true);await document.getElementById('confirm-recipe-exclusion').click();
+ assert.equal(saved.get('jmd_draft_v1'),beforeExclude);
+ assert.ok(JSON.parse(saved.get('jmd_recipe_preferences_v1')).excludedRecipeIds.includes(id));
+ await searchMenus('돼지고기 김치찌개');
+ const simple=menuCardByName('돼지고기 김치찌개');assert.ok(simple);
+ assert.equal(find(simple,node=>node.className==='recipe-mobile-meta'),undefined);
+ assert.equal(find(simple,node=>node.className.split(' ').includes('recipe-note-toggle')),undefined);
+}));
+
+test('빠른 추천 제외는 취소·Esc·바깥 클릭에서 보존하고 확인 후에만 제외를 저장한다',async()=>{
+ const recipeId='paik-qWbHSOplcvY',name='돼지고기 김치찌개';
+ const draft={schemaVersion:1,selectedIngredientIds:['kimchi'],activeInterestIds:['kimchi'],selectedRecipes:[{recipeId:'mincook-blog-91',times:1,servings:3,componentBatches:{'radish-kimchi':2}}],activeRecommendationMode:'추가 구매 최소',selectedFoodCategories:['국·찌개'],selectedTheme:'korean',checkedIngredientIds:['kimchi']};
+ const {saved}=await load('recipes',[],{draft,pantry:['green-onion','minced-garlic']});
+ await searchMenus(name);
+ const card=menuCardByName(name);assert.ok(card);
+ const quick=find(card,node=>node.className.split(' ').includes('recipe-exclude-quick'));assert.ok(quick);
+ assert.equal(quick.textContent,'⊘');assert.equal(quick.attrs['aria-label'],`${name} 앞으로 추천에서 제외`);
+ const before=saved.get('jmd_draft_v1'),preferences=JSON.parse(saved.get('jmd_recipe_preferences_v1')),unchanged=[...saved];
+ quick.focus();
+ await quick.click();
+ let dialog=document.getElementById('recipe-exclusion-notice');assert.equal(dialog.open,true);
+ assert.equal(document.getElementById('recipe-exclusion-title').textContent,'앞으로 추천에서 제외할까요?');
+ assert.equal(document.getElementById('recipe-exclusion-message').textContent,'설정의 ‘제외한 메뉴 관리’에서 변경할 수 있어요.');
+ assert.deepEqual([...saved],unchanged);
+ await document.getElementById('cancel-recipe-exclusion').click();
+ assert.equal(document.getElementById('recipe-exclusion-notice'),undefined);assert.deepEqual([...saved],unchanged);assert.equal(document.activeElement,quick);
+ await quick.click();dialog=document.getElementById('recipe-exclusion-notice');await dialog.fire('cancel');
+ assert.equal(document.getElementById('recipe-exclusion-notice'),undefined);assert.deepEqual([...saved],unchanged);assert.equal(document.activeElement,quick);
+ await quick.click();dialog=document.getElementById('recipe-exclusion-notice');await dialog.fire('keydown',{key:'Escape'});
+ assert.equal(document.getElementById('recipe-exclusion-notice'),undefined);assert.deepEqual([...saved],unchanged);assert.equal(document.activeElement,quick);
+ await quick.click();dialog=document.getElementById('recipe-exclusion-notice');
+ await dialog.fire('click',{target:document.getElementById('recipe-exclusion-message')});assert.equal(dialog.open,true);
+ await dialog.fire('click',{target:dialog});
+ assert.equal(document.getElementById('recipe-exclusion-notice'),undefined);assert.deepEqual([...saved],unchanged);assert.equal(document.activeElement,quick);
+ await quick.click();assert.deepEqual([...saved],unchanged);
+ await document.getElementById('confirm-recipe-exclusion').click();
+ assert.equal(document.getElementById('recipe-exclusion-notice'),undefined);
+ assert.deepEqual(JSON.parse(saved.get('jmd_recipe_preferences_v1')),{...preferences,excludedRecipeIds:[recipeId]});
+ assert.equal(saved.get('jmd_draft_v1'),before);
+ assert.equal(document.getElementById('menu-search').value,name);
+ assert.equal(document.activeElement,document.getElementById('results-title'));
+ assert.ok(menuCardByName(name),'전체 이름 검색에는 제외한 메뉴도 유지');
+ assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes,JSON.parse(before).selectedRecipes);
+});
+
+test('재료 줄이 있는 카드의 단일 담기 버튼은 취소 시 보존하고 확인 시 한 번만 담는다',async()=>{
+ const recipeId='paik-qWbHSOplcvY',name='돼지고기 김치찌개';
+ const draft={schemaVersion:1,selectedIngredientIds:['kimchi'],selectedRecipes:[],activeRecommendationMode:'추가 구매 최소',activeInterestIds:[],checkedIngredientIds:[]};
+ const {saved}=await load('recipes',[],{draft,pantry:['green-onion','minced-garlic']});
+ await searchMenus(name);
+ const card=menuCardByName(name);assert.ok(card);
+ assert.ok(find(card,node=>node.className==='recipe-card-inline-materials'));
+ const choices=all(card).filter(node=>node.tagName==='button'&&node.attrs['aria-label']===`${name} 담기`);
+ assert.equal(choices.length,1);const choice=choices[0];choice.focus();
+ const before=saved.get('jmd_draft_v1'),preferences=saved.get('jmd_recipe_preferences_v1');
+ await choice.click();assert.equal(document.getElementById('add-menu-dialog').open,true);
+ assert.equal(saved.get('jmd_draft_v1'),before);
+ await document.getElementById('cancel-add-menu').click();
+ assert.equal(document.getElementById('add-menu-dialog'),undefined);assert.equal(saved.get('jmd_draft_v1'),before);assert.equal(document.activeElement,choice);
+ await choice.click();await document.getElementById('confirm-add-menu').click();
+ const next=JSON.parse(saved.get('jmd_draft_v1'));
+ assert.equal(next.selectedRecipes.length,1);assert.equal(next.selectedRecipes[0].recipeId,recipeId);
+ assert.equal(next.selectedRecipes[0].times,1);assert.equal(next.selectedRecipes[0].servings,2);
+ assert.ok(next.selectedIngredientIds.includes('kimchi'));assert.equal(saved.get('jmd_recipe_preferences_v1'),preferences);
+ const current=menuCardByName(name);assert.ok(current);
+ const added=menuAddButton(current);assert.equal(added.textContent,'담김');assert.equal(added.disabled,true);
+ assert.equal(document.getElementById('menu-search').value,name);assert.equal(document.activeElement,document.getElementById('results-title'));
+});
+
 test('레시피 출처는 유튜브·블로그 확인창에서 취소/확인하고 기존 작업 유지',async()=>{
  const {body,saved}=await load('recipes');
  for(const [query,host,label] of [['김치찌개','youtube.com','유튜브'],['원팬으로 만드는 잡채','tistory.com','블로그']]){
@@ -268,8 +461,8 @@ test('추천 화면의 다중 선택·담기·횟수 편집·제외와 실행 �
   assert.match(next.textContent,/우리 집 재료/);assert.match(next.textContent,/새로 살 재료/);
   const selections=JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes;
   await button(next,'⊘ 앞으로 추천에서 제외').click();
-  assert.equal(JSON.parse(saved.get('jmd_recipe_preferences_v1')).excludedRecipeIds.length,1);
-  assert.equal(document.getElementById('recipe-exclusion-message').textContent,'설정의 ‘제외한 메뉴 관리’에서 해제할 수 있어요.');
+  assert.equal(JSON.parse(saved.get('jmd_recipe_preferences_v1')).excludedRecipeIds.length,0);
+  assert.equal(document.getElementById('recipe-exclusion-message').textContent,'설정의 ‘제외한 메뉴 관리’에서 변경할 수 있어요.');
   assert.equal(document.getElementById('recipe-exclusion-notice').open,true);
   await document.getElementById('confirm-recipe-exclusion').click();
   assert.ok(!document.getElementById('recipe-exclusion-notice'));
@@ -688,7 +881,13 @@ test('탐색 카드 재료 정보와 메뉴 찾기 세 탭은 조건을 보존�
 test('전체 검색에서 추천 제외 안내를 닫으면 검색·선택을 유지하고 보이는 제목으로 복귀',async()=>{
  const draft={schemaVersion:1,selectedIngredientIds:['onion','potato'],activeInterestIds:['potato'],selectedRecipes:[{recipeId:'kimchi-stew',times:1,servings:3}],activeRecommendationMode:'관심 재료 활용',selectedFoodCategories:['국·찌개'],selectedTheme:'all',checkedIngredientIds:[]};
  const {body,saved}=await load('recipes',[],{draft});await searchMenus('김치');const before=JSON.parse(saved.get('jmd_draft_v1'));
- const card=menuCards()[0],name=card.children.find(node=>node.tagName==='h3').textContent,info=find(card,node=>node.className==='recipe-options');await info.children[0].click();assert.equal(info.open,true);await button(info,'⊘ 앞으로 추천에서 제외').click();assert.equal(document.getElementById('recipe-exclusion-notice').open,true);await document.getElementById('confirm-recipe-exclusion').click();
+ const card=menuCards()[0],name=card.children.find(node=>node.tagName==='h3').textContent,info=find(card,node=>node.className==='recipe-options');
+ await info.children[0].click();assert.equal(info.open,true);
+ const exclude=button(info,'⊘ 앞으로 추천에서 제외');exclude.focus();await exclude.click();
+ assert.equal(document.getElementById('recipe-exclusion-notice').open,true);assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')),before);
+ assert.deepEqual(JSON.parse(saved.get('jmd_recipe_preferences_v1')).excludedRecipeIds,[]);
+ await document.getElementById('cancel-recipe-exclusion').click();assert.equal(info.open,true);assert.equal(document.activeElement,exclude);
+ await exclude.click();await document.getElementById('confirm-recipe-exclusion').click();
  assert.equal(document.getElementById('recipe-exclusion-notice'),undefined);assert.equal(JSON.parse(saved.get('jmd_recipe_preferences_v1')).excludedRecipeIds.length,1);assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')),before);assert.equal(document.getElementById('menu-search').value,'김치');assert.equal(find(body,node=>node.className==='recipe-find-methods').hidden,true);assert.equal(document.activeElement,document.getElementById('results-title'));assert.ok(menuCards().some(node=>node.children.some(child=>child.tagName==='h3'&&child.textContent===name)));
 });
 

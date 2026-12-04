@@ -97,6 +97,88 @@ function recipeInfo(recipe,materials) {
   });
   return details;
 }
+let recipeMaterialRows=[];
+let recipeMaterialObserver;
+function clearRecipeMaterialMeasurements() {
+  recipeMaterialObserver?.disconnect();
+  recipeMaterialObserver=null;recipeMaterialRows=[];
+}
+function measureRecipeMaterialRows() {
+  for(const item of recipeMaterialRows)item.measure();
+}
+function watchRecipeMaterialRows() {
+  measureRecipeMaterialRows();
+  if(typeof ResizeObserver==='function') {
+    recipeMaterialObserver=new ResizeObserver(measureRecipeMaterialRows);
+    for(const item of recipeMaterialRows)recipeMaterialObserver.observe(item.row);
+  }
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(measureRecipeMaterialRows);
+  document.fonts?.ready?.then(measureRecipeMaterialRows);
+}
+function inlineRecipeMaterials(recipe,materials) {
+  const row=(kind,label,icon,names)=>{
+    let expanded=false,visibleCount=names.length;
+    const values=el('span',{class:'recipe-material-names',id:`card-materials-${recipe.id}-${kind}`},names.join(' · ')||'없음');
+    const more=button('',()=>{
+      expanded=!expanded;
+      if(expanded)showExpanded();else measure();
+    },'recipe-material-more',{hidden:true,'aria-controls':values.id,'aria-expanded':'false','aria-label':`${recipe.name} ${label} 모두 보기`});
+    function showExpanded() {
+      values.setAttribute('data-expanded','true');values.textContent=names.join(' · ')||'없음';
+      more.hidden=false;more.textContent='− 접기';more.setAttribute('aria-expanded','true');
+      more.setAttribute('aria-label',`${recipe.name} ${label} 접기`);
+    }
+    function measure() {
+      if(expanded){showExpanded();return;}
+      values.setAttribute('data-expanded','false');values.setAttribute('data-wrap-first','false');
+      values.textContent=names.join(' · ')||'없음';more.hidden=true;
+      more.setAttribute('aria-expanded','false');more.setAttribute('aria-label',`${recipe.name} ${label} 모두 보기`);
+      // Without a layout engine (or while the desktop-only version is hidden), retain every name.
+      if(!values.clientWidth||!Number.isFinite(values.scrollWidth)) {
+        values.setAttribute('data-measured','false');visibleCount=names.length;return;
+      }
+      values.setAttribute('data-measured','true');
+      if(values.scrollWidth<=values.clientWidth+1){visibleCount=names.length;return;}
+      if(names.length<=1){values.setAttribute('data-wrap-first','true');return;}
+      more.hidden=false;
+      const fits=count=>{
+        values.textContent=names.slice(0,count).join(' · ');more.textContent=`+${names.length-count}종`;
+        return values.scrollWidth<=values.clientWidth+1;
+      };
+      let low=1,high=names.length-1;visibleCount=1;
+      while(low<=high){const mid=Math.floor((low+high)/2);if(fits(mid)){visibleCount=mid;low=mid+1;}else high=mid-1;}
+      if(!fits(visibleCount))values.setAttribute('data-wrap-first','true');
+    }
+    const materialRow=el('div',{class:`recipe-material-row recipe-material-${kind}`},[
+      el('dt',{title:label},[ingredientIcon(icon),el('span',{class:'flow-heading'},label)]),
+      el('dd',{},[values,more])
+    ]);
+    recipeMaterialRows.push({row:materialRow,measure});
+    return materialRow;
+  };
+  return el('dl',{class:'recipe-card-inline-materials'},[
+    row('owned','우리 집 재료','우리 집 재료',materials.owned),
+    row('buy','새로 살 재료','장바구니 재료',materials.buy)
+  ]);
+}
+function mobileRecipeMeta(recipe) {
+  const composite=(recipe.components?.length||0)>1;
+  if(!composite&&!recipe.accompanimentNote)return null;
+  const shortLabel=composite?`${servingLabel({...recipe,components:[recipe.components[0]]})} 외 ${recipe.components.length-1}가지`:servingLabel(recipe);
+  const note=el('div',{class:'recipe-card-note',id:`card-note-${recipe.id}`,hidden:true},[
+    composite?el('p',{},servingLabel(recipe)):null,
+    recipe.accompanimentNote?el('p',{},recipe.accompanimentNote):null
+  ]);
+  const toggle=button('+정보',()=>{
+    note.hidden=!note.hidden;
+    toggle.textContent=note.hidden?'+정보':'−정보';
+    toggle.setAttribute('aria-expanded',String(!note.hidden));
+    toggle.setAttribute('aria-label',`${recipe.name} 구성 및 계량 정보 ${note.hidden?'펼치기':'접기'}`);
+  },'recipe-note-toggle',{'aria-controls':note.id,'aria-expanded':'false','aria-label':`${recipe.name} 구성 및 계량 정보 펼치기`});
+  return el('div',{class:'recipe-mobile-meta'},[
+    el('div',{class:'recipe-mobile-meta-heading'},[el('p',{},shortLabel),toggle]),note
+  ]);
+}
 if(page==='recipes') {
   document.addEventListener('click',event=>{
     if(openRecipeInfo&&!openRecipeInfo.details.contains(event.target))closeRecipeInfo();
@@ -107,6 +189,7 @@ if(page==='recipes') {
     if(event.key==='Escape'&&openRecipeTheme){event.preventDefault();closeRecipeTheme(true);}
   });
   window.addEventListener?.('resize',positionRecipeInfo);
+  window.addEventListener?.('resize',measureRecipeMaterialRows);
 }
 function confirmRecipeSource(source, origin) {
   if(document.getElementById('recipe-source-dialog'))return;
@@ -563,6 +646,7 @@ function drawRecipes() {
   const resultHeading=el('div',{class:'section-heading results-heading'},[themePicker,resultCount]);
   function renderResults() {
     closeRecipeInfo();closeRecipeTheme();
+    clearRecipeMaterialMeasurements();
     const query = store.draft.menuQuery.trim();
     const results = query
       ? searchMenus(data.recipes,query).map(recipe=>({recipe}))
@@ -589,12 +673,17 @@ function drawRecipes() {
     const cards = slice.items.map(({recipe,replacements=replacementsFor(recipe,data.ingredients,[...store.draft.selectedIngredientIds,...store.pantryIngredientIds])}) => {
       const added = store.draft.selectedRecipes.some(s=>s.recipeId===recipe.id);
       const materials=recipeMaterialNames(recipe,data.ingredients,store.pantryIngredientIds,replacements);
+      const mobileMeta=mobileRecipeMeta(recipe);
       const addButton=button(added?'담김':'담기 +',()=>addMenu(recipe,replacements),'primary',{disabled:added,'aria-label':`${recipe.name} 담기`});
       cardAddButtons.push(addButton);
       return el('article', {class:'recipe-card panel'}, [
         showRecipeImages && recipe.imagePath ? el('div',{class:'recipe-visual'},[el('img', {src:recipe.imagePath, alt:'', loading:'lazy', decoding:'async', referrerPolicy:'no-referrer', width:480, height:300, class:'recipe-image', onerror:event=>{event.target.hidden=true;const visual=event.target.closest?.('.recipe-visual');if(visual)visual.hidden=true;}}),recipe.imageKind==='generated'?el('span',{class:'ai-image-label'},'AI 생성 이미지'):null]) : null,
-        el('h3', {},recipe.name), sourceLabel(recipe), el('p', {class:'muted recipe-meta'},servingLabel(recipe)),
-        el('div', {class:'recipe-card-actions'}, [addButton,recipeInfo(recipe,materials)])
+        el('h3', {},recipe.name), sourceLabel(recipe), el('p', {class:`muted recipe-meta${mobileMeta?' recipe-meta-desktop':''}`},servingLabel(recipe)),mobileMeta,
+        inlineRecipeMaterials(recipe,materials),
+        el('div', {class:'recipe-card-actions'}, [
+          button(el('span',{class:'recipe-exclude-icon','aria-hidden':'true'},'⊘'),()=>excludeRecipe(recipe),'recipe-exclude-quick',{'aria-label':`${recipe.name} 앞으로 추천에서 제외`,title:'앞으로 추천에서 제외'}),
+          addButton,recipeInfo(recipe,materials)
+        ])
       ]);
     });
     content.replaceChildren(...[
@@ -615,6 +704,7 @@ function drawRecipes() {
           : empty('현재 조건에 맞는 추천 메뉴가 없어요.','장바구니 재료를 선택하거나 음식 종류를 바꿔 주세요. 메뉴 이름으로 직접 검색할 수도 있어요.'),
       slice.hasMore ? button('더 보기',()=>{if(query||menuBrowseOpen)browseVisible+=8;else visible+=8;renderResults();focus('more');},'secondary',{id:'more'}) : null,
       showRecipeImages && slice.items.some(item=>item.recipe.imagePath&&item.recipe.imageKind!=='generated')?el('p',{class:'photo-credit'},link('사진 출처 · 식품의약품안전처', 'https://www.data.go.kr/data/15060073/openapi.do')):null].filter(Boolean));
+    watchRecipeMaterialRows();
   }
   input.addEventListener('keydown',event=>{
     if(event.isComposing)return;
@@ -645,14 +735,33 @@ function showUndo(message, action) {
   feedback.replaceChildren(el('span', {}, message), button('실행 취소', action, 'secondary'));
 }
 function excludeRecipe(recipe) {
-  store.setExcludedRecipeIds([...store.excludedRecipeIds, recipe.id]); warnings(); resetVisible(); drawRecipes(); focus('results-title');
-  const confirm=button('확인',()=>dialog.close(),'primary',{id:'confirm-recipe-exclusion'});
-  const dialog=el('dialog',{id:'recipe-exclusion-notice','aria-label':'추천 제외 안내','aria-describedby':'recipe-exclusion-message'},[
-    el('p',{id:'recipe-exclusion-message'},'설정의 ‘제외한 메뉴 관리’에서 해제할 수 있어요.'),
-    el('div',{class:'actions'},confirm)
+  if(document.getElementById('recipe-exclusion-notice'))return;
+  const trigger=document.activeElement;
+  let confirmed=false;
+  const cancel=button('취소',()=>dialog.close(),'secondary',{id:'cancel-recipe-exclusion'});
+  const confirm=button('제외',()=>{
+    if(confirmed)return;
+    confirmed=true;
+    store.setExcludedRecipeIds([...store.excludedRecipeIds,recipe.id]);warnings();resetVisible();drawRecipes();
+    dialog.close();focus('results-title');
+  },'secondary',{id:'confirm-recipe-exclusion'});
+  const dialog=el('dialog',{id:'recipe-exclusion-notice',class:'recipe-exclusion-dialog','aria-labelledby':'recipe-exclusion-title','aria-describedby':'recipe-exclusion-message'},[
+    el('h2',{id:'recipe-exclusion-title'},'앞으로 추천에서 제외할까요?'),
+    el('p',{id:'recipe-exclusion-message'},'설정의 ‘제외한 메뉴 관리’에서 변경할 수 있어요.'),
+    el('div',{class:'actions'},[cancel,confirm])
   ]);
-  dialog.addEventListener('close',()=>{dialog.remove();focus('results-title');});
-  document.body.append(dialog);dialog.showModal();confirm.focus();
+  dialog.addEventListener('cancel',event=>{event.preventDefault();event.stopPropagation?.();dialog.close();});
+  dialog.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();event.stopPropagation?.();dialog.close();}
+  });
+  dialog.addEventListener('click',event=>{
+    event.stopPropagation?.();
+    if(event.target!==dialog)return;
+    const rect=dialog.getBoundingClientRect?.();
+    if(!rect||event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();
+  });
+  dialog.addEventListener('close',()=>{dialog.remove();if(!confirmed)trigger?.focus({preventScroll:true});});
+  document.body.append(dialog);dialog.showModal();cancel.focus();
 }
 
 function drawShopping() {
