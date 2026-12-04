@@ -563,7 +563,7 @@ function drawRecipes() {
       resetVisible();save();drawRecipes();focus(`interest-${i.id}`);
     }, checked ? 'secondary selected' : 'secondary', {id: `interest-${i.id}`, 'aria-pressed': String(checked)});
   }));
-  const filters = el('div', {class: 'food-filters horizontal-buttons', role: 'group', 'aria-label': '음식 종류 · 여러 개 선택 가능'}, ['전체',...FOOD_CATEGORIES].map((category,index) => {
+  const filters = el('div', {class: 'food-filters horizontal-buttons', role: 'group', 'aria-label': '음식 종류 · 하나 선택'}, ['전체',...FOOD_CATEGORIES].map((category,index) => {
     const checked = category === '전체' ? !store.draft.selectedFoodCategories.length : store.draft.selectedFoodCategories.includes(category);
     const lines={'메인요리':['메인','요리'],'면요리':['면','요리'],'국·찌개':['국','찌개'],'밥·죽':['밥','죽'],'소스·음료':['소스','음료']}[category]||[category];
     return button(el('span',{class:'food-filter-label'},lines.length===2?[lines[0],el('br'),lines[1]]:lines[0]), () => {

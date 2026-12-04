@@ -56,7 +56,7 @@
   --radius-control: 10px; --radius-card: 16px;
   --line: 1px; --focus: 3px solid #315E46;
   --shadow-dialog: 0 8px 24px #0F172A26;
-  --content-width: 880px; --reading-width: 720px; --settings-width: 640px;
+  --content-width: 880px; --header-content-width: 1280px; --reading-width: 720px; --settings-width: 640px;
   --gutter: 16px; --touch: 48px; --header-height: 48px; --nav-height: 48px;
   --title-size: 28px; --title-line: 40px;
   --heading-size: 22px; --heading-line: 32px;
@@ -257,8 +257,7 @@ a.recipe-source:hover { color: var(--primary); }
 .recipe-card-actions > .primary { background: var(--secondary); color: var(--primary); border-color: transparent; padding-inline: var(--s1); }
 .recipe-card-actions > .primary:hover { background: var(--pantry-hover); }
 .recipe-card-inline-materials,.recipe-mobile-meta,.recipe-exclude-quick { display: none; }
-@media (max-width: 767px) {
- body[data-page=recipes] #menu-results .card-grid { grid-template-columns: minmax(0,1fr); }
+/* The same ingredient-first card is used on phones and desktop. */
  body[data-page=recipes] .recipe-card.panel { display: grid; grid-template-columns: minmax(0,1fr) var(--picker-chip-height) auto; padding-block: var(--s2); column-gap: var(--s1); row-gap: var(--s1); align-content: start; }
  body[data-page=recipes] .recipe-card > h3 { grid-column: 1; grid-row: 1; align-self: start; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
  body[data-page=recipes] .recipe-card > .recipe-source { grid-column: 1; grid-row: 2; align-self: start; }
@@ -294,6 +293,8 @@ a.recipe-source:hover { color: var(--primary); }
  body[data-page=recipes] .recipe-mobile-meta p { min-width: 0; margin: 0; }
  body[data-page=recipes] .recipe-card-note { padding: var(--s2); border-radius: var(--radius-control); background: var(--surface-soft); }
  body[data-page=recipes] .recipe-card-note p + p { margin-top: var(--s1); }
+@media (max-width: 767px) {
+ body[data-page=recipes] #menu-results .card-grid { grid-template-columns: minmax(0,1fr); }
 }
 #confirm-recipe-exclusion { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
 .recipe-options { position: relative; }
@@ -603,16 +604,16 @@ body[data-page=home] .landing-final p { color: var(--muted); margin: 0 0 var(--s
 .settings-link { min-width: var(--touch); justify-content: center; }
 .settings-icon { width: 24px; height: 24px; flex-shrink: 0; }
 
-/* Home header: one desktop row; the existing mobile header stays in two rows. */
-body[data-page=home] .main-nav .home-desktop-only { display: none; }
+/* Main screens share one desktop header row and keep the mobile header in two rows. */
+body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .main-nav .home-desktop-only { display: none; }
 @media (min-width: 1024px) {
-  body[data-page=home] .site-header > .container { display: grid; grid-template-columns: max-content minmax(0,1fr) var(--touch); align-items: center; column-gap: var(--s5); min-height: calc(var(--touch) + var(--s4)); }
-  body[data-page=home] .site-header .brand-row { display: contents; }
-  body[data-page=home] .site-header .brand { grid-column: 1; grid-row: 1; white-space: nowrap; }
-  body[data-page=home] .main-nav { grid-column: 2; grid-row: 1; display: flex; align-items: stretch; justify-content: center; gap: var(--s4); }
-  body[data-page=home] .main-nav a { min-height: calc(var(--touch) + var(--s4)); padding-inline: var(--s2); white-space: nowrap; }
-  body[data-page=home] .main-nav .home-desktop-only { display: flex; }
-  body[data-page=home] .site-header .settings-link { grid-column: 3; grid-row: 1; justify-self: end; }
+  body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .site-header > .container { display: grid; grid-template-columns: max-content minmax(0,1fr) var(--touch); align-items: center; column-gap: var(--s5); min-height: calc(var(--touch) + var(--s4)); max-width: var(--header-content-width); }
+  body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .site-header .brand-row { display: contents; }
+  body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .site-header .brand { grid-column: 1; grid-row: 1; white-space: nowrap; }
+  body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .main-nav { grid-column: 2; grid-row: 1; display: flex; align-items: stretch; justify-content: center; gap: var(--s4); }
+  body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .main-nav a { min-height: calc(var(--touch) + var(--s4)); padding-inline: var(--s2); white-space: nowrap; }
+  body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .main-nav .home-desktop-only { display: flex; }
+  body:is([data-page=home],[data-page=ingredients],[data-page=recipes],[data-page=shopping-list]) .site-header .settings-link { grid-column: 3; grid-row: 1; justify-self: end; }
 }
 
 /* Global menu search remains visible while recommendation controls change. */

@@ -445,11 +445,13 @@ test('어종 미기재 안내는 재료 선택 이름에서 빼고 장보기 목
  assert.ok(all(body).some(n=>n.className==='ingredient-name'&&n.textContent==='생선살'));
 });
 
-test('추천 화면의 다중 선택·담기·횟수 편집·제외와 실행 취소가 연결됨',async()=>{
+test('추천 화면의 종류 전환·담기·횟수 편집·제외와 실행 취소가 연결됨',async()=>{
   const {body,saved}=await load('recipes');
   assert.ok(find(body,x=>x.className.includes('recipe-card')));
   await document.getElementById('food-1').click();await document.getElementById('food-2').click();
-  assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedFoodCategories,['메인요리','면요리']);
+  assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedFoodCategories,['면요리']);
+  assert.equal(document.getElementById('food-1').attrs['aria-pressed'],'false');
+  assert.equal(document.getElementById('food-2').attrs['aria-pressed'],'true');
   const card=find(body,x=>x.className.includes('recipe-card')&&x.textContent.includes('인분')&&!x.textContent.includes('제조량'));
   await button(card,'담기 +').click();await document.getElementById('confirm-add-menu').click();
   assert.equal(JSON.parse(saved.get('jmd_draft_v1')).selectedRecipes.length,1);
@@ -866,9 +868,12 @@ test('탐색 카드 재료 정보와 메뉴 찾기 세 탭은 조건을 보존�
  assert.equal(document.getElementById('food-3').attrs['aria-pressed'],'true');
  assert.ok(document.getElementById('food-3').className.split(' ').includes('selected'));
  assert.equal(document.getElementById('food-1').attrs['aria-pressed'],'false');
- await document.getElementById('food-1').click();assert.equal(document.getElementById('food-1').attrs['aria-pressed'],'true');assert.equal(document.getElementById('food-3').attrs['aria-pressed'],'true');
+ await document.getElementById('food-1').click();assert.equal(document.getElementById('food-1').attrs['aria-pressed'],'true');assert.equal(document.getElementById('food-3').attrs['aria-pressed'],'false');
  assert.equal(find(body,node=>node.className==='food-filter-check'),undefined);
  await document.getElementById('food-1').click();assert.equal(document.getElementById('food-1').attrs['aria-pressed'],'false');
+ assert.equal(document.getElementById('food-0').attrs['aria-pressed'],'true');
+ assert.deepEqual(JSON.parse(saved.get('jmd_draft_v1')).selectedFoodCategories,[]);
+ await document.getElementById('food-3').click();assert.equal(document.getElementById('food-3').attrs['aria-pressed'],'true');
  const selected=()=>ids.filter(id=>document.getElementById(id).attrs['aria-selected']==='true');assert.deepEqual(selected(),['mode-1']);
  await document.getElementById('open-menu-browse').click();const info=find(menuCards()[0],node=>node.className==='recipe-options');assert.ok(info);await info.children[0].click();assert.equal(info.open,true);assert.ok(find(info,node=>node.tagName==='dd'));await body.fire('click',{target:body});assert.equal(info.open,false);
  assert.equal(find(body,node=>node.className==='interest-section'),undefined);

@@ -50,10 +50,12 @@ test('옛 국가별 필터만 전체로 복원하며 선택메뉴·인분·제�
  assert.equal(restored.warnings.length,0);
 });
 
-test('종류 다중 선택은 합집합·겸용 중복 없음·전체 복귀·두 추천 방식 유지',()=>{
+test('음식 종류는 하나만 선택하고 다른 종류로 전환·다시 누르면 전체 복귀하며 두 추천 방식 유지',()=>{
   const draft=defaultDraft();draft.selectedIngredientIds=['onion'];draft.activeInterestIds=[...draft.selectedIngredientIds];
   draft.selectedFoodCategories=toggleFoodCategory([], '메인요리');
+  assert.deepEqual(draft.selectedFoodCategories,['메인요리']);
   draft.selectedFoodCategories=toggleFoodCategory(draft.selectedFoodCategories,'반찬');
+  assert.deepEqual(draft.selectedFoodCategories,['반찬']);
   for(const mode of MODES) {
     draft.activeRecommendationMode=mode;
     const result=recommend(ingredients,recipes,draft);
@@ -63,8 +65,14 @@ test('종류 다중 선택은 합집합·겸용 중복 없음·전체 복귀·�
     const all=recommend(ingredients,recipes,{...draft,selectedFoodCategories:[]});
     assert.deepEqual(result.map(x=>x.recipe.id),all.filter(x=>x.recipe.foodCategories.some(c=>draft.selectedFoodCategories.includes(c))).map(x=>x.recipe.id));
   }
-  assert.deepEqual(toggleFoodCategory(['면요리'],'면요리'),[]);
+  for(const category of FOOD_CATEGORIES) {
+    assert.deepEqual(toggleFoodCategory([],category),[category]);
+    assert.deepEqual(toggleFoodCategory([category],category),[]);
+    assert.deepEqual(toggleFoodCategory([category],'전체'),[]);
+  }
+  assert.deepEqual(toggleFoodCategory(['면요리'],'메인요리'),['메인요리']);
   assert.deepEqual(toggleFoodCategory(['면요리','반찬'],'전체'),[]);
+  assert.throws(()=>toggleFoodCategory([],'없는 종류'));
 });
 
 test('이전 장보기는 종류 필드 없이 복원되고 제외 설정은 새 장보기·설정 변경 후에도 유지',()=>{
@@ -77,7 +85,12 @@ test('이전 장보기는 종류 필드 없이 복원되고 제외 설정은 새
   store.setExcludedRecipeIds(['squid-stir']);
   store.draft.selectedFoodCategories=['면요리','반찬'];store.saveDraft();
   const restored=createStore(storage);
-  assert.deepEqual(restored.draft.selectedFoodCategories,['면요리','반찬']);
+  assert.deepEqual(restored.draft.selectedFoodCategories,['반찬']);
+  assert.deepEqual(restored.draft.selectedRecipes,old.selectedRecipes);
+  assert.deepEqual(restored.draft.selectedIngredientIds,old.selectedIngredientIds);
+  assert.equal(restored.warnings.length,0);
+  restored.saveDraft();
+  assert.deepEqual(createStore(storage).draft.selectedFoodCategories,['반찬']);
   restored.saveSettings({'기본 식사 인원':3,'기본 추천 방식':MODES[1]});restored.reset();
   assert.deepEqual(createStore(storage).excludedRecipeIds,['squid-stir']);
   assert.deepEqual(createStore(storage).draft.selectedRecipes,[]);

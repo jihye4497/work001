@@ -3,12 +3,13 @@ export const LEGACY_FOOD_CATEGORIES=['한식 주메뉴','한식 반찬','한식 
 export const validStoredFoodCategories=value=>Array.isArray(value)&&new Set(value).size===value.length&&value.every(c=>[...FOOD_CATEGORIES,...LEGACY_FOOD_CATEGORIES].includes(c));
 // Country filters cannot map accurately to dish kinds. Reset only that filter,
 // never the user's recipes, quantities, pantry or shopping selection.
-export const restoreFoodCategories=value=>value.some(c=>LEGACY_FOOD_CATEGORIES.includes(c))?[]:[...value];
+// Older multi-selections keep the most recently selected dish kind.
+export const restoreFoodCategories=value=>value.some(c=>LEGACY_FOOD_CATEGORIES.includes(c))?[]:value.slice(-1);
 export const validFoodCategories = value => Array.isArray(value) && new Set(value).size === value.length && value.every(x => FOOD_CATEGORIES.includes(x));
 export function toggleFoodCategory(current, category) {
   if (category === '전체') return [];
   if (!FOOD_CATEGORIES.includes(category)) throw new Error('음식 종류를 확인해 주세요.');
-  return current.includes(category) ? current.filter(x => x !== category) : [...current, category];
+  return current.includes(category) ? [] : [category];
 }
 export function applyRecipeCategories(recipes, catalog) {
   if (!catalog || !Array.isArray(catalog.entries)) throw new Error('메뉴 분류를 확인해 주세요.');
